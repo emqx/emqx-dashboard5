@@ -113,7 +113,12 @@
       </div>
     </div>
   </div>
-  <CopySubmitDialog v-model="showNameInputDialog" :target="copyTarget" />
+  <CopySubmitDialog
+    v-model="showNameInputDialog"
+    :target="copyTarget"
+    @connector-created="onConnectorCopied"
+  />
+  <CreateRuleWithConnector v-model="showCreateRuleDialog" :connector="copiedConnector" />
   <DelConnectorTip v-model="showDelTip" :connector="connectorData" />
   <DisableConnectorConfirm
     v-model="showDisableConfirm"
@@ -132,6 +137,7 @@ import { Connector } from '@/types/rule'
 import { Delete } from '@element-plus/icons-vue'
 import CopySubmitDialog from '../components/CopySubmitDialog.vue'
 import TargetItemStatus from '../components/TargetItemStatus.vue'
+import CreateRuleWithConnector from './components/CreateRuleWithConnector.vue'
 import DelConnectorTip from './components/DelConnectorTip.vue'
 import useConnectorFormComponent from './components/useConnectorFormComponent'
 import DisableConnectorConfirm from './components/DisableConnectorConfirm.vue'
@@ -172,8 +178,24 @@ const connectorData = ref<Connector>({} as Connector)
  * for compare
  */
 let rawConnectorData: undefined | Connector = undefined
-const countIsRecordChanged = () => !isEqual(rawConnectorData, connectorData.value)
-useDataNotSaveConfirm(countIsRecordChanged)
+const copiedConnector = ref<Connector>()
+const showCreateRuleDialog = ref(false)
+const onConnectorCopied = (connector: Connector) => {
+  copiedConnector.value = connector
+  showCreateRuleDialog.value = true
+}
+
+useDataNotSaveConfirm((to) => {
+  if (
+    showCreateRuleDialog.value &&
+    to?.name === 'rule-create' &&
+    to.query.connName === copiedConnector.value?.name &&
+    to.query.connType === copiedConnector.value?.type
+  ) {
+    return false
+  }
+  return !isEqual(rawConnectorData, connectorData.value)
+})
 
 const showNameInputDialog = ref(false)
 const duplication = ref<Connector>({} as Connector)
