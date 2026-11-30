@@ -12,6 +12,7 @@ import TextareaWithUploader from '@/components/TextareaWithUploader.vue'
 import { Properties, Property } from '@/types/schemaForm'
 import ConnectorSelect from '@/views/RuleEngine/Bridge/Components/ConnectorSelect.vue'
 import { Setting } from '@element-plus/icons-vue'
+import { Fragment } from 'vue'
 import { JSX } from 'vue/jsx-runtime'
 import AdvancedSettingContainer from './AdvancedSettingContainer.vue'
 import ArrayEditor from './ArrayEditor.vue'
@@ -834,31 +835,31 @@ const SchemaForm = defineComponent({
         </el-col>
       )
       const colItemWithTitle = (
-        <>
+        <Fragment key={property.path}>
           {title}
           {colItem}
-        </>
+        </Fragment>
       )
       // Cluster form add Invite Node component
       if (props.type === 'cluster' && property.path === 'discovery_strategy') {
         const isManualCluster = configForm.value[property.path] === 'manual'
         if (isManualCluster) {
           return (
-            <>
+            <Fragment key={property.path}>
               {colItemWithTitle}
               <el-col span={colSpan}>{ctx.slots['invite-node']?.()}</el-col>
-            </>
+            </Fragment>
           )
         }
       }
       if (levelName) {
         return (
-          <>
+          <Fragment key={property.path}>
             <el-col span={23}>
               <el-divider />
             </el-col>
             {colItemWithTitle}
-          </>
+          </Fragment>
         )
       }
       return colItemWithTitle
