@@ -12,8 +12,8 @@ importers:
         specifier: ^1.1.0
         version: 1.1.4(vue@3.5.45(typescript@5.5.4))
       '@emqx/shared-ui-components':
-        specifier: ~0.0.20
-        version: 0.0.20(@element-plus/icons-vue@1.1.4(vue@3.5.45(typescript@5.5.4)))(@emqx/shared-ui-constants@0.0.17)(@emqx/shared-ui-i18n@0.0.87)(@emqx/shared-ui-utils@0.0.28(@emqx/shared-ui-constants@0.0.17)(@emqx/shared-ui-i18n@0.0.87)(typescript@5.5.4))(@vue-flow/core@1.41.1(vue@3.5.45(typescript@5.5.4)))(element-plus@2.9.4(vue@3.5.45(typescript@5.5.4)))(elkjs@0.10.0)(sortablejs@1.15.3)(tailwindcss@3.4.17)(vue@3.5.45(typescript@5.5.4))
+        specifier: ~0.0.21
+        version: 0.0.21(@element-plus/icons-vue@1.1.4(vue@3.5.45(typescript@5.5.4)))(@emqx/shared-ui-constants@0.0.17)(@emqx/shared-ui-i18n@0.0.87)(@emqx/shared-ui-utils@0.0.29(@emqx/shared-ui-constants@0.0.17)(@emqx/shared-ui-i18n@0.0.87)(typescript@5.5.4))(@vue-flow/core@1.41.1(vue@3.5.45(typescript@5.5.4)))(element-plus@2.9.4(vue@3.5.45(typescript@5.5.4)))(elkjs@0.10.0)(sortablejs@1.15.3)(tailwindcss@3.4.17)(vue@3.5.45(typescript@5.5.4))
       '@emqx/shared-ui-constants':
         specifier: ~0.0.17
         version: 0.0.17
@@ -21,8 +21,8 @@ importers:
         specifier: ~0.0.87
         version: 0.0.87
       '@emqx/shared-ui-utils':
-        specifier: ~0.0.28
-        version: 0.0.28(@emqx/shared-ui-constants@0.0.17)(@emqx/shared-ui-i18n@0.0.87)(typescript@5.5.4)
+        specifier: ~0.0.29
+        version: 0.0.29(@emqx/shared-ui-constants@0.0.17)(@emqx/shared-ui-i18n@0.0.87)(typescript@5.5.4)
       '@highlightjs/vue-plugin':
         specifier: ^2.1.0
         version: 2.1.0(highlight.js@10.7.3)(vue@3.5.45(typescript@5.5.4))
@@ -418,19 +418,19 @@ packages:
     peerDependencies:
       vue: ^3.2.0
 
-  '@emqx/shared-ui-components@0.0.20':
-    resolution: {integrity: sha512-qMdw4ztWKw9pYu19brjQi9yn+7BcrKnZz6lul6EKCzu3edjVPjlQ8OX2cYWeO1Z4XFG64F+AQN3Qz6BqWHucoA==}
+  '@emqx/shared-ui-components@0.0.21':
+    resolution: {integrity: sha512-jVIsQR2bD0tXaGNnD9q7rPblSJXFk/MpRotmf7rdLKmE2rG6IoHtjB4qFukeAgd1kBUQp+K1coNRrLH7pDp4fw==}
     peerDependencies:
       '@element-plus/icons-vue': ^2.3.1
       '@emqx/shared-ui-constants': '>=0.0.16 <0.1.0'
       '@emqx/shared-ui-i18n': '>=0.0.86 <0.1.0'
-      '@emqx/shared-ui-utils': '>=0.0.28 <0.1.0'
+      '@emqx/shared-ui-utils': ~0.0.29
       '@vue-flow/core': ~1.42.5
-      element-plus: ^2.3.0
+      element-plus: ^2.11.1
       elkjs: ^0.10.0
       sortablejs: ^1.15.6
       tailwindcss: ^3.4
-      vue: ^3.2.0
+      vue: ^3.5.42
 
   '@emqx/shared-ui-constants@0.0.17':
     resolution: {integrity: sha512-EpTMj9YuNNp62t7okdmJ4Fn+eh8jK8JQlyy4K2xz4M6sjtLHNpgZm+FNhYqA0CI+kXsq0uGASUYskt1jcWWuKQ==}
@@ -438,8 +438,9 @@ packages:
   '@emqx/shared-ui-i18n@0.0.87':
     resolution: {integrity: sha512-nEBaRH55px5+LbmpskqyOKrfU928Q5LYe/GLYsPlykQqELFMOROPpARSNvye+h9p8vaLZbfedcoSXuDVJ6+C/A==}
 
-  '@emqx/shared-ui-utils@0.0.28':
-    resolution: {integrity: sha512-KTaSugsnJAofdWMT2iGz4kjIS6PPd7PVTSlQaEMIrjxDbQ7VzSInZtlQ/naNR0tFwzwMeO4bVNSCm1oHBpzrxg==}
+  '@emqx/shared-ui-utils@0.0.29':
+    resolution: {integrity: sha512-8dssfJKwQuwdoknW7SbzIUkSgvWUTJcIyKMxNAwrUmP4pD5sG8VP4cfjRUWX66ZfS7xL9VB9I4Gad+88tyuwZw==}
+    engines: {node: '>=22'}
     peerDependencies:
       '@emqx/shared-ui-constants': '>=0.0.11 <0.1.0'
       '@emqx/shared-ui-i18n': '>=0.0.85 <0.1.0'
@@ -781,10 +782,6 @@ packages:
     resolution: {integrity: sha512-uryU7clROKIJsCLM8I8J6GA4pw9EVI5BCptnFQslpUXGPj/dCrlrixOaV/6gL1jLXZe3Hl8YY3yNi24bgfhvBw==}
     engines: {node: '>= 22'}
 
-  '@intlify/core-base@9.14.0':
-    resolution: {integrity: sha512-zJn0imh9HIsZZUtt9v8T16PeVstPv6bP2YzlrYJwoF8F30gs4brZBwW2KK6EI5WYKFi3NeqX6+UU4gniz5TkGg==}
-    engines: {node: '>= 16'}
-
   '@intlify/devtools-types@11.4.18':
     resolution: {integrity: sha512-J7/PW4wSSijVzR8j578q2+/HICPbA09RhCIMZsLHEL8PlRkdXXVadhunrxLOre8cBe8dDK54922frpa0Z1UimA==}
     engines: {node: '>= 22'}
@@ -793,17 +790,9 @@ packages:
     resolution: {integrity: sha512-9v2s0+mIuJaFOyWBfZBHrV/g9VLFH/4osx/zaQ52BgT6FQkjvTWHWyNriCMRqWs3PEuBKysmwTUwmNpg9iPjJw==}
     engines: {node: '>= 22'}
 
-  '@intlify/message-compiler@9.14.0':
-    resolution: {integrity: sha512-sXNsoMI0YsipSXW8SR75drmVK56tnJHoYbPXUv2Cf9lz6FzvwsosFm6JtC1oQZI/kU+n7qx0qRrEWkeYFTgETA==}
-    engines: {node: '>= 16'}
-
   '@intlify/shared@11.4.18':
     resolution: {integrity: sha512-8q7UR/eAFP0xOZndaClKYeh/lWkcIPOZkWsU85CMR9BYLjTeaENpAFWfFBvuUI8fFz0BDtZvR/fgbwiiQaqcDg==}
     engines: {node: '>= 22'}
-
-  '@intlify/shared@9.14.0':
-    resolution: {integrity: sha512-r+N8KRQL7LgN1TMTs1A2svfuAU0J94Wu9wWdJVJqYsoMMLIeJxrPjazihfHpmJqfgZq0ah3Y9Q4pgWV2O90Fyg==}
-    engines: {node: '>= 16'}
 
   '@isaacs/cliui@8.0.2':
     resolution: {integrity: sha512-O8jcjabXaleOG9DQ0+ARXWZBTfnP4WNAqzuiJK7ll44AmxGKv/J2M4TPjxjY3znBCfvBXFzucm1twdyFybFqEA==}
@@ -2761,6 +2750,9 @@ packages:
   lodash@4.17.21:
     resolution: {integrity: sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==}
 
+  lodash@4.18.1:
+    resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
+
   log-update@6.1.0:
     resolution: {integrity: sha512-9ie8ItPR6tjY5uYJh8K/Zrv/RMZ5VOlOWvtZdEHYSTFKZfIBPQa9tOAEeAWhd+AnIneLJ22w5fjOYtoutpWq5w==}
     engines: {node: '>=18'}
@@ -3827,13 +3819,6 @@ packages:
     peerDependencies:
       vue: ^3.0.0
 
-  vue-i18n@9.14.0:
-    resolution: {integrity: sha512-LxmpRuCt2rI8gqU+kxeflRZMQn4D5+4M3oP3PWZdowW/ePJraHqhF7p4CuaME52mUxdw3Mmy2yAUKgfZYgCRjA==}
-    engines: {node: '>= 16'}
-    deprecated: v9 and v10 no longer supported. please migrate to v11. about maintenance status, see https://vue-i18n.intlify.dev/guide/maintenance.html
-    peerDependencies:
-      vue: ^3.0.0
-
   vue-router@4.4.4:
     resolution: {integrity: sha512-3MlnDqwRwZwCQVbtVfpsU+nrNymNjnXSsQtXName5925NVC1+326VVfYH9vSrA0N13teGEo8z5x7gbRnGjCDiQ==}
     peerDependencies:
@@ -4216,17 +4201,17 @@ snapshots:
     dependencies:
       vue: 3.5.45(typescript@5.5.4)
 
-  '@emqx/shared-ui-components@0.0.20(@element-plus/icons-vue@1.1.4(vue@3.5.45(typescript@5.5.4)))(@emqx/shared-ui-constants@0.0.17)(@emqx/shared-ui-i18n@0.0.87)(@emqx/shared-ui-utils@0.0.28(@emqx/shared-ui-constants@0.0.17)(@emqx/shared-ui-i18n@0.0.87)(typescript@5.5.4))(@vue-flow/core@1.41.1(vue@3.5.45(typescript@5.5.4)))(element-plus@2.9.4(vue@3.5.45(typescript@5.5.4)))(elkjs@0.10.0)(sortablejs@1.15.3)(tailwindcss@3.4.17)(vue@3.5.45(typescript@5.5.4))':
+  '@emqx/shared-ui-components@0.0.21(@element-plus/icons-vue@1.1.4(vue@3.5.45(typescript@5.5.4)))(@emqx/shared-ui-constants@0.0.17)(@emqx/shared-ui-i18n@0.0.87)(@emqx/shared-ui-utils@0.0.29(@emqx/shared-ui-constants@0.0.17)(@emqx/shared-ui-i18n@0.0.87)(typescript@5.5.4))(@vue-flow/core@1.41.1(vue@3.5.45(typescript@5.5.4)))(element-plus@2.9.4(vue@3.5.45(typescript@5.5.4)))(elkjs@0.10.0)(sortablejs@1.15.3)(tailwindcss@3.4.17)(vue@3.5.45(typescript@5.5.4))':
     dependencies:
       '@element-plus/icons-vue': 1.1.4(vue@3.5.45(typescript@5.5.4))
       '@emqx/shared-ui-constants': 0.0.17
       '@emqx/shared-ui-i18n': 0.0.87
-      '@emqx/shared-ui-utils': 0.0.28(@emqx/shared-ui-constants@0.0.17)(@emqx/shared-ui-i18n@0.0.87)(typescript@5.5.4)
+      '@emqx/shared-ui-utils': 0.0.29(@emqx/shared-ui-constants@0.0.17)(@emqx/shared-ui-i18n@0.0.87)(typescript@5.5.4)
       '@vue-flow/core': 1.41.1(vue@3.5.45(typescript@5.5.4))
       async-validator: 4.2.5
       element-plus: 2.9.4(vue@3.5.45(typescript@5.5.4))
       elkjs: 0.10.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       sortablejs: 1.15.3
       tailwindcss: 3.4.17
       vue: 3.5.45(typescript@5.5.4)
@@ -4235,7 +4220,7 @@ snapshots:
 
   '@emqx/shared-ui-i18n@0.0.87': {}
 
-  '@emqx/shared-ui-utils@0.0.28(@emqx/shared-ui-constants@0.0.17)(@emqx/shared-ui-i18n@0.0.87)(typescript@5.5.4)':
+  '@emqx/shared-ui-utils@0.0.29(@emqx/shared-ui-constants@0.0.17)(@emqx/shared-ui-i18n@0.0.87)(typescript@5.5.4)':
     dependencies:
       '@emqx/shared-ui-constants': 0.0.17
       '@emqx/shared-ui-i18n': 0.0.87
@@ -4243,7 +4228,7 @@ snapshots:
       json-bigint: 1.0.0
       papaparse: 5.4.1
       vue: 3.5.45(typescript@5.5.4)
-      vue-i18n: 9.14.0(vue@3.5.45(typescript@5.5.4))
+      vue-i18n: 11.4.18(vue@3.5.45(typescript@5.5.4))
     transitivePeerDependencies:
       - typescript
 
@@ -4461,11 +4446,6 @@ snapshots:
       '@intlify/message-compiler': 11.4.18
       '@intlify/shared': 11.4.18
 
-  '@intlify/core-base@9.14.0':
-    dependencies:
-      '@intlify/message-compiler': 9.14.0
-      '@intlify/shared': 9.14.0
-
   '@intlify/devtools-types@11.4.18':
     dependencies:
       '@intlify/core-base': 11.4.18
@@ -4476,14 +4456,7 @@ snapshots:
       '@intlify/shared': 11.4.18
       source-map-js: 1.2.2
 
-  '@intlify/message-compiler@9.14.0':
-    dependencies:
-      '@intlify/shared': 9.14.0
-      source-map-js: 1.2.1
-
   '@intlify/shared@11.4.18': {}
-
-  '@intlify/shared@9.14.0': {}
 
   '@isaacs/cliui@8.0.2':
     dependencies:
@@ -6757,6 +6730,8 @@ snapshots:
 
   lodash@4.17.21: {}
 
+  lodash@4.18.1: {}
+
   log-update@6.1.0:
     dependencies:
       ansi-escapes: 7.0.0
@@ -7938,13 +7913,6 @@ snapshots:
       '@intlify/core-base': 11.4.18
       '@intlify/devtools-types': 11.4.18
       '@intlify/shared': 11.4.18
-      '@vue/devtools-api': 6.6.4
-      vue: 3.5.45(typescript@5.5.4)
-
-  vue-i18n@9.14.0(vue@3.5.45(typescript@5.5.4)):
-    dependencies:
-      '@intlify/core-base': 9.14.0
-      '@intlify/shared': 9.14.0
       '@vue/devtools-api': 6.6.4
       vue: 3.5.45(typescript@5.5.4)
 
