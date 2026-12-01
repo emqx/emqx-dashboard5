@@ -21,13 +21,11 @@
       </span>
     </template>
   </el-dialog>
-  <CreateRuleWithConnector v-model="showCreateRuleDialog" :connector="createdConnector" />
 </template>
 
 <script lang="ts" setup>
 import { createRules } from '@/api/ruleengine'
 import { BridgeItem, Connector, RuleItem } from '@/types/rule'
-import CreateRuleWithConnector from '../Connector/components/CreateRuleWithConnector.vue'
 
 interface CopyTarget {
   type: 'bridge' | 'rule' | 'connector'
@@ -44,7 +42,10 @@ const props = defineProps({
     required: true,
   },
 })
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits<{
+  (e: 'update:modelValue', value: boolean): void
+  (e: 'connector-created', connector: Connector): void
+}>()
 
 const { t, tl } = useI18nTl('RuleEngine')
 const router = useRouter()
@@ -106,9 +107,6 @@ const submitConnector = () => {
   })
 }
 
-const showCreateRuleDialog = ref(false)
-const createdConnector = ref(undefined)
-
 const confirmAfterCreatedBridge = (id: string) => {
   if (id) {
     showDialog.value = false
@@ -152,9 +150,8 @@ const submit = async () => {
     } else if (props.target.type === 'bridge') {
       confirmAfterCreatedBridge(res.id)
     } else if (props.target.type === 'connector') {
-      createdConnector.value = res
       showDialog.value = false
-      showCreateRuleDialog.value = true
+      emit('connector-created', res)
     }
   } catch (error) {
     //
