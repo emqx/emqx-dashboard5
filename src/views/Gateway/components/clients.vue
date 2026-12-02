@@ -80,7 +80,7 @@
           {{ dayjs(row.connected_at).format('YYYY-MM-DD HH:mm:ss') }}
         </template>
       </el-table-column>
-      <el-table-column :label="$t('Base.operation')">
+      <el-table-column :label="$t('Base.operation')" align="right">
         <template #default="{ row }">
           <TableButton :disabled="!$hasPermission('delete')" @click="disconnectClient(row)">
             {{ $t('Clients.kickOut') }}

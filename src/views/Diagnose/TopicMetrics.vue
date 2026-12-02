@@ -109,7 +109,7 @@
           {{ formatCount(getMetric(row, 'messages.dropped.count')) }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('Base.operation')" width="232">
+      <el-table-column :label="t('Base.operation')" width="232" align="right">
         <template #default="{ row, $index }">
           <TableButton
             :disabled="!$hasPermission('get')"
@@ -407,6 +407,11 @@ onMounted(openCreateDialogFromQuery)
 <style lang="scss" scoped>
 .el-table :deep(.el-table__expand-icon) {
   display: none;
+}
+
+.el-table :deep(.el-table__expand-column:first-child + .el-table__cell > .cell) {
+  // The hidden expand column already takes up 1px.
+  padding-left: 19px;
 }
 
 .namespace-tip {

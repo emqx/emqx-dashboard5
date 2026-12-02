@@ -83,7 +83,7 @@
           }}
         </template>
       </el-table-column>
-      <el-table-column :label="$t('Base.operation')" :min-width="180">
+      <el-table-column :label="$t('Base.operation')" :min-width="180" align="right">
         <template #default="{ row }">
           <TableButton @click="download(row)" :loading="row.isLoading">
             {{ $t('LogTrace.download') }}

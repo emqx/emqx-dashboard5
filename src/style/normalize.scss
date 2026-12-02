@@ -278,10 +278,19 @@
   .el-table__cell {
     padding: 16px 0;
     > .cell {
-      padding: 0 16px;
+      padding: 0 var(--table-cell-padding-inline, 16px);
       word-break: break-word;
       text-overflow: clip;
     }
+    &:first-child > .cell {
+      padding-left: 20px;
+    }
+    &:last-child > .cell {
+      padding-right: 20px;
+    }
+  }
+  &.table-with-resource-icons .el-table__row > .el-table__cell {
+    padding-block: 12px;
   }
   .el-table__row:last-child {
     th.el-table__cell.is-leaf,
@@ -299,6 +308,19 @@
       margin-right: 12px;
       vertical-align: middle;
     }
+  }
+  .table-button {
+    padding-inline: 4px;
+    &:not(:last-child) {
+      margin-right: 8px;
+    }
+  }
+  .el-button + .table-button:last-child,
+  .table-button + .el-dropdown {
+    margin-right: 0;
+  }
+  .el-table__cell.is-right .table-button:last-child {
+    padding-inline-end: 0;
   }
 }
 .el-table__inner-wrapper::before {
@@ -332,9 +354,16 @@
 }
 .el-table-v2__header-row {
   .el-table-v2__header-cell:first-child {
-    padding-left: 16px;
     padding-right: 16px;
   }
+}
+.el-table-v2__header-row .el-table-v2__header-cell:first-child,
+.el-table-v2__row .el-table-v2__row-cell:first-child {
+  padding-left: 20px;
+}
+.el-table-v2__header-row .el-table-v2__header-cell:last-child,
+.el-table-v2__row .el-table-v2__row-cell:last-child {
+  padding-right: 20px;
 }
 
 /* Progress */

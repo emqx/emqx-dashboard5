@@ -41,9 +41,13 @@
       </el-table-column>
       <el-table-column v-if="!showIntegration && canManageAuthentication" :label="t('Auth.authn')">
         <template #default="{ row }">
-          <TableButton :disabled="!$hasPermission('get')" @click="manageAuthentication(row)">
+          <el-button
+            size="small"
+            :disabled="!$hasPermission('get')"
+            @click="manageAuthentication(row)"
+          >
             {{ t('Auth.config') }}
-          </TableButton>
+          </el-button>
         </template>
       </el-table-column>
     </el-table>

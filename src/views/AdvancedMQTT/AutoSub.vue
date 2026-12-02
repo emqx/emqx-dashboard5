@@ -21,7 +21,7 @@
         </template>
       </el-table-column>
       <el-table-column :label="$t('Clients.retainHandling')" prop="rh" />
-      <el-table-column :label="$t('Base.operation')">
+      <el-table-column :label="$t('Base.operation')" align="right">
         <template #default="{ $index }">
           <TableButton :disabled="!$hasPermission('put')" @click="openOpDialog($index)">
             {{ $t('Base.edit') }}

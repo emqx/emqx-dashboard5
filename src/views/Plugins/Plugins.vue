@@ -69,7 +69,7 @@
           </template>
         </template>
       </el-table-column>
-      <el-table-column prop="oper" :label="$t('Base.operation')" min-width="272">
+      <el-table-column prop="oper" :label="$t('Base.operation')" min-width="272" align="right">
         <template #default="{ row, $index }">
           <TableButton
             v-if="pluginTotalStatus(row) === PluginStatus.Running"

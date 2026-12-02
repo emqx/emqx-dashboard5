@@ -37,7 +37,7 @@
         </template>
       </el-table-column>
 
-      <el-table-column :label="$t('Base.operation')">
+      <el-table-column :label="$t('Base.operation')" align="right">
         <template #default="{ row }">
           <TableButton @click="editLink(row.name)">
             {{ $t('Base.setting') }}

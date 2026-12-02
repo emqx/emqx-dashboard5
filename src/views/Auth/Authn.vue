@@ -7,7 +7,7 @@
     </div>
     <el-table
       ref="tableCom"
-      class="auth-table table-with-draggable"
+      class="auth-table table-with-draggable table-with-resource-icons"
       :data="authnList"
       v-loading.lock="isListLoading"
       row-key="id"
@@ -18,7 +18,7 @@
             :to="{ name: 'authenticationDetail', params: { id: row.id } }"
             class="first-column-with-icon-type"
           >
-            <img class="icon-type" :src="row.img" width="48" />
+            <img class="table-resource-icon" :src="row.img" />
             <div class="name-type-block">
               <span class="name-data">{{ getAuthnItemBackendForShow(row) }}</span>
               <span class="type-data">{{ getLabelByValue(row.mechanism) }}</span>
@@ -40,15 +40,8 @@
           />
         </template>
       </el-table-column>
-      <el-table-column prop="oper" :label="$t('Base.operation')">
+      <el-table-column prop="oper" :label="$t('Base.operation')" min-width="120" align="right">
         <template #default="{ row, $index }">
-          <TableButton
-            :style="{ marginRight: '10px' }"
-            v-if="row.backend === 'built_in_database'"
-            @click="routeToDetail(row, 'users')"
-          >
-            {{ $t('Auth.users') }}
-          </TableButton>
           <table-dropdown
             :row-data="row"
             :table-data-len="authnList.length"
@@ -59,7 +52,14 @@
             @move-down="moveAuthnDown($index)"
             @move-to-top="moveAuthnToTop(row)"
             @move-to-bottom="moveAuthnToBottom(row)"
-          />
+          >
+            <TableButton
+              v-if="row.backend === 'built_in_database'"
+              @click="routeToDetail(row, 'users')"
+            >
+              {{ $t('Auth.users') }}
+            </TableButton>
+          </table-dropdown>
         </template>
       </el-table-column>
     </el-table>

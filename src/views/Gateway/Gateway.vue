@@ -1,15 +1,22 @@
 <template>
   <div class="app-wrapper gateway with-padding-top">
-    <el-table :data="tbData" v-loading="tbLoading" :row-class-name="getRowClassName">
+    <el-table
+      class="table-with-resource-icons"
+      :data="tbData"
+      v-loading="tbLoading"
+      :row-class-name="getRowClassName"
+    >
       <el-table-column :label="tl('name')" :min-width="180">
         <template #default="{ row }">
-          <img
-            class="g-icon"
-            :class="{ 'img-black': row.name === 'stomp' }"
-            :src="getImg(`gateway/${row.name}.png`)"
-            :alt="`${row.name}-icon`"
-          />
-          <span class="g-title">{{ transGatewayName(row.name) }}</span>
+          <div class="first-column-with-icon-type">
+            <img
+              class="table-resource-icon"
+              :class="{ 'img-black': row.name === 'stomp' }"
+              :src="getImg(`gateway/${row.name}.png`)"
+              :alt="`${row.name}-icon`"
+            />
+            <span>{{ transGatewayName(row.name) }}</span>
+          </div>
         </template>
       </el-table-column>
       <el-table-column :label="tl('currentConnection')" :min-width="160">
@@ -38,7 +45,7 @@
           />
         </template>
       </el-table-column>
-      <el-table-column :label="t('Base.operation')" :min-width="276">
+      <el-table-column :label="t('Base.operation')" :min-width="276" align="right">
         <template #default="{ row }">
           <template v-if="hasBeenInitialized(row)">
             <TableButton :disabled="isUnload(row.status)" @click="goSettingPage(row)">
@@ -144,6 +151,10 @@ onMounted(loadGateway)
 <style lang="scss">
 .gateway {
   padding-bottom: 24px;
+  .table-resource-icon {
+    width: 48px;
+    height: 48px;
+  }
   .el-table {
     .status {
       color: #00b299;
@@ -151,14 +162,6 @@ onMounted(loadGateway)
         color: #e34242;
       }
     }
-  }
-  .g-icon {
-    width: 60px;
-    height: 60px;
-  }
-  .g-title {
-    vertical-align: 23px;
-    padding: 0 5px;
   }
 }
 [data-theme='light'] {

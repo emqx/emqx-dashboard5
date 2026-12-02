@@ -7,8 +7,8 @@
   >
     <TableButton class="table-dropdown-btn">
       <span>{{ $t('Base.more') }}</span>
-      <el-icon :size="8" class="icon-arrow" :class="{ rotate: dropdownVisible }">
-        <CaretBottom />
+      <el-icon :size="12" class="icon-arrow" :class="{ rotate: dropdownVisible }">
+        <ChevronDown />
       </el-icon>
     </TableButton>
     <template #dropdown>
@@ -34,8 +34,7 @@ export default defineComponent({
 
 <script setup lang="ts">
 import { SchemaRegistry } from '@/types/rule'
-import { CaretBottom } from '@element-plus/icons-vue'
-import { Copy, Trash2 } from 'lucide-vue-next'
+import { ChevronDown, Copy, Trash2 } from 'lucide-vue-next'
 
 defineProps({
   rowData: {

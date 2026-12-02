@@ -95,7 +95,7 @@
             {{ row }}
           </template>
         </el-table-column>
-        <el-table-column :label="$t('Base.operation')" width="160">
+        <el-table-column :label="$t('Base.operation')" width="160" align="right">
           <template #default="{ $index }">
             <TableButton :disabled="!$hasPermission('put')" @click="editWhiteListItem($index)">
               {{ $t('Base.edit') }}
@@ -123,7 +123,7 @@
             {{ row }}
           </template>
         </el-table-column>
-        <el-table-column :label="$t('Base.operation')" width="160">
+        <el-table-column :label="$t('Base.operation')" width="160" align="right">
           <template #default="{ $index }">
             <TableButton :disabled="!$hasPermission('put')" @click="editWhiteListItem($index)">
               {{ $t('Base.edit') }}

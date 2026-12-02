@@ -153,7 +153,7 @@
         <el-table-column show-overflow-tooltip prop="topic" :label="$t('Base.topic')" />
         <el-table-column prop="qos" label="QoS" sortable />
         <el-table-column prop="createAt" :label="tl('time')" sortable />
-        <el-table-column :label="$t('Base.operation')">
+        <el-table-column :label="$t('Base.operation')" align="right">
           <template #default="{ row }">
             <TableButton
               plain

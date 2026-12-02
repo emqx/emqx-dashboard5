@@ -62,7 +62,7 @@
             {{ expiredAt(row.until) }}
           </template>
         </el-table-column>
-        <el-table-column prop="oper" :label="t('Base.operation')">
+        <el-table-column prop="oper" :label="t('Base.operation')" align="right">
           <template #default="{ row }">
             <TableButton :disabled="!$hasPermission('delete')" @click="deleteConfirm(row)">
               {{ t('Base.delete') }}

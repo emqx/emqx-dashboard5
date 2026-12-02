@@ -15,7 +15,7 @@
       <el-table-column :label="tl('sTopic')" prop="source_topic" :min-width="146" />
       <el-table-column :label="tl('re')" prop="re" :min-width="120" />
       <el-table-column :label="tl('dTopic')" prop="dest_topic" :min-width="128" />
-      <el-table-column :label="$t('Base.operation')" :min-width="146">
+      <el-table-column :label="$t('Base.operation')" :min-width="146" align="right">
         <template #default="{ $index }">
           <TableButton :disabled="!$hasPermission('put')" @click="openOpDialog($index)">
             {{ $t('Base.edit') }}

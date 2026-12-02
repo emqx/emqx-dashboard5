@@ -28,7 +28,7 @@
           </template>
         </el-table-column>
         <el-table-column prop="node" :label="$t('Clients.node')" />
-        <el-table-column v-if="isMetricsEnabled" :label="$t('Base.operation')">
+        <el-table-column v-if="isMetricsEnabled" :label="$t('Base.operation')" align="right">
           <template #default="{ row }">
             <el-tooltip
               v-if="!isTopicCanCreateMetrics(row.topic)"

@@ -53,7 +53,7 @@
           {{ formatSizeUnit(row.size) }}
         </template>
       </el-table-column>
-      <el-table-column :label="$t('Base.operation')" min-width="228">
+      <el-table-column :label="$t('Base.operation')" min-width="228" align="right">
         <template #default="{ row }">
           <TableButton :disabled="!$hasPermission('get')" @click="handleDownloadBackup(row)">
             {{ $t('Base.download') }}

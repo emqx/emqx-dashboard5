@@ -56,7 +56,7 @@
           <span v-show="row.duration">{{ transMsNumToSimpleStr(row.duration) }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="$t('Base.operation')" width="120">
+      <el-table-column :label="$t('Base.operation')" width="120" align="right">
         <template #default="{ row }">
           <TableButton :disabled="!$hasPermission('put')" @click="deactivate(row)">
             {{ tl('deactivate') }}

@@ -178,16 +178,18 @@
               </el-table-column>
               <el-table-column prop="rh" :label="tl('retainHandling')" />
             </template>
-            <el-table-column :label="$t('Base.operation')" v-if="allowSubscriptionOperations">
+            <el-table-column
+              :label="$t('Base.operation')"
+              v-if="allowSubscriptionOperations"
+              align="right"
+            >
               <template #default="{ row }">
-                <el-button
+                <TableButton
                   :disabled="!$hasPermission('delete')"
-                  plain
-                  size="small"
                   @click="handleUnSubscription(row)"
                 >
                   {{ $t('Clients.unsubscribe') }}
-                </el-button>
+                </TableButton>
               </template>
             </el-table-column>
           </el-table>

@@ -49,7 +49,7 @@
             {{ row.publish_at && dateFormat(row.publish_at) }}
           </template>
         </el-table-column>
-        <el-table-column :label="t('Base.operation')">
+        <el-table-column :label="t('Base.operation')" align="right">
           <template #default="{ row }">
             <TableButton @click="checkPayload(row)">
               {{ tl('openPayload') }}

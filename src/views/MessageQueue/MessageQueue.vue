@@ -56,7 +56,7 @@
               <span>{{ getIntDurationStr(row.data_retention_period) }}</span>
             </template>
           </el-table-column>
-          <el-table-column :label="t('Base.operation')" width="280">
+          <el-table-column :label="t('Base.operation')" width="280" align="right">
             <template #default="{ row }">
               <TableButton
                 :disabled="row.deleted_at || !$hasPermission('put')"

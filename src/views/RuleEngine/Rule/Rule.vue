@@ -126,7 +126,7 @@
             {{ dateFormat(row.last_modified_at, '') }}
           </template>
         </el-table-column>
-        <el-table-column :label="$t('Base.operation')" :min-width="168">
+        <el-table-column :label="$t('Base.operation')" :min-width="168" align="right">
           <template #default="{ row }">
             <TableButton
               @click="

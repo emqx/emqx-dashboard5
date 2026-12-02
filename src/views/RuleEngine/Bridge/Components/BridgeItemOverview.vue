@@ -95,7 +95,8 @@
             <span class="text-status" :class="getStatusClass(row.status)">
               {{ getLabelByStatusValue(row.status) }}
             </span>
-            <TableButton
+            <el-button
+              size="small"
               type="primary"
               :disabled="!$hasPermission('post')"
               v-if="row.status === ConnectionStatus.Disconnected"
@@ -103,7 +104,7 @@
               :loading="nodeConnectingStatusMap[row.node]"
             >
               {{ tl('reconnect') }}
-            </TableButton>
+            </el-button>
           </template>
         </el-table-column>
         <el-table-column :label="tl('matched')">

@@ -70,15 +70,13 @@
                   </template>
                   <template #default="{ row }">
                     <template v-if="!row.is_self">
-                      <el-button
-                        size="small"
+                      <TableButton
                         type="danger"
-                        plain
                         :disabled="!$hasPermission('delete')"
                         @click="removeNode(row.node)"
                       >
                         {{ t('Base.remove') }}
-                      </el-button>
+                      </TableButton>
                     </template>
                   </template>
                 </el-table-column>

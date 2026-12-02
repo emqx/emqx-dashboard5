@@ -8,7 +8,7 @@
     </div>
     <el-table
       ref="tableCom"
-      class="auth-table table-with-draggable"
+      class="auth-table table-with-draggable table-with-resource-icons"
       :data="authzList"
       v-loading.lock="isDataLoading"
       row-key="type"
@@ -20,9 +20,9 @@
               name: 'authorizationDetail',
               params: { type: row.type },
             }"
-            class="link"
+            class="first-column-with-icon-type"
           >
-            <img class="auth-img" :src="row.img" width="48" />
+            <img class="table-resource-icon" :src="row.img" />
             <span>{{ titleMap[row.type] }}</span>
           </router-link>
         </template>
@@ -41,15 +41,8 @@
           />
         </template>
       </el-table-column>
-      <el-table-column prop="oper" :label="$t('Base.operation')">
+      <el-table-column prop="oper" :label="$t('Base.operation')" min-width="120" align="right">
         <template #default="{ row, $index }">
-          <TableButton
-            :style="{ marginRight: '10px' }"
-            v-if="row.type === 'built_in_database'"
-            @click="routeToDetail(row, 'users')"
-          >
-            {{ $t('Auth.permissions') }}
-          </TableButton>
           <table-dropdown
             :row-data="row"
             :table-data-len="authzList.length"
@@ -60,7 +53,14 @@
             @move-down="moveAuthzDown($index)"
             @move-to-top="moveAuthzToTop(row)"
             @move-to-bottom="moveAuthzToBottom(row)"
-          />
+          >
+            <TableButton
+              v-if="row.type === 'built_in_database'"
+              @click="routeToDetail(row, 'users')"
+            >
+              {{ $t('Auth.permissions') }}
+            </TableButton>
+          </table-dropdown>
         </template>
       </el-table-column>
     </el-table>

@@ -31,7 +31,13 @@
         </el-row>
       </div>
       <template v-if="!isEmpty || namespaceFilter || isLoading">
-        <el-table :data="tableData" ref="TableCom" row-key="id" v-loading.lock="isLoading">
+        <el-table
+          :data="tableData"
+          ref="TableCom"
+          row-key="id"
+          v-loading.lock="isLoading"
+          class="table-with-resource-icons"
+        >
           <el-table-column :label="tl('name')" :min-width="120">
             <template #default="{ row }">
               <el-tooltip
@@ -47,7 +53,11 @@
                     class="first-column-with-icon-type link-detail"
                     :class="{ 'is-disabled': row.canNotView }"
                   >
-                    <img v-if="row.type" class="icon-type" :src="getBridgeIcon(row.type)" />
+                    <img
+                      v-if="row.type"
+                      class="table-resource-icon"
+                      :src="getBridgeIcon(row.type)"
+                    />
                     <div class="name-type-block">
                       <span class="name-data">
                         {{ row.name }}
@@ -98,7 +108,7 @@
             :label="t('BridgeSchema.common.description.label')"
             :min-width="108"
           />
-          <el-table-column :label="$t('Base.operation')" :min-width="168">
+          <el-table-column :label="$t('Base.operation')" :min-width="168" align="right">
             <template #default="{ row }">
               <el-tooltip
                 class="box-item"
@@ -107,7 +117,7 @@
                 :disabled="!row.canNotView"
                 :content="tl('canNotViewConnectorTip')"
               >
-                <div class="tooltip-content">
+                <div class="tooltip-content ml-auto">
                   <TableButton
                     v-if="isErrorStatus(row)"
                     :disabled="!$hasPermission('post') || row.canNotView"

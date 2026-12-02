@@ -12,7 +12,7 @@
         </template>
       </el-table-column>
       <el-table-column prop="description" :label="t('Base.note')" />
-      <el-table-column :label="$t('Base.operation')">
+      <el-table-column :label="$t('Base.operation')" align="right">
         <template #default="{ row }">
           <TableButton @click="goSchemaDetail(row.name)">
             {{ $t('Base.setting') }}
