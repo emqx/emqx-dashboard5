@@ -495,6 +495,14 @@
 .el-button--primary.is-plain {
   --el-button-border-color: var(--color-primary-border);
   --el-button-hover-border-color: var(--color-primary-border);
+  &.is-disabled {
+    &,
+    &:hover,
+    &:focus,
+    &:active {
+      border-color: var(--el-disabled-border-color);
+    }
+  }
 }
 .el-button {
   &.el-button--primary:not(.is-plain, .is-link, .is-text).is-disabled {
