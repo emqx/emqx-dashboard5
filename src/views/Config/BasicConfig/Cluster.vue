@@ -49,7 +49,7 @@
                 <el-table-column :label="t('Dashboard.version')" prop="version" width="200">
                   <template #default="{ row }">{{ row.version ?? '--' }}</template>
                 </el-table-column>
-                <el-table-column width="120">
+                <el-table-column width="120" align="right">
                   <template #header>
                     <!-- Invite Button -->
                     <el-tooltip
