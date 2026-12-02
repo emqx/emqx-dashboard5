@@ -13,6 +13,7 @@
       :empty-text="emptyTip"
       v-loading="isLoading"
       row-key="id"
+      :class="{ 'table-with-resource-icons': tableColumnFields.includes('id') }"
       @sort-change="handleSortChange"
     >
       <el-table-column :label="t('Base.tableNo')" width="60">
@@ -34,7 +35,7 @@
             :to="getDetailPageRoute(row)"
             class="first-column-with-icon-type"
           >
-            <img v-if="row.type" class="icon-type" :src="getBridgeIcon(row.type)" />
+            <img v-if="row.type" class="table-resource-icon" :src="getBridgeIcon(row.type)" />
             <div class="name-type-block">
               <span class="name-data">
                 {{ row.name }}
@@ -86,7 +87,7 @@
           <template v-else>{{ row[column] }}</template>
         </template>
       </el-table-column>
-      <el-table-column :label="$t('Base.operation')" :min-width="180">
+      <el-table-column :label="$t('Base.operation')" :min-width="180" align="right">
         <template #default="{ row }">
           <TableButton
             v-if="

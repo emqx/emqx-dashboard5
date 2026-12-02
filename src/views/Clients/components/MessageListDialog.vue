@@ -163,9 +163,9 @@ const columns = [
     width: payloadWidth,
     cellRenderer: ({ rowData }: any) => {
       return (
-        <table-button onClick={() => showPayload(rowData)}>
+        <el-button size="small" onClick={() => showPayload(rowData)}>
           {t('Extension.openPayload')}
-        </table-button>
+        </el-button>
       )
     },
   },

@@ -50,7 +50,7 @@
           <ExhookItemStatus :exhook="row" />
         </template>
       </el-table-column>
-      <el-table-column :label="$t('Base.operation')" :min-width="232">
+      <el-table-column :label="$t('Base.operation')" :min-width="232" align="right">
         <template #default="{ row, $index }">
           <TableButton @click="goExhookDetail(row, 'hooks')">
             {{ tl('hooks') }}

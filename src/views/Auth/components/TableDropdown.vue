@@ -1,5 +1,6 @@
 <template>
   <div class="table-dropdown">
+    <slot />
     <TableButton v-if="isAuthItem" @click="$emit('setting', rowData, 'settings')">
       {{ $t('Base.setting') }}
     </TableButton>
@@ -12,8 +13,8 @@
         <span>
           {{ $t('Base.more') }}
         </span>
-        <el-icon :size="8" class="icon-arrow" :class="{ rotate: dropdownVisible }">
-          <CaretBottom />
+        <el-icon :size="12" class="icon-arrow" :class="{ rotate: dropdownVisible }">
+          <ChevronDown />
         </el-icon>
       </TableButton>
       <template #dropdown>
@@ -59,12 +60,11 @@
 
 <script lang="ts">
 import { AuthnItem } from '@/types/auth'
-import { CaretBottom } from '@element-plus/icons-vue'
 import { ChevronDown, ChevronsDown, ChevronsUp, ChevronUp, Trash2 } from 'lucide-vue-next'
 
 export default defineComponent({
   name: 'TableDropdown',
-  components: { CaretBottom, ChevronUp, ChevronDown, ChevronsUp, ChevronsDown, Trash2 },
+  components: { ChevronUp, ChevronDown, ChevronsUp, ChevronsDown, Trash2 },
   props: {
     tableDataLen: {
       required: true,
@@ -125,3 +125,18 @@ export default defineComponent({
   },
 })
 </script>
+
+<style lang="scss" scoped>
+.table-dropdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  column-gap: 16px;
+
+  :deep(.el-button.table-button) {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+</style>

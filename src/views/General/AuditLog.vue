@@ -156,15 +156,11 @@
               {{ getLabelFromOpts(row.operation_result, requestResultOpt) || '--' }}
             </template>
           </el-table-column>
-          <el-table-column :label="t('Base.operation')" width="120">
+          <el-table-column :label="t('Base.operation')" width="120" align="right">
             <template #default="{ row }">
-              <el-button
-                v-if="getRequestDetails(row).length"
-                size="small"
-                @click="openRequestDetails(row)"
-              >
+              <TableButton v-if="getRequestDetails(row).length" @click="openRequestDetails(row)">
                 {{ t('Base.detail') }}
-              </el-button>
+              </TableButton>
               <span v-else>--</span>
             </template>
           </el-table-column>

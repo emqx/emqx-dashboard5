@@ -11,7 +11,7 @@
           {{ getLabelByValue(row.type) }}
         </template>
       </el-table-column>
-      <el-table-column :label="$t('Base.operation')" :min-width="150">
+      <el-table-column :label="$t('Base.operation')" :min-width="150" align="right">
         <template #default="{ row }">
           <TableButton @click="goSchemaDetail(row.name)">
             {{ $t('Base.setting') }}

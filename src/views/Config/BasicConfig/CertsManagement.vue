@@ -31,7 +31,7 @@
             </el-button>
           </template>
         </el-table-column>
-        <el-table-column :label="t('Base.operation')" width="180">
+        <el-table-column :label="t('Base.operation')" width="180" align="right">
           <template #default="{ row }">
             <TableButton :disabled="!$hasPermission('delete')" @click="editBundle(row.name)">
               {{ t('Base.edit') }}

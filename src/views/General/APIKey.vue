@@ -71,7 +71,7 @@
           />
         </template>
       </el-table-column>
-      <el-table-column :label="$t('Base.operation')" min-width="100">
+      <el-table-column :label="$t('Base.operation')" min-width="100" align="right">
         <template #default="{ row }">
           <TableButton :disabled="!$hasPermission('put')" @click="operateKeyItem('edit', row)">
             {{ tl('edit', 'Base') }}

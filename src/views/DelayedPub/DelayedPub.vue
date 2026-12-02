@@ -12,7 +12,7 @@
       <el-table-column :label="'QoS'" prop="qos" :min-width="84" />
       <el-table-column :label="'Payload'" :min-width="84">
         <template #default="{ row }">
-          <TableButton @click="checkPayload(row)">{{ tl('openPayload') }}</TableButton>
+          <el-button size="small" @click="checkPayload(row)">{{ tl('openPayload') }}</el-button>
         </template>
       </el-table-column>
       <el-table-column :label="$t('Base.clientid')" prop="from_clientid" :min-width="146" />
@@ -24,7 +24,7 @@
         </template>
       </el-table-column>
 
-      <el-table-column :label="$t('Base.operation')" :min-width="92">
+      <el-table-column :label="$t('Base.operation')" :min-width="92" align="right">
         <template #default="{ row }">
           <TableButton :disabled="!$hasPermission('delete')" @click="deleteDelayedInfo(row)">
             {{ $t('Base.delete') }}
@@ -127,8 +127,6 @@ onUnmounted(() => {
 
 <style lang="scss" scoped>
 .delayed-table {
-  :deep(.el-table__cell > .cell) {
-    padding: 0 12px;
-  }
+  --table-cell-padding-inline: 12px;
 }
 </style>

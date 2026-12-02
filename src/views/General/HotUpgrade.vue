@@ -24,7 +24,7 @@
         sortable
       />
       <el-table-column prop="current_vsn" :label="tl('currentVersion')" :min-width="160" sortable />
-      <el-table-column :label="t('Base.operation')" :min-width="240">
+      <el-table-column :label="t('Base.operation')" :min-width="240" align="right">
         <template #default="{ row }">
           <TableButton
             :disabled="!$hasPermission('post') || isUpgrading(row.status)"

@@ -1,13 +1,13 @@
-.auth-table {
-  &.el-table .cell,
-  .link {
+.auth-table.el-table {
+  .cell {
     display: flex;
     align-items: center;
   }
-  .auth-img {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    flex-basis: 48px;
+  .is-right > .cell {
+    justify-content: flex-end;
+  }
+  .name-type-block .type-data {
+    display: block;
+    margin-top: 4px;
   }
 }

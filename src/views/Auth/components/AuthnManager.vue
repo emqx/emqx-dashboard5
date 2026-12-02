@@ -48,7 +48,7 @@
           {{ row.is_superuser ? $t('Base.yes') : $t('Base.no') }}
         </template>
       </el-table-column>
-      <el-table-column :label="$t('Base.operation')">
+      <el-table-column :label="$t('Base.operation')" align="right">
         <template #default="{ row }">
           <TableButton v-if="canEdit" :disabled="!$hasPermission('put')" @click="handleEdit(row)">
             {{ $t('Base.edit') }}

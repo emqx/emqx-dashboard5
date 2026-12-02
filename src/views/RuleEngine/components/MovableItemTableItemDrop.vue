@@ -8,8 +8,8 @@
       <span>
         {{ t('Base.more') }}
       </span>
-      <el-icon :size="8" class="icon-arrow" :class="{ rotate: dropdownVisible }">
-        <CaretBottom />
+      <el-icon :size="12" class="icon-arrow" :class="{ rotate: dropdownVisible }">
+        <ChevronDown />
       </el-icon>
     </TableButton>
     <template #dropdown>
@@ -46,7 +46,6 @@
 </template>
 
 <script setup lang="ts">
-import { CaretBottom } from '@element-plus/icons-vue'
 import { ChevronDown, ChevronsDown, ChevronsUp, ChevronUp, Trash2 } from 'lucide-vue-next'
 
 defineProps({

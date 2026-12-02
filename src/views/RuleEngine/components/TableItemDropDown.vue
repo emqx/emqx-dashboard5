@@ -9,8 +9,8 @@
       <span>
         {{ $t('Base.more') }}
       </span>
-      <el-icon :size="8" class="icon-arrow" :class="{ rotate: dropdownVisible }">
-        <CaretBottom />
+      <el-icon :size="12" class="icon-arrow" :class="{ rotate: dropdownVisible }">
+        <ChevronDown />
       </el-icon>
     </TableButton>
     <template #dropdown>
@@ -44,8 +44,7 @@ export default defineComponent({
 
 <script setup lang="ts">
 import { PluginItem } from '@/types/plugin'
-import { CaretBottom } from '@element-plus/icons-vue'
-import { Copy, FilePlus, Trash2 } from 'lucide-vue-next'
+import { ChevronDown, Copy, FilePlus, Trash2 } from 'lucide-vue-next'
 
 const { t } = useI18n()
 const tl = (key: string, moduleName = 'RuleEngine') => t(`${moduleName}.${key}`)

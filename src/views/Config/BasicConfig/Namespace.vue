@@ -58,7 +58,7 @@
           {{ dateFormat(row.created_at) }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('Base.operation')" :min-width="224">
+      <el-table-column :label="t('Base.operation')" :min-width="224" align="right">
         <template #default="{ row }">
           <el-tooltip
             placement="top"

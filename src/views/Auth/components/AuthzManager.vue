@@ -79,14 +79,8 @@
           {{ row.retain === 'all' ? t('Base.all') : row.retain }}
         </template>
       </el-table-column>
-      <el-table-column :label="t('Base.operation')" min-width="210">
+      <el-table-column :label="t('Base.operation')" min-width="210" align="right">
         <template #default="{ row, $index }">
-          <TableButton :disabled="!$hasPermission('put')" @click="handleEdit(row, $index)">
-            {{ $t('Base.edit') }}
-          </TableButton>
-          <TableButton :disabled="!$hasPermission('delete')" @click="handleDelete(row, $index)">
-            {{ $t('Base.delete') }}
-          </TableButton>
           <TableDropdown
             :row-data="row"
             :position="$index"
@@ -96,7 +90,14 @@
             @move-down="relativeMove($index, 1)"
             @move-to-top="absoluteMove($index, 0)"
             @move-to-bottom="absoluteMove($index, allTableData.length - 1)"
-          />
+          >
+            <TableButton :disabled="!$hasPermission('put')" @click="handleEdit(row, $index)">
+              {{ $t('Base.edit') }}
+            </TableButton>
+            <TableButton :disabled="!$hasPermission('delete')" @click="handleDelete(row, $index)">
+              {{ $t('Base.delete') }}
+            </TableButton>
+          </TableDropdown>
         </template>
       </el-table-column>
     </el-table>
@@ -124,7 +125,7 @@
             {{ row.rules.length }}
           </template>
         </el-table-column>
-        <el-table-column :label="$t('Base.operation')">
+        <el-table-column :label="$t('Base.operation')" align="right">
           <template #default="{ row, $index }">
             <TableButton :disabled="!$hasPermission('put')" @click="handleEdit(row, $index)">
               {{ $t('Base.edit') }}
@@ -602,9 +603,6 @@ const { tableCom, initSortable } = useSortableTable(handleOrderChanged)
         }
       }
     }
-  }
-  .table-dropdown {
-    display: inline-flex;
   }
 }
 .button-bar {

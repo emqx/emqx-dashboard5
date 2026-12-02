@@ -110,7 +110,7 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column :label="t('Base.operation')" min-width="152">
+        <el-table-column :label="t('Base.operation')" min-width="152" align="right">
           <template #default="{ row }">
             <TableButton
               :disabled="!$hasPermission('post') || !row.org_id || !row.unit_id || !row.agent_id"

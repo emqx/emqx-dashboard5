@@ -67,7 +67,7 @@
           :label="t('BasicConfig.namespace')"
           :min-width="108"
         />
-        <el-table-column :label="$t('Base.operation')">
+        <el-table-column :label="$t('Base.operation')" align="right">
           <template #default="{ row }">
             <TableButton :disabled="!$hasPermission('put')" @click="goEditWebhook(row)">
               {{ $t('Base.edit') }}
