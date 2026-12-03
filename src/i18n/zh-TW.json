@@ -674,6 +674,8 @@
     "deleteLastTrustedCaConfirm": "刪除最後一張憑證會同時移除 CA 檔案。確認刪除 {subject}（SHA-256 指紋 {fingerprint}）？",
     "replaceCaFileHelp": "儲存後，將以新檔案中的 CA 憑證為準。未包含在新檔案中的現有 CA 憑證將被移除。",
     "replaceCaFile": "替換 CA 檔案",
+    "deleteCaFile": "刪除 CA 檔案",
+    "deleteCaFileConfirm": "刪除 CA 檔案將移除此憑證包中的所有受信任 CA。確認刪除？",
     "uploadCaFile": "上傳 CA 檔案",
     "cancelCaFileReplacement": "取消檔案修改",
     "mqtt": "MQTT",
