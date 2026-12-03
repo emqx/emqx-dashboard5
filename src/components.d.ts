@@ -101,6 +101,7 @@ declare module 'vue' {
     TipContainer: typeof import('./components/TipContainer.vue')['default']
     TLSBaseConfig: typeof import('./components/TLSConfig/TLSBaseConfig.vue')['default']
     TLSEnableConfig: typeof import('./components/TLSConfig/TLSEnableConfig.vue')['default']
+    TrustedCaCertificates: typeof import('./components/TLSConfig/TrustedCaCertificates.vue')['default']
     TypeMetrics: typeof import('./components/Metrics/TypeMetrics.vue')['default']
     TypeMetricsItem: typeof import('./components/Metrics/TypeMetricsItem.vue')['default']
   }

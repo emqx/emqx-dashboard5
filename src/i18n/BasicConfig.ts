@@ -11,6 +11,90 @@ export default {
     zh: 'PEM 缓存清理成功',
     en: 'PEM cache cleared successfully',
   },
+  trustedCaCertificates: {
+    zh: '受信任 CA',
+    en: 'Trusted CAs',
+  },
+  trustedCaSubject: {
+    zh: '证书主题',
+    en: 'Certificate subject',
+  },
+  trustedCaDetails: {
+    zh: 'CA 证书详情',
+    en: 'CA Certificate Details',
+  },
+  trustedCaExpiresOn: {
+    zh: '到期日期：{date}',
+    en: 'Expires {date}',
+  },
+  trustedCaInvalidCertificate: {
+    zh: '无效的 X.509 证书',
+    en: 'Invalid X.509 certificate',
+  },
+  trustedCaIssuer: {
+    zh: '签发者',
+    en: 'Issuer',
+  },
+  trustedCaSerialNumber: {
+    zh: '序列号',
+    en: 'Serial number',
+  },
+  trustedCaValidity: {
+    zh: '有效期',
+    en: 'Validity',
+  },
+  trustedCaFingerprint: {
+    zh: 'SHA-256 指纹',
+    en: 'SHA-256 fingerprint',
+  },
+  copyTrustedCaFingerprint: {
+    zh: '复制指纹',
+    en: 'Copy fingerprint',
+  },
+  noTrustedCaCertificates: {
+    zh: '此证书包暂无受信任 CA',
+    en: 'This bundle has no trusted CAs',
+  },
+  trustedCaLoadFailed: {
+    zh: '无法加载受信任 CA',
+    en: 'Could not load trusted CAs',
+  },
+  appendTrustedCa: {
+    zh: '追加受信任 CA',
+    en: 'Append Trusted CAs',
+  },
+  trustedCaPem: {
+    zh: 'CA 证书（PEM）',
+    en: 'CA certificates (PEM)',
+  },
+  appendTrustedCaResult: {
+    zh: '新增 {added} 张 CA 证书，合计 {total} 张',
+    en: '{added} CA certificate(s) added, {total} in total',
+  },
+  deleteTrustedCaConfirm: {
+    zh: '确认从证书包中删除 {subject}（SHA-256 指纹 {fingerprint}）？',
+    en: 'Remove {subject} (SHA-256 fingerprint {fingerprint}) from this bundle?',
+  },
+  deleteLastTrustedCaConfirm: {
+    zh: '删除最后一张证书会同时移除 CA 文件。确认删除 {subject}（SHA-256 指纹 {fingerprint}）？',
+    en: 'Removing the last certificate also removes the CA file. Remove {subject} (SHA-256 fingerprint {fingerprint})?',
+  },
+  replaceCaFileHelp: {
+    zh: '保存后，将以新文件中的 CA 证书为准。未包含在新文件中的现有 CA 证书将被移除。',
+    en: 'After saving, only the CA certificates in the new file will be trusted. Existing CA certificates omitted from the new file will be removed.',
+  },
+  replaceCaFile: {
+    zh: '替换 CA 文件',
+    en: 'Replace CA File',
+  },
+  uploadCaFile: {
+    zh: '上传 CA 文件',
+    en: 'Upload CA File',
+  },
+  cancelCaFileReplacement: {
+    zh: '取消文件修改',
+    en: 'Discard File Change',
+  },
   mqtt: {
     zh: 'MQTT',
     en: 'MQTT',

@@ -13,7 +13,7 @@
         </div>
         <div>
           <el-button
-            v-if="canCleanPemCache"
+            v-if="hasGlobalSystemPermission"
             :disabled="!$hasPermission('post')"
             :loading="isCleaningPemCache"
             @click="openPemCacheDialog"
@@ -60,7 +60,7 @@
       <el-button
         type="primary"
         :loading="isCleaningPemCache"
-        :disabled="!canCleanPemCache || !$hasPermission('post')"
+        :disabled="!hasGlobalSystemPermission || !$hasPermission('post')"
         @click="handleCleanPemCache"
       >
         {{ t('Base.confirm') }}
@@ -72,6 +72,7 @@
     :bundle-name="currentBundleName"
     :namespace="selectedNamespace"
     :global-only="!isMultiTenancyEnabled"
+    :can-manage-trusted-cas="hasGlobalSystemPermission"
     @submit="handleSubmit"
   />
   <CertBundleInUseDialog v-model="isInUseDialogShow" :referencing-configs="referencingConfigs" />
@@ -86,24 +87,25 @@ import CertBundleInUseDialog, {
   type ReferencingConfigs,
 } from '@/components/TLSConfig/CertBundleInUseDialog.vue'
 import useMultiTenancyEnabled from '@/hooks/Config/useMultiTenancyEnabled'
+import useGlobalSystemPermission from '@/hooks/useGlobalSystemPermission'
 import { CertBundleOut, ManagedCerts } from '@/types/typeAlias'
 import { cleanPemCache } from '@/api/tlsManagement'
 
 const { t } = useI18n()
 const isMultiTenancyEnabled = useMultiTenancyEnabled()
-const { canCleanPemCache, refreshPermissions } = usePemCachePermission()
+const { hasGlobalSystemPermission, refreshPermissions } = useGlobalSystemPermission()
 onMounted(refreshPermissions)
 
 const isCleaningPemCache = ref(false)
 const isPemCacheDialogShow = ref(false)
 const openPemCacheDialog = () => {
-  if (canCleanPemCache.value && !isCleaningPemCache.value) {
+  if (hasGlobalSystemPermission.value && !isCleaningPemCache.value) {
     isPemCacheDialogShow.value = true
   }
 }
 
 const handleCleanPemCache = async () => {
-  if (!canCleanPemCache.value || isCleaningPemCache.value) {
+  if (!hasGlobalSystemPermission.value || isCleaningPemCache.value) {
     return
   }
   isCleaningPemCache.value = true
@@ -141,13 +143,20 @@ const editBundle = (name: string) => {
 const certBundleList = ref<CertBundleOut[]>([])
 const { getCertBundleList: requestCertBundleList, deleteCertBundle } = useCertBundle()
 const getCertBundleList = async () => {
+  const requestedNamespace = selectedNamespace.value
+  certBundleList.value = []
   try {
     isLoading.value = true
-    certBundleList.value = await requestCertBundleList(selectedNamespace.value)
-  } catch (error) {
-    //
+    const bundles = await requestCertBundleList(requestedNamespace)
+    if (requestedNamespace === selectedNamespace.value) {
+      certBundleList.value = bundles
+    }
+  } catch {
+    // Errors are displayed by the HTTP client.
   } finally {
-    isLoading.value = false
+    if (requestedNamespace === selectedNamespace.value) {
+      isLoading.value = false
+    }
   }
 }
 
@@ -179,16 +188,7 @@ const handleDelete = async (row: CertBundleOut) => {
   }
 }
 
-;(async () => {
-  try {
-    isLoading.value = true
-    await getCertBundleList()
-  } catch (error) {
-    //
-  } finally {
-    isLoading.value = false
-  }
-})()
+getCertBundleList()
 </script>
 
 <style lang="scss">

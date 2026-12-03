@@ -2447,6 +2447,22 @@
       },
       {
         "method": "post",
+        "path": "/certs/global/name/:name/trusts",
+        "name_label": {
+          "en": "Append trusted CA certificates to a global bundle",
+          "zh": "向全局证书包追加受信任 CA"
+        }
+      },
+      {
+        "method": "delete",
+        "path": "/certs/global/name/:name/trusts/:fingerprint",
+        "name_label": {
+          "en": "Remove a trusted CA certificate from a global bundle",
+          "zh": "从全局证书包删除一张受信任 CA"
+        }
+      },
+      {
+        "method": "post",
         "path": "/certs/pem_cache_clean",
         "name_label": {
           "en": "Clean the PEM cache on all nodes",

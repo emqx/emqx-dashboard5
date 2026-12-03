@@ -3,6 +3,7 @@
     ref="formRef"
     :model="record"
     :rules="rules"
+    :disabled="disabled"
     v-loading="isLoading"
     label-position="top"
     class="cert-bundle-create-form"
@@ -75,13 +76,18 @@
       />
     </el-form-item>
 
-    <el-form-item prop="ca" label="CA Cert">
-      <CertFileInput
-        v-model="record.ca"
-        :is-edit="isEditing"
-        :placeholder="t('Base.certPlaceholder')"
-      />
-    </el-form-item>
+    <slot name="ca">
+      <el-form-item prop="ca" label="CA Cert">
+        <CertFileInput
+          v-model="record.ca"
+          :is-edit="isEditing"
+          :placeholder="t('Base.certPlaceholder')"
+        />
+        <p v-if="isEditing" class="mt-1 text-xs">
+          {{ t('BasicConfig.replaceCaFileHelp') }}
+        </p>
+      </el-form-item>
+    </slot>
   </el-form>
 </template>
 
@@ -93,6 +99,7 @@ import type { FormInstance } from 'element-plus'
 const props = defineProps<{
   modelValue: CertBundleForm
   isEditing?: boolean
+  disabled?: boolean
   /**
    * not data integration
    */

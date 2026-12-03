@@ -169,7 +169,14 @@ import {
   MqMqIndividualLimitsOnFull,
 } from './schemas/messageQueue.schemas'
 import type { GetTraceNameLog200, GetTraceNameLogParams } from './schemas/trace.schemas'
-import { EmqxMgmtApiCertsBundleOut, EmqxMgmtApiCertsFilesIn } from './schemas/tlsManagement.schemas'
+import type {
+  EmqxMgmtApiCertsBundleOut,
+  EmqxMgmtApiCertsFilesIn,
+  EmqxMgmtApiCertsTrustedCertOut,
+  EmqxMgmtApiCertsTrustsDeleteOut,
+  EmqxMgmtApiCertsTrustsIn,
+  EmqxMgmtApiCertsTrustsMergeOut,
+} from './schemas/tlsManagement.schemas'
 import type {
   PostStreamsBody,
   PutStreamNameBody,
@@ -420,6 +427,10 @@ export type CertBundleOut = EmqxMgmtApiCertsBundleOut
 export type CertBundleIn = EmqxMgmtApiCertsFilesIn
 export type CertBundleInfo = Partial<Record<keyof CertBundleIn, { path: string }>>
 export type NamespaceCertBundleInfo = CertBundleInfo
+export type TrustedCaCertificate = EmqxMgmtApiCertsTrustedCertOut
+export type TrustedCaAppendIn = EmqxMgmtApiCertsTrustsIn
+export type TrustedCaAppendOut = EmqxMgmtApiCertsTrustsMergeOut
+export type TrustedCaDeleteOut = EmqxMgmtApiCertsTrustsDeleteOut
 export type ManagedCerts = EmqxManagedCerts
 export type ManagedCertsServer = EmqxManagedCertsServer
 

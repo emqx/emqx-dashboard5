@@ -53,19 +53,22 @@ const useCertBundle = () => {
     }
   }
 
-  const submitCertBundle = async (form: CertBundleForm) => {
-    try {
-      const { name, namespace, ...data } = form
-      const dataToSubmit = checkNOmitFromObj(cloneDeep(data))
-      if (namespace) {
-        await postNamespaceCertBundle(namespace, name, dataToSubmit)
-      } else {
-        await postGlobalCertBundle(name, dataToSubmit)
+  const submitCertBundle = async (form: CertBundleForm, initialForm?: CertBundleForm) => {
+    const { name, namespace, ...files } = form
+    const data: CertBundleIn = {}
+    // Existing values are server paths. Upload only file contents supplied in this edit.
+    for (const kind of Object.keys(files) as (keyof CertBundleIn)[]) {
+      const value = files[kind]
+      if (value && value !== initialForm?.[kind]) {
+        data[kind] = value
       }
-      return Promise.resolve()
-    } catch (error) {
-      return Promise.reject(error)
     }
+    if (initialForm && Object.keys(data).length === 0) {
+      return
+    }
+    return namespace
+      ? postNamespaceCertBundle(namespace, name, data)
+      : postGlobalCertBundle(name, data)
   }
 
   const deleteCertFile = (formData: CertBundleForm, kind: CertKind) => {

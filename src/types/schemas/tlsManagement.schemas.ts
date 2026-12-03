@@ -122,6 +122,123 @@ export type GetCertsNsNamespaceList500 = {
   message?: string
 }
 
+export type DeleteCertsGlobalNameNameTrustsFingerprint500Code =
+  (typeof DeleteCertsGlobalNameNameTrustsFingerprint500Code)[keyof typeof DeleteCertsGlobalNameNameTrustsFingerprint500Code]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const DeleteCertsGlobalNameNameTrustsFingerprint500Code = {
+  INTERNAL_ERROR: 'INTERNAL_ERROR',
+} as const
+
+export type DeleteCertsGlobalNameNameTrustsFingerprint500 = {
+  code?: DeleteCertsGlobalNameNameTrustsFingerprint500Code
+  message?: string
+}
+
+export type DeleteCertsGlobalNameNameTrustsFingerprint404Code =
+  (typeof DeleteCertsGlobalNameNameTrustsFingerprint404Code)[keyof typeof DeleteCertsGlobalNameNameTrustsFingerprint404Code]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const DeleteCertsGlobalNameNameTrustsFingerprint404Code = {
+  NOT_FOUND: 'NOT_FOUND',
+} as const
+
+export type DeleteCertsGlobalNameNameTrustsFingerprint404 = {
+  code?: DeleteCertsGlobalNameNameTrustsFingerprint404Code
+  message?: string
+}
+
+export type DeleteCertsGlobalNameNameTrustsFingerprint400Code =
+  (typeof DeleteCertsGlobalNameNameTrustsFingerprint400Code)[keyof typeof DeleteCertsGlobalNameNameTrustsFingerprint400Code]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const DeleteCertsGlobalNameNameTrustsFingerprint400Code = {
+  BAD_REQUEST: 'BAD_REQUEST',
+} as const
+
+export type DeleteCertsGlobalNameNameTrustsFingerprint400 = {
+  code?: DeleteCertsGlobalNameNameTrustsFingerprint400Code
+  message?: string
+}
+
+export type PostCertsGlobalNameNameTrusts500Code =
+  (typeof PostCertsGlobalNameNameTrusts500Code)[keyof typeof PostCertsGlobalNameNameTrusts500Code]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const PostCertsGlobalNameNameTrusts500Code = {
+  INTERNAL_ERROR: 'INTERNAL_ERROR',
+} as const
+
+export type PostCertsGlobalNameNameTrusts500 = {
+  code?: PostCertsGlobalNameNameTrusts500Code
+  message?: string
+}
+
+export type PostCertsGlobalNameNameTrusts404Code =
+  (typeof PostCertsGlobalNameNameTrusts404Code)[keyof typeof PostCertsGlobalNameNameTrusts404Code]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const PostCertsGlobalNameNameTrusts404Code = {
+  NOT_FOUND: 'NOT_FOUND',
+} as const
+
+export type PostCertsGlobalNameNameTrusts404 = {
+  code?: PostCertsGlobalNameNameTrusts404Code
+  message?: string
+}
+
+export type PostCertsGlobalNameNameTrusts400Code =
+  (typeof PostCertsGlobalNameNameTrusts400Code)[keyof typeof PostCertsGlobalNameNameTrusts400Code]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const PostCertsGlobalNameNameTrusts400Code = {
+  BAD_REQUEST: 'BAD_REQUEST',
+} as const
+
+export type PostCertsGlobalNameNameTrusts400 = {
+  code?: PostCertsGlobalNameNameTrusts400Code
+  message?: string
+}
+
+export type GetCertsGlobalNameNameTrusts500Code =
+  (typeof GetCertsGlobalNameNameTrusts500Code)[keyof typeof GetCertsGlobalNameNameTrusts500Code]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const GetCertsGlobalNameNameTrusts500Code = {
+  INTERNAL_ERROR: 'INTERNAL_ERROR',
+} as const
+
+export type GetCertsGlobalNameNameTrusts500 = {
+  code?: GetCertsGlobalNameNameTrusts500Code
+  message?: string
+}
+
+export type GetCertsGlobalNameNameTrusts404Code =
+  (typeof GetCertsGlobalNameNameTrusts404Code)[keyof typeof GetCertsGlobalNameNameTrusts404Code]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const GetCertsGlobalNameNameTrusts404Code = {
+  NOT_FOUND: 'NOT_FOUND',
+} as const
+
+export type GetCertsGlobalNameNameTrusts404 = {
+  code?: GetCertsGlobalNameNameTrusts404Code
+  message?: string
+}
+
+export type GetCertsGlobalNameNameTrusts400Code =
+  (typeof GetCertsGlobalNameNameTrusts400Code)[keyof typeof GetCertsGlobalNameNameTrusts400Code]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const GetCertsGlobalNameNameTrusts400Code = {
+  BAD_REQUEST: 'BAD_REQUEST',
+} as const
+
+export type GetCertsGlobalNameNameTrusts400 = {
+  code?: GetCertsGlobalNameNameTrusts400Code
+  message?: string
+}
+
 export type PostCertsGlobalNameName500Code =
   (typeof PostCertsGlobalNameName500Code)[keyof typeof PostCertsGlobalNameName500Code]
 
@@ -231,6 +348,31 @@ export const GetCertsGlobalList500Code = {
 export type GetCertsGlobalList500 = {
   code?: GetCertsGlobalList500Code
   message?: string
+}
+
+export interface EmqxMgmtApiCertsTrustsMergeOut {
+  /** @minimum 0 */
+  added?: number
+  /** @minimum 0 */
+  total?: number
+}
+
+export interface EmqxMgmtApiCertsTrustsIn {
+  ca: string
+}
+
+export interface EmqxMgmtApiCertsTrustsDeleteOut {
+  /** @minimum 0 */
+  total?: number
+}
+
+export interface EmqxMgmtApiCertsTrustedCertOut {
+  fingerprint: string
+  issuer?: string
+  not_after?: string
+  not_before?: string
+  serial_number?: string
+  subject?: string
 }
 
 export interface EmqxMgmtApiCertsFilesIn {
