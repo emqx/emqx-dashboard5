@@ -11,11 +11,38 @@
         </el-button>
       </div>
     </div>
-    <div v-if="caFilePath" class="mb-3 flex flex-wrap items-baseline gap-x-2 text-xs">
-      <span class="[overflow-wrap:anywhere]">{{ t('Base.filePath') }} · {{ caFilePath }}</span>
-      <el-button link type="primary" size="small" @click="copyText(caFilePath)">
-        {{ t('Base.copyFilePath') }}
-      </el-button>
+    <div v-if="caFilePath" class="mb-3 flex items-center gap-2 text-xs">
+      <span class="min-w-0 flex-1 [overflow-wrap:anywhere]">
+        {{ t('Base.filePath') }} · {{ caFilePath }}
+      </span>
+      <div class="flex shrink-0 items-center gap-1">
+        <el-tooltip :content="t('Base.copyFilePath')" :trigger="['hover', 'focus']" placement="top">
+          <el-button
+            text
+            size="small"
+            :icon="DocumentCopy"
+            :aria-label="t('Base.copyFilePath')"
+            @click="copyText(caFilePath)"
+          />
+        </el-tooltip>
+        <el-tooltip
+          v-if="canManage && !isReplacingCaFile"
+          :content="t('BasicConfig.deleteCaFile')"
+          :trigger="['hover', 'focus']"
+          placement="top"
+        >
+          <el-button
+            class="!ml-0"
+            text
+            type="danger"
+            size="small"
+            :icon="Delete"
+            :aria-label="t('BasicConfig.deleteCaFile')"
+            :disabled="actionsDisabled"
+            @click="handleDelete()"
+          />
+        </el-tooltip>
+      </div>
     </div>
     <div v-if="isReplacingCaFile" class="mb-3">
       <el-form-item prop="ca" :label="caFileAction">
@@ -154,13 +181,16 @@
 <script setup lang="ts">
 import {
   appendGlobalTrustedCaCertificates,
+  deleteGlobalCertBundle,
   deleteGlobalTrustedCaCertificate,
   getGlobalTrustedCaCertificates,
 } from '@/api/tlsManagement'
 import getErrorMessage from '@/common/getHTTPErrorMessage'
 import HTTPErrorMessage from '@/common/HTTPErrorMessage'
 import type { ReferencingConfigs } from '@/hooks/useCertBundle'
+import { CertKind } from '@/types/enum'
 import type { TrustedCaCertificate } from '@/types/typeAlias'
+import { Delete, DocumentCopy } from '@element-plus/icons-vue'
 import { isAxiosError } from 'axios'
 import dayjs from 'dayjs'
 import type { VNode } from 'vue'
@@ -254,13 +284,18 @@ const handleAppend = async () => {
   }
 }
 
-const handleDelete = async ({ subject, fingerprint }: TrustedCaCertificate) => {
-  const confirmMessage = t(
-    certificates.value.every((cert) => cert.fingerprint === fingerprint)
-      ? 'BasicConfig.deleteLastTrustedCaConfirm'
-      : 'BasicConfig.deleteTrustedCaConfirm',
-    { subject: subject ?? t('BasicConfig.trustedCaInvalidCertificate'), fingerprint },
-  )
+const handleDelete = async (certificate?: TrustedCaCertificate) => {
+  const confirmMessage = certificate
+    ? t(
+        certificates.value.every((cert) => cert.fingerprint === certificate.fingerprint)
+          ? 'BasicConfig.deleteLastTrustedCaConfirm'
+          : 'BasicConfig.deleteTrustedCaConfirm',
+        {
+          subject: certificate.subject ?? t('BasicConfig.trustedCaInvalidCertificate'),
+          fingerprint: certificate.fingerprint,
+        },
+      )
+    : t('BasicConfig.deleteCaFileConfirm')
   try {
     await operationWarning(confirmMessage, {
       confirmButtonClass: 'confirm-danger',
@@ -273,7 +308,16 @@ const handleDelete = async ({ subject, fingerprint }: TrustedCaCertificate) => {
   }
   mutating.value = true
   try {
-    const { total } = await deleteGlobalTrustedCaCertificate(props.bundleName, fingerprint)
+    let total = 0
+    if (certificate) {
+      const result = await deleteGlobalTrustedCaCertificate(
+        props.bundleName,
+        certificate.fingerprint,
+      )
+      total = result.total
+    } else {
+      await deleteGlobalCertBundle(props.bundleName, { kind: CertKind.CA })
+    }
     ElMessage.success(t('Base.deleteSuccess'))
     await refreshAfterChange(total)
   } catch (error) {

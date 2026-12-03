@@ -87,6 +87,14 @@ export default {
     zh: '替换 CA 文件',
     en: 'Replace CA File',
   },
+  deleteCaFile: {
+    zh: '删除 CA 文件',
+    en: 'Delete CA File',
+  },
+  deleteCaFileConfirm: {
+    zh: '删除 CA 文件将移除此证书包中的所有受信任 CA。确认删除？',
+    en: 'Deleting the CA file removes all trusted CAs from this bundle. Delete the file?',
+  },
   uploadCaFile: {
     zh: '上传 CA 文件',
     en: 'Upload CA File',
