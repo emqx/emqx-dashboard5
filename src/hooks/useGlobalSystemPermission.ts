@@ -1,11 +1,12 @@
 import { loadCurrentUser } from '@/api/function'
 import store from '@/store'
+import { UserRole } from '@/types/enum'
 import { computed, ref, watch } from 'vue'
 
-export default function usePemCachePermission() {
+export default function useGlobalSystemPermission() {
   const hasSystemScope = ref(false)
   const isGlobalAdmin = computed(
-    () => store.state.user.role === 'administrator' && !store.getters.isNamespaceUser,
+    () => store.state.user.role === UserRole.Admin && !store.getters.isNamespaceUser,
   )
   let requestId = 0
 
@@ -24,17 +25,17 @@ export default function usePemCachePermission() {
     const currentRequest = requestId
     try {
       const user = await loadCurrentUser()
-      if (currentRequest !== requestId || user.role !== 'administrator') {
+      if (currentRequest !== requestId || user.role !== UserRole.Admin) {
         return
       }
       hasSystemScope.value = user.scopes.includes('system')
     } catch {
-      // Keep cache cleanup hidden when user permissions cannot be verified.
+      // Keep system actions hidden when user permissions cannot be verified.
     }
   }
 
   return {
-    canCleanPemCache: computed(() => isGlobalAdmin.value && hasSystemScope.value),
+    hasGlobalSystemPermission: computed(() => isGlobalAdmin.value && hasSystemScope.value),
     refreshPermissions,
   }
 }

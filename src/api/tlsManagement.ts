@@ -5,9 +5,32 @@ import type {
   CertBundleInfo,
   CertBundleOut,
   NamespaceCertBundleInfo,
+  TrustedCaAppendIn,
+  TrustedCaAppendOut,
+  TrustedCaCertificate,
+  TrustedCaDeleteOut,
 } from '@/types/typeAlias'
 
 const CERT_CUSTOM_ERRORS = [400]
+
+const globalTrustsPath = (name: string) => `/certs/global/name/${encodeURIComponent(name)}/trusts`
+
+export const getGlobalTrustedCaCertificates = (name: string): Promise<TrustedCaCertificate[]> =>
+  http.get(globalTrustsPath(name), { errorsHandleCustom: [400, 403, 404, 405, 500] })
+
+export const appendGlobalTrustedCaCertificates = (
+  name: string,
+  data: TrustedCaAppendIn,
+): Promise<Required<TrustedCaAppendOut>> =>
+  http.post(globalTrustsPath(name), data, { keepSpaces: true })
+
+export const deleteGlobalTrustedCaCertificate = (
+  name: string,
+  fingerprint: string,
+): Promise<Required<TrustedCaDeleteOut>> =>
+  http.delete(`${globalTrustsPath(name)}/${encodeURIComponent(fingerprint)}`, {
+    errorsHandleCustom: CERT_CUSTOM_ERRORS,
+  })
 
 export const cleanPemCache = (): Promise<void> => {
   return http.post('/certs/pem_cache_clean')

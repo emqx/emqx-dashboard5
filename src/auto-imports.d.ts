@@ -408,6 +408,7 @@ declare global {
   const useGetInfoFromComponents: typeof import('./hooks/Rule/bridge/useGetInfoFromComponents')['default']
   const useGetInfoFromQuery: typeof import('./hooks/useGetInfoFromQuery')['default']
   const useGetRootFiles: typeof import('./hooks/Rule/schema/useGetRootFiles')['default']
+  const useGlobalSystemPermission: typeof import('./hooks/useGlobalSystemPermission')['default']
   const useGuide: typeof import('./hooks/useGuide')['default']
   const useHTTPConfigForm: typeof import('./hooks/Auth/useHTTPConfigForm')['default']
   const useHandleActionItem: typeof import('./hooks/Rule/action/useHandleActionItem')['default']
@@ -471,7 +472,6 @@ declare global {
   const usePassword: typeof import('./hooks/usePassword')['default']
   const usePasswordHashRules: typeof import('./hooks/Auth/usePasswordHashAlgorithmData')['usePasswordHashRules']
   const usePathInMenu: typeof import('./hooks/useMenus')['usePathInMenu']
-  const usePemCachePermission: typeof import('./hooks/usePemCachePermission')['default']
   const usePieChart: typeof import('./hooks/useMetrics')['usePieChart']
   const usePluginItem: typeof import('./hooks/Plugins/usePluginItem')['default']
   const usePluginStatus: typeof import('./hooks/Plugins/usePluginStatus')['default']
@@ -1039,6 +1039,7 @@ declare module 'vue' {
     readonly useGetInfoFromComponents: UnwrapRef<typeof import('./hooks/Rule/bridge/useGetInfoFromComponents')['default']>
     readonly useGetInfoFromQuery: UnwrapRef<typeof import('./hooks/useGetInfoFromQuery')['default']>
     readonly useGetRootFiles: UnwrapRef<typeof import('./hooks/Rule/schema/useGetRootFiles')['default']>
+    readonly useGlobalSystemPermission: UnwrapRef<typeof import('./hooks/useGlobalSystemPermission')['default']>
     readonly useGuide: UnwrapRef<typeof import('./hooks/useGuide')['default']>
     readonly useHTTPConfigForm: UnwrapRef<typeof import('./hooks/Auth/useHTTPConfigForm')['default']>
     readonly useHandleActionItem: UnwrapRef<typeof import('./hooks/Rule/action/useHandleActionItem')['default']>
@@ -1102,7 +1103,6 @@ declare module 'vue' {
     readonly usePassword: UnwrapRef<typeof import('./hooks/usePassword')['default']>
     readonly usePasswordHashRules: UnwrapRef<typeof import('./hooks/Auth/usePasswordHashAlgorithmData')['usePasswordHashRules']>
     readonly usePathInMenu: UnwrapRef<typeof import('./hooks/useMenus')['usePathInMenu']>
-    readonly usePemCachePermission: UnwrapRef<typeof import('./hooks/usePemCachePermission')['default']>
     readonly usePieChart: UnwrapRef<typeof import('./hooks/useMetrics')['usePieChart']>
     readonly usePluginItem: UnwrapRef<typeof import('./hooks/Plugins/usePluginItem')['default']>
     readonly usePluginStatus: UnwrapRef<typeof import('./hooks/Plugins/usePluginStatus')['default']>
