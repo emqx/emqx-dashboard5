@@ -357,6 +357,7 @@ declare global {
   const useDeleteSource: typeof import('./hooks/Rule/action/useHandleSourceItem')['useDeleteSource']
   const useDeliveryDroppedDetails: typeof import('./hooks/useDroppedDetail')['useDeliveryDroppedDetails']
   const useDetectIsComInSinglePage: typeof import('./hooks/useDetectIsComInSinglePage')['default']
+  const useDialogDiscardConfirm: typeof import('./hooks/useDialogDiscardConfirm')['default']
   const useDocLink: typeof import('./hooks/useDocLink')['default']
   const useDroppedCharts: typeof import('./hooks/useDroppedDetail')['useDroppedCharts']
   const useDurationStr: typeof import('./hooks/useDurationStr')['default']
@@ -935,6 +936,7 @@ declare module 'vue' {
     readonly useDeleteSource: UnwrapRef<typeof import('./hooks/Rule/action/useHandleSourceItem')['useDeleteSource']>
     readonly useDeliveryDroppedDetails: UnwrapRef<typeof import('./hooks/useDroppedDetail')['useDeliveryDroppedDetails']>
     readonly useDetectIsComInSinglePage: UnwrapRef<typeof import('./hooks/useDetectIsComInSinglePage')['default']>
+    readonly useDialogDiscardConfirm: UnwrapRef<typeof import('./hooks/useDialogDiscardConfirm')['default']>
     readonly useDocLink: UnwrapRef<typeof import('./hooks/useDocLink')['default']>
     readonly useDroppedCharts: UnwrapRef<typeof import('./hooks/useDroppedDetail')['useDroppedCharts']>
     readonly useDurationStr: UnwrapRef<typeof import('./hooks/useDurationStr')['default']>

@@ -5,6 +5,8 @@
     destroy-on-close
     :title="tl('preview')"
     size="700px"
+    :close-on-click-modal="false"
+    :before-close="beforeClose"
   >
     <el-form ref="FormRef" :model="formData" :rules="rules" label-position="top">
       <el-row :gutter="20">
@@ -139,6 +141,11 @@ const createRawFormData = () => ({
 const formData = ref<TestMessageTransformData['message']>(createRawFormData())
 
 const testResult = ref<string | undefined>(undefined)
+const { beforeClose } = useDialogDiscardConfirm(
+  showDrawer,
+  () => testResult.value !== undefined || !isEqual(formData.value, createRawFormData()),
+  () => isLoading.value,
+)
 
 watch(showDrawer, (val) => {
   if (!val) {

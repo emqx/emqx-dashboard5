@@ -396,6 +396,13 @@ const beforeNext = function () {
   }
 }
 const { step, activeGuidesIndex, guideDescList, handleNext, handleBack } = useGuide(beforeNext)
+const hasDraft = computed(
+  () =>
+    step.value > 0 ||
+    mechanism.value !== 'password_based' ||
+    Object.keys(configData.value).length > 0,
+)
+defineExpose({ hasDraft, saveLoading })
 
 const handleCreate = async function () {
   const isVerified = (await formCom.value.validate().catch(() => {

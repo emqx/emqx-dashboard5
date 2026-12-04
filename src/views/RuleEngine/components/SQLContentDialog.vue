@@ -6,6 +6,8 @@
     :title="title"
     append-to-body
     destroy-on-close
+    :close-on-click-modal="false"
+    :before-close="beforeClose"
   >
     <el-form ref="FormCom" label-position="top" :rules="rules" :model="form" hide-required-asterisk>
       <el-form-item prop="sql">
@@ -16,7 +18,7 @@
     </el-form>
     <template #footer>
       <div class="dialog-align-footer">
-        <el-button @click="showDialog = false">
+        <el-button @click="cancel">
           {{ t('Base.cancel') }}
         </el-button>
         <el-button type="primary" @click="submit">
@@ -54,6 +56,10 @@ watch(showDialog, (val) => {
 const FormCom = ref()
 
 const form = ref({ sql: '' })
+const { beforeClose, cancel } = useDialogDiscardConfirm(
+  showDialog,
+  () => form.value.sql !== (props.sql || ''),
+)
 
 const { createRequiredRule } = useFormRules()
 
