@@ -1,7 +1,34 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
-import { jsonToAvro, avroToJson } from 'json-to-avro'
+import avroJson from 'json-to-avro'
 import avro from 'avsc'
+
+function applyAvroDefaults(type: avro.Type, data: unknown): unknown {
+  if (
+    !(type instanceof avro.types.RecordType) ||
+    typeof data !== 'object' ||
+    data === null ||
+    Array.isArray(data)
+  ) {
+    return data
+  }
+
+  const config: Record<string, unknown> = { ...data }
+  for (const field of type.fields) {
+    const value = config[field.name]
+    if (value !== undefined) {
+      config[field.name] = applyAvroDefaults(field.type, value)
+      continue
+    }
+
+    const defaultValue: unknown = field.defaultValue()
+    if (defaultValue !== undefined) {
+      // Encode defaults in Avro JSON so union values have their type tag.
+      config[field.name] = JSON.parse(field.type.toString(defaultValue))
+    }
+  }
+  return config
+}
 
 /**
  * Converts an object to Avro JSON format.
@@ -16,7 +43,7 @@ export function objectToAvroJson(
 ): Promise<Record<string, any>> {
   return new Promise((resolve, reject) => {
     try {
-      const result = jsonToAvro(schema, data)
+      const result = avroJson.jsonToAvro(schema, data)
       resolve(result)
     } catch (error) {
       const err = error as unknown as Error
@@ -39,7 +66,8 @@ export function AvroJsonToObject(
 ): Promise<Record<string, any>> {
   return new Promise((resolve, reject) => {
     try {
-      const result = avroToJson(schema, data)
+      const type = avro.Type.forSchema(schema, { wrapUnions: true })
+      const result = avroJson.avroToJson(schema, applyAvroDefaults(type, data))
       resolve(result)
     } catch (error) {
       const err = error as unknown as Error
