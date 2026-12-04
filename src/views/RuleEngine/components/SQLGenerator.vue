@@ -15,6 +15,8 @@
       :title="tl('generateSQLWithAI')"
       width="650px"
       append-to-body
+      :close-on-click-modal="false"
+      :before-close="beforeClose"
       @closed="resetDialogState"
       class="sql-generator-dialog"
     >
@@ -68,7 +70,7 @@
       <template #footer>
         <span class="dialog-footer">
           <template v-if="currentStep === 1">
-            <el-button @click="dialogVisible = false">{{ $t('Base.cancel') }}</el-button>
+            <el-button :disabled="isGenerating" @click="cancel">{{ $t('Base.cancel') }}</el-button>
             <el-button type="primary" @click="handleGenerate" :loading="isGenerating">
               {{ tl('generate') }}
             </el-button>
@@ -114,6 +116,12 @@ const formData = reactive({
   exampleInput: '',
   exampleOutput: '',
 })
+
+const { beforeClose, cancel } = useDialogDiscardConfirm(
+  dialogVisible,
+  () => currentStep.value === 2 || Object.values(formData).some(Boolean),
+  () => isGenerating.value,
+)
 
 const rules = reactive<FormRules>({
   description: [{ required: true, message: tl('descriptionRequired'), trigger: 'blur' }],

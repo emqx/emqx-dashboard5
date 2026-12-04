@@ -18,8 +18,16 @@
         />
       </el-card>
     </div>
-    <el-dialog class="gateway-auth-dialog" v-model="createDialog" width="80%" destroy-on-close>
+    <el-dialog
+      class="gateway-auth-dialog"
+      v-model="createDialog"
+      width="80%"
+      destroy-on-close
+      :close-on-click-modal="false"
+      :before-close="beforeClose"
+    >
       <authn-create
+        ref="AuthnCreateRef"
         :gateway="gname"
         :cancel-func="cancelCreate"
         :create-func="authCreate"
@@ -65,6 +73,12 @@ const presetAuthnDataMap: Record<string, any> = {
 }
 
 const createDialog = ref(false)
+const AuthnCreateRef = ref<InstanceType<typeof AuthnCreate>>()
+const { beforeClose, cancel: cancelCreate } = useDialogDiscardConfirm(
+  createDialog,
+  () => AuthnCreateRef.value?.hasDraft === true,
+  () => AuthnCreateRef.value?.saveLoading === true,
+)
 const hasAuth = ref(false)
 const loadingAuth = ref(true)
 const { t, tl } = useI18nTl('Gateway')
@@ -105,10 +119,6 @@ const getAuthInfo = async () => {
   } finally {
     loadingAuth.value = false
   }
-}
-
-const cancelCreate = () => {
-  createDialog.value = false
 }
 
 const authCreate = async (data: AuthData) => {

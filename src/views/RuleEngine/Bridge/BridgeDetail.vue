@@ -113,6 +113,7 @@
                 :disabled="disabled"
                 :hide-name="hideName"
                 :form-props="formProps"
+                @init="handleDrawerFormInit"
               />
               <using-schema-bridge-config
                 v-else
@@ -270,6 +271,12 @@ const webhookRoute = computed(() => ({
 const countIsRecordChanged = () => !isEqual(rawBridgeInfo, bridgeInfo.value)
 useDataNotSaveConfirm(countIsRecordChanged)
 
+const handleDrawerFormInit = (record: BridgeItem) => {
+  if (props.inDrawer) {
+    rawBridgeInfo = cloneDeep(record)
+  }
+}
+
 const loadBridgeInfo = async () => {
   infoLoading.value = true
   try {
@@ -394,6 +401,7 @@ onMounted(() => {
 defineExpose({
   updateBridgeInfo,
   testConnection,
+  hasUnsavedChanges: () => !!rawBridgeInfo && countIsRecordChanged(),
 })
 </script>
 

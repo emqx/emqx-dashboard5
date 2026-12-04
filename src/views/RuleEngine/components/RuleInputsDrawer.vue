@@ -5,6 +5,8 @@
     :lock-scroll="false"
     size="60%"
     destroy-on-close
+    :close-on-click-modal="false"
+    :before-close="beforeClose"
   >
     <el-form
       label-position="top"
@@ -79,7 +81,7 @@
       >
         {{ tl('testTheConnection') }}
       </el-button>
-      <el-button class="btn-cancel" @click="cancel">
+      <el-button class="btn-cancel" :disabled="isSubmitting" @click="cancel">
         {{ $t('Base.cancel') }}
       </el-button>
       <el-button type="primary" @click="submit" :loading="isSubmitting">
@@ -154,6 +156,7 @@ const setFormWhenOpening = () => {
 watch(showDrawer, (val) => {
   if (val) {
     setFormWhenOpening()
+    setRawData(inputForm.value)
   } else {
     initData()
   }
@@ -171,6 +174,7 @@ const inputForm = ref({
   topic: '',
   sourceId: '',
 })
+const { setRawData, checkDataIsChanged } = useCheckDataChanged(inputForm)
 const { createRequiredRule } = useFormRules()
 const rules = {
   type: createRequiredRule(tl('inputType'), 'select'),
@@ -227,12 +231,8 @@ handleConnDirection(async (direction, connName, connType) => {
   }
 })
 
-const SourceDetailRef = ref()
+const SourceDetailRef = ref<InstanceType<typeof SourceDetail>>()
 const SourceCreateRef = ref()
-
-const cancel = () => {
-  showDrawer.value = false
-}
 
 const isTesting = ref(false)
 const testConnection = async () => {
@@ -256,6 +256,15 @@ const submitBtnText = computed(() => {
 
 const FormCom = ref()
 const isSubmitting = ref(false)
+const { beforeClose, cancel } = useDialogDiscardConfirm(
+  showDrawer,
+  () =>
+    checkDataIsChanged() ||
+    (isInputFromSource.value && isCreatingSource.value) ||
+    (isEdit.value && SourceDetailRef.value?.hasUnsavedChanges() === true),
+  () => isSubmitting.value,
+)
+
 const addSource = async () => {
   try {
     const id = await SourceCreateRef.value?.submitNewSource()
@@ -286,7 +295,7 @@ const submit = async () => {
       if (isCreatingSource.value) {
         selectedSourceId = await addSource()
       } else {
-        selectedSourceId = await updateSource()
+        selectedSourceId = (await updateSource()) ?? sourceId
       }
       const id = `${RULE_INPUT_BRIDGE_TYPE_PREFIX}${selectedSourceId}`
       emit('submit', id)

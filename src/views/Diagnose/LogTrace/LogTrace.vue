@@ -105,6 +105,8 @@
       v-model="createDialog"
       @close="initForm"
       width="800px"
+      :close-on-click-modal="false"
+      :before-close="beforeClose"
     >
       <el-form
         ref="createForm"
@@ -206,7 +208,9 @@
       </el-form>
       <template #footer>
         <div class="dialog-align-footer">
-          <el-button @click="cancelDialog()">{{ $t('Base.cancel') }}</el-button>
+          <el-button :disabled="createLoading" @click="cancelDialog">{{
+            $t('Base.cancel')
+          }}</el-button>
           <el-button
             class="dialog-primary-btn"
             type="primary"
@@ -276,6 +280,12 @@ export default defineComponent({
     ]
     const record: Ref<TraceFormRecord> = ref(createRawTraceForm())
     const createDialog = ref(false)
+    const { setRawData, checkDataIsChanged } = useCheckDataChanged(record)
+    const { beforeClose, cancel: cancelDialog } = useDialogDiscardConfirm(
+      createDialog,
+      checkDataIsChanged,
+      () => createLoading.value,
+    )
     const { createLetterStartRule } = useFormRules()
     const createRules: FormRules = {
       name: [{ required: true, message: t('General.pleaseEnter') }, ...createLetterStartRule()],
@@ -363,17 +373,13 @@ export default defineComponent({
           await addTrace(targetInfo)
           M.success(t('LogTrace.createSuc'))
           loadTraceList()
-          cancelDialog()
+          createDialog.value = false
         } catch (error) {
           //
         } finally {
           createLoading.value = false
         }
       })
-    }
-
-    const cancelDialog = () => {
-      createDialog.value = false
     }
 
     const initForm = () => {
@@ -395,6 +401,7 @@ export default defineComponent({
       createDialog.value = true
       const timeNow = new Date()
       record.value.startTime = [timeNow, new Date(timeNow.getTime() + DEFAULT_DURATION)]
+      setRawData(record.value)
       await nextTick()
       createForm.value?.clearValidate()
     }
@@ -462,6 +469,7 @@ export default defineComponent({
       createRules,
       createDialog,
       createLoading,
+      beforeClose,
       cancelDialog,
       initForm,
     }

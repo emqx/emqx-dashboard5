@@ -346,6 +346,7 @@ onMounted(() => {
 defineExpose({
   updateSourceInfo,
   testConnection,
+  hasUnsavedChanges: () => !!rawSourceInfo && countIsRecordChanged(),
 })
 </script>
 

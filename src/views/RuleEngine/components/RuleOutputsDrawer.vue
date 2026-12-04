@@ -6,6 +6,8 @@
     size="60%"
     destroy-on-close
     append-to-body
+    :close-on-click-modal="false"
+    :before-close="beforeClose"
     :class="{ 'is-fallback': isFallback }"
   >
     <el-form
@@ -77,7 +79,7 @@
       >
         {{ tl('testTheConnection') }}
       </el-button>
-      <el-button class="btn-cancel" @click="cancel">
+      <el-button class="btn-cancel" :disabled="submitLoading" @click="cancel">
         {{ $t('Base.cancel') }}
       </el-button>
       <el-button
@@ -122,7 +124,7 @@ type OutputForm = {
 }
 
 const { tl, t } = useI18nTl('RuleEngine')
-const BridgeDetailRef = ref()
+const BridgeDetailRef = ref<InstanceType<typeof BridgeDetail>>()
 
 const props = defineProps({
   modelValue: {
@@ -178,6 +180,8 @@ const RePubFormCom = ref()
 const submitLoading = ref(false)
 const outputForm = ref(createRawOutputForm())
 const bridgeForm = ref<Record<string, any>>({})
+const outputDraft = computed(() => [outputForm.value, bridgeForm.value.id])
+const { setRawData, checkDataIsChanged } = useCheckDataChanged(outputDraft)
 
 const { createRequiredRule } = useFormRules()
 const outputFormRules: Record<string, any> = {
@@ -257,7 +261,7 @@ const setFormDataWhenOpenDialog = async () => {
     } else if (typeof output === 'object') {
       outputForm.value.type = output.function || ''
       if (output.function === RuleOutput.Republish && output.args) {
-        outputForm.value.args = output.args
+        outputForm.value.args = cloneDeep(output.args)
       }
     }
   }
@@ -324,13 +328,19 @@ const submitOutput = async () => {
   }
 }
 
-const cancel = () => {
-  showDrawer.value = false
-}
+const { beforeClose, cancel } = useDialogDiscardConfirm(
+  showDrawer,
+  () =>
+    checkDataIsChanged() ||
+    (isOutputToBridge.value && isCreatingAction.value) ||
+    (isEdit.value && BridgeDetailRef.value?.hasUnsavedChanges() === true),
+  () => submitLoading.value,
+)
 
 watch(showDrawer, (val) => {
   if (val) {
     setFormDataWhenOpenDialog()
+    setRawData(outputDraft.value)
   } else {
     outputForm.value = createRawOutputForm()
     bridgeForm.value = {}
