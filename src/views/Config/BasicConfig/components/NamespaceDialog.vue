@@ -5,6 +5,8 @@
     width="800px"
     class="namespace-dialog"
     destroy-on-close
+    :close-on-click-modal="false"
+    :before-close="beforeClose"
   >
     <el-form
       ref="FormCom"
@@ -201,7 +203,7 @@
     </el-form>
     <template #footer>
       <div class="dialog-align-footer">
-        <el-button @click="showDialog = false">{{ t('Base.cancel') }}</el-button>
+        <el-button :disabled="submitLoading" @click="cancel">{{ t('Base.cancel') }}</el-button>
         <el-button
           type="primary"
           :disabled="!$hasPermission('post')"
@@ -289,6 +291,12 @@ const showDialog = computed({
     emit('update:modelValue', val)
   },
 })
+
+const { beforeClose, cancel } = useDialogDiscardConfirm(
+  showDialog,
+  () => !isEqual(record.value, props.namespace ?? generateRawRecord()),
+  () => submitLoading.value,
+)
 
 const dialogTitle = computed(() => {
   return `${props.namespace ? t('Base.edit') : t('Base.create')}${t('Base.wordBdy')}${tl('namespace')}`
@@ -397,13 +405,9 @@ const clientMessages = computed({
   },
 })
 
-watch(showDialog, async (value: boolean) => {
-  if (!value) {
-    await waitAMoment(200)
-    record.value = generateRawRecord()
-  } else if (props.namespace) {
-    // Clone the namespace data if editing
-    record.value = cloneDeep(props.namespace)
+watch(showDialog, (value) => {
+  if (value) {
+    record.value = props.namespace ? cloneDeep(props.namespace) : generateRawRecord()
   }
 })
 

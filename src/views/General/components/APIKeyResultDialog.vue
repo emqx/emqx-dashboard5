@@ -5,6 +5,8 @@
     class="API-key-result-dialog"
     :title="$t('Base.createSuccess')"
     :z-index="2000"
+    :close-on-click-modal="false"
+    :close-on-press-escape="false"
   >
     <TipContainer :content="$t('APIKey.resultTip')" />
     <el-form ref="formCom" label-position="top">

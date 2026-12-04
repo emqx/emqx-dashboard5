@@ -131,6 +131,8 @@
       :width="isTypeAll ? '800px' : '1300px'"
       v-model="dialogVisible"
       destroy-on-close
+      :close-on-click-modal="false"
+      :before-close="beforeClose"
     >
       <AuthzRuleForm
         v-if="isTypeAll"
@@ -198,7 +200,7 @@
       </el-form>
       <template #footer>
         <div class="dialog-align-footer">
-          <el-button @click="dialogVisible = false">
+          <el-button @click="cancel">
             {{ $t('Base.cancel') }}
           </el-button>
           <el-button type="primary" :disabled="!$hasPermission('post')" @click="handleSubmit">
@@ -281,6 +283,8 @@ const createRawRecord = (): Record => ({
 })
 const record = ref(createRawRecord())
 const dialogVisible = ref(false)
+const { setRawData, checkDataIsChanged } = useCheckDataChanged(record)
+const { beforeClose, cancel } = useDialogDiscardConfirm(dialogVisible, checkDataIsChanged)
 const isEdit = ref(false)
 const editIndex = ref(0)
 const searchVal = ref('')
@@ -304,7 +308,9 @@ watch(type, () => {
   resetPageAndLoadData()
 })
 watch(dialogVisible, (val) => {
-  if (!val) {
+  if (val) {
+    setRawData(record.value)
+  } else {
     handleCancel()
   }
 })

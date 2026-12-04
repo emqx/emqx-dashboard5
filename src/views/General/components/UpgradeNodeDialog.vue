@@ -5,6 +5,8 @@
     class="upgrade-dialog"
     destroy-on-close
     width="860px"
+    :close-on-click-modal="false"
+    :close-on-press-escape="!isBusy"
   >
     <div v-loading="isLoading">
       <GuideBar :guide-list="stepList" :active-guide-index-list="activeGuideIndexList" />
@@ -99,7 +101,11 @@
           {{ tl('upload') }}
         </el-button>
       </div>
-      <el-button v-else-if="currentStep === 0 && nodePackage" @click="showDialog = false">
+      <el-button
+        v-else-if="currentStep === 0 && nodePackage"
+        :disabled="isUploading"
+        @click="showDialog = false"
+      >
         {{ t('Base.cancel') }}
       </el-button>
       <el-button @click="goPreStep" v-if="currentStep > 0" :disabled="isSubmitting">
@@ -182,6 +188,7 @@ const setFile = (selectedFile: File) => {
 }
 
 const isUploading = ref(false)
+const isBusy = computed(() => isUploading.value || isSubmitting.value)
 
 const uploadPackage = async () => {
   if (!file.value) {

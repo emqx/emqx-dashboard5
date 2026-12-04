@@ -540,6 +540,10 @@ The number of tickets sent after a full handshake is controlled by the config no
     zh: '修改可能不会被保存',
     en: 'Changes that you made may not be saved',
   },
+  discardChanges: {
+    zh: '放弃修改',
+    en: 'Discard changes',
+  },
   leavePage: {
     zh: '离开页面？',
     en: 'Leave page?',
