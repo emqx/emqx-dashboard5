@@ -116,7 +116,7 @@ const getPayloadConfig = (): RuleEngineSSRF => ({
   deny_hosts: normalizeStringArray(ssrfConfig.value.deny_hosts),
 })
 
-const checkDataIsChanged = () => !isEqual(getPayloadConfig(), rawData)
+const checkDataIsChanged = () => rawData !== undefined && !isEqual(getPayloadConfig(), rawData)
 useDataNotSaveConfirm(checkDataIsChanged)
 
 const loadData = async () => {
