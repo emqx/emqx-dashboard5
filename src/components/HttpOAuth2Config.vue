@@ -12,7 +12,7 @@
     <div class="http-oauth2-config__container">
       <el-row :gutter="20">
         <el-col :span="colSpan">
-          <el-form-item :prop="getProp('token_endpoint')">
+          <el-form-item :prop="getProp('token_endpoint')" :rules="endpointRules">
             <template #label>
               <FormItemLabel
                 :label="getLabel('oauth2_token_endpoint')"
@@ -111,7 +111,10 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const { createEndpointRule } = useFormRules()
 const { createSSLForm } = useSSL()
+
+const endpointRules = computed(createEndpointRule)
 
 const record = computed<OAuth2Config>({
   get() {
