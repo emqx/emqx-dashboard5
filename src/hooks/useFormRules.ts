@@ -1,3 +1,4 @@
+import { ENDPOINT_REG } from '@/common/constants'
 import { InternalRuleItem } from 'async-validator'
 import { FormItemRule } from 'element-plus'
 
@@ -5,6 +6,7 @@ export const NO_CHINESE_REG = /^[^\u4e00-\u9fa5]+$/
 
 export default (): {
   createRequiredRule: (name: string, type?: 'input' | 'select') => Array<FormItemRule>
+  createEndpointRule: () => Array<FormItemRule>
   createNumRangeRule: (min?: number, max?: number) => Array<FormItemRule>
   createIntFieldRule: (min?: number | undefined, max?: number | undefined) => Array<FormItemRule>
   createCommonIdRule: () => Array<FormItemRule>
@@ -53,6 +55,10 @@ export default (): {
 
     return [{ message, required: true }]
   }
+
+  const createEndpointRule = (): Array<FormItemRule> => [
+    { pattern: ENDPOINT_REG, message: t('Rule.invalidHttpUrl'), trigger: 'blur' },
+  ]
 
   const createNumRangeRule = (min?: number, max?: number): Array<FormItemRule> => {
     if (min === undefined && max === undefined) {
@@ -169,6 +175,7 @@ export default (): {
 
   return {
     createRequiredRule,
+    createEndpointRule,
     createIntFieldRule,
     createNumRangeRule,
     createCommonIdRule,

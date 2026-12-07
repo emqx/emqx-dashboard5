@@ -23,6 +23,10 @@ export default {
     zh: '请输入格式正确的值',
     en: 'Please enter the value in the correct format',
   },
+  invalidHttpUrl: {
+    zh: '请输入以 http:// 或 https:// 开头的完整 URL',
+    en: 'Enter a full URL starting with http:// or https://.',
+  },
   inputFieldRequiredError: {
     zh: '请输入{name}',
     en: '{name} is required.',
