@@ -42,7 +42,7 @@ jobs:
 
       - name: run script that checks schemas
         run: |
-          npm install -g pnpm
+          npm install -g pnpm@11.28.11
           pnpm install
           pnpm orval
 
