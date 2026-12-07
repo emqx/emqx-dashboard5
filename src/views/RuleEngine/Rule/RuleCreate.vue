@@ -62,7 +62,7 @@ const { getRuleDetail } = useRuleItem()
 const checkRuleClipStatus = async () => {
   if (route.query.action === 'copy' && route.query.target) {
     const ruleData = await getRuleDetail(route.query.target as string, namespace.value)
-    const rule = pick(ruleData, ['sql', 'actions', 'description', 'actions'])
+    const rule = pick(ruleData, ['sql', 'actions', 'description', 'consume_message'])
 
     if (rule) {
       ruleValue.value = {
