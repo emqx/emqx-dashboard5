@@ -70,6 +70,7 @@ export interface BasicRule {
   actions: Array<OutputItem>
   description: string
   enable: boolean
+  consume_message?: boolean
   namespace?: string
 }
 

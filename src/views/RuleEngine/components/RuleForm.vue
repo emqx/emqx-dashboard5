@@ -76,6 +76,13 @@
                 {{ tl('SQLTemplates') }}
               </el-button>
               <SQLGenerator @apply-sql="handleGeneratedSQLApplied" />
+              <el-form-item prop="consume_message" class="consume-message-item">
+                <template #label>
+                  <span>{{ tl('consumeMessage') }}</span>
+                  <InfoTooltip :content="tl('consumeMessageDesc')" />
+                </template>
+                <el-switch v-model="ruleValue.consume_message" :aria-label="tl('consumeMessage')" />
+              </el-form-item>
             </el-col>
           </el-row>
         </el-form>
@@ -470,7 +477,30 @@ defineExpose({ validate })
   .sql-editor-toolbar {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
+  }
+  .el-form-item.consume-message-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+    margin-left: auto;
+    .el-form-item__label {
+      display: inline-flex;
+      align-items: center;
+      width: auto;
+      height: auto;
+      margin-bottom: 0;
+      padding: 0 8px 0 0;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .el-form-item__content {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      line-height: 1;
+    }
   }
   .action-col {
     padding: 12px 24px;
