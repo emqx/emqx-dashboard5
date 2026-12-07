@@ -620,8 +620,8 @@ export const PutAuthorizationSettings200DenyAction = {
 export type PutAuthorizationSettings200 = {
   cache?: EmqxAuthzCache
   deny_action: PutAuthorizationSettings200DenyAction
-  include_mountpoint?: boolean
   ignore_backend_failures?: boolean
+  include_mountpoint?: boolean
   no_match: PutAuthorizationSettings200NoMatch
 }
 
@@ -646,8 +646,8 @@ export const PutAuthorizationSettingsBodyDenyAction = {
 export type PutAuthorizationSettingsBody = {
   cache?: EmqxAuthzCache
   deny_action: PutAuthorizationSettingsBodyDenyAction
-  include_mountpoint?: boolean
   ignore_backend_failures?: boolean
+  include_mountpoint?: boolean
   no_match: PutAuthorizationSettingsBodyNoMatch
 }
 
@@ -672,8 +672,8 @@ export const GetAuthorizationSettings200DenyAction = {
 export type GetAuthorizationSettings200 = {
   cache?: EmqxAuthzCache
   deny_action: GetAuthorizationSettings200DenyAction
-  include_mountpoint?: boolean
   ignore_backend_failures?: boolean
+  include_mountpoint?: boolean
   no_match: GetAuthorizationSettings200NoMatch
 }
 
@@ -1022,6 +1022,10 @@ export interface EmqxAuthzApiMnesiaRulesForClientid {
   rules?: EmqxAuthzApiMnesiaRuleItem[]
 }
 
+export interface EmqxAuthzApiMnesiaRules {
+  rules?: EmqxAuthzApiMnesiaRuleItem[]
+}
+
 export type EmqxAuthzApiMnesiaRuleItemRetain = boolean | 'all'
 
 export type EmqxAuthzApiMnesiaRuleItemPermission =
@@ -1061,10 +1065,6 @@ export interface EmqxAuthzApiMnesiaRuleItem {
 export interface EmqxAuthzApiMnesiaRulesForUsername {
   rules?: EmqxAuthzApiMnesiaRuleItem[]
   username: string
-}
-
-export interface EmqxAuthzApiMnesiaRules {
-  rules?: EmqxAuthzApiMnesiaRuleItem[]
 }
 
 export interface EmqxAuthzApiMnesiaClientidResponseData {
