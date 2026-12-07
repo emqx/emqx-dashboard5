@@ -7,12 +7,12 @@ export default (): {
   validate: () => any
 } => {
   const { t, tl } = useI18nTl('Auth')
-  const { createRequiredRule } = useFormRules()
+  const { createEndpointRule, createRequiredRule } = useFormRules()
   const formCom = ref()
   const rules: ComputedRef<FormRules> = computed(() => {
     const ret: FormRules = {
       method: createRequiredRule(tl('method'), 'select'),
-      url: createRequiredRule('URL'),
+      url: [...createRequiredRule('URL'), ...createEndpointRule()],
       body: [
         {
           validator(rules, value, callback) {
