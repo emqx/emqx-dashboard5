@@ -151,6 +151,14 @@ export default {
     zh: '备注',
     en: 'Note',
   },
+  consumeMessage: {
+    zh: '消费消息',
+    en: 'Consume Message',
+  },
+  consumeMessageDesc: {
+    zh: '开启后，如果启用的规则选中一条没有匹配 MQTT 订阅者的发布消息，EMQX 会将其视为已消费。有匹配订阅者的消息仍会正常投递。即使动作执行失败，发布端也可能收到成功回执。',
+    en: 'When an enabled rule selects a published message with no matching MQTT subscribers, EMQX treats it as consumed. Messages with matching subscribers are delivered as usual. The publisher may receive a success acknowledgment even if an action fails.',
+  },
   action: {
     zh: '动作',
     en: 'Action',

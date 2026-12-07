@@ -2234,6 +2234,8 @@
     "name": "名稱",
     "createRule": "建立規則",
     "note": "備註",
+    "consumeMessage": "消費訊息",
+    "consumeMessageDesc": "開啟後，如果啟用的規則選中一條沒有匹配 MQTT 訂閱者的發布訊息，EMQX 會將其視為已消費。有匹配訂閱者的訊息仍會正常投遞。即使動作執行失敗，發布端也可能收到成功回執。",
     "action": "動作",
     "actions": "動作",
     "actionsEmptyTip": "請在規則或者 Flow 設計器中新增動作",
