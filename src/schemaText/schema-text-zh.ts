@@ -399,6 +399,10 @@ export default {
     desc: '审计日志文件名称',
     label: '审计日志文件',
   },
+  log_audit_cache_size: {
+    desc: '在数据库中存储最新的 N 条日志条目，以允许 `/audit` HTTP API 进行日志数据的过滤和检索。',
+    label: '最大 Dashboard 记录数',
+  },
   max_filter_size: {
     desc: '在数据库中存储最新的 N 条日志条目，以允许 `/audit` HTTP API 进行日志数据的过滤和检索。',
     label: '最大 Dashboard 记录数',
