@@ -406,6 +406,14 @@ If subscriber fails to reply in time, it's kicked from the group and all its wor
     desc: 'Name the audit log file.',
     label: 'Audit Log File Name',
   },
+  log_audit_cache_size: {
+    desc: 'Store the latest N log entries in a database for allow `/audit` HTTP API to filter and retrieval of log data.',
+    label: 'Max Dashboard Record Size',
+  },
+  max_filter_size: {
+    desc: 'Store the latest N log entries in a database for allow `/audit` HTTP API to filter and retrieval of log data.',
+    label: 'Max Dashboard Record Size',
+  },
   cache_size: {
     desc: 'Store the latest N log entries in a database for allow `/audit` HTTP API to filter and retrieval of log data. The interval for purging redundant log records is maintained within a range of 10~20 seconds.',
     label: 'Cache Size',
