@@ -908,20 +908,6 @@ export const EmqxGatewayApiStompName = {
   stomp: 'stomp',
 } as const
 
-export type EmqxGatewayApiStompListenersItem = EmqxGatewayApiSslListener | EmqxGatewayApiTcpListener
-
-export interface EmqxGatewayApiStomp {
-  clientinfo_override?: GatewayClientinfoOverride
-  enable?: boolean
-  enable_stats?: boolean
-  frame?: GatewayStompFrame
-  idle_timeout?: string
-  listeners?: EmqxGatewayApiStompListenersItem[]
-  mountpoint?: string
-  name?: EmqxGatewayApiStompName
-  transaction?: GatewayStompTransaction
-}
-
 export type EmqxGatewayApiSslListenerType =
   (typeof EmqxGatewayApiSslListenerType)[keyof typeof EmqxGatewayApiSslListenerType]
 
@@ -949,6 +935,79 @@ export interface EmqxGatewayApiSslListener {
   ssl_options?: EmqxListenerSslOpts
   tcp_options?: EmqxTcpOpts
   type?: EmqxGatewayApiSslListenerType
+}
+
+export type EmqxGatewayApiStompListenersItem = EmqxGatewayApiSslListener | EmqxGatewayApiTcpListener
+
+export interface EmqxGatewayApiStomp {
+  clientinfo_override?: GatewayClientinfoOverride
+  enable?: boolean
+  enable_stats?: boolean
+  frame?: GatewayStompFrame
+  idle_timeout?: string
+  listeners?: EmqxGatewayApiStompListenersItem[]
+  mountpoint?: string
+  name?: EmqxGatewayApiStompName
+  transaction?: GatewayStompTransaction
+}
+
+export type EmqxGatewayApiOcppWssListenerType =
+  (typeof EmqxGatewayApiOcppWssListenerType)[keyof typeof EmqxGatewayApiOcppWssListenerType]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const EmqxGatewayApiOcppWssListenerType = {
+  wss: 'wss',
+} as const
+
+export type EmqxGatewayApiOcppWssListenerMaxConnections = 'infinity' | number
+
+export interface EmqxGatewayApiOcppWssListener {
+  acceptors?: number
+  access_rules?: string[]
+  bind?: string
+  enable?: boolean
+  enable_authn?: boolean
+  id?: string
+  max_conn_rate?: number
+  max_connections?: EmqxGatewayApiOcppWssListenerMaxConnections
+  mountpoint?: string
+  name?: string
+  proxy_protocol?: boolean
+  proxy_protocol_timeout?: string
+  running?: boolean
+  ssl_options?: EmqxListenerWssOpts
+  tcp_options?: EmqxTcpOpts
+  type?: EmqxGatewayApiOcppWssListenerType
+  websocket?: GatewayOcppWebsocket
+}
+
+export type EmqxGatewayApiOcppWsListenerType =
+  (typeof EmqxGatewayApiOcppWsListenerType)[keyof typeof EmqxGatewayApiOcppWsListenerType]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const EmqxGatewayApiOcppWsListenerType = {
+  ws: 'ws',
+} as const
+
+export type EmqxGatewayApiOcppWsListenerMaxConnections = 'infinity' | number
+
+export interface EmqxGatewayApiOcppWsListener {
+  acceptors?: number
+  access_rules?: string[]
+  bind?: string
+  enable?: boolean
+  enable_authn?: boolean
+  id?: string
+  max_conn_rate?: number
+  max_connections?: EmqxGatewayApiOcppWsListenerMaxConnections
+  mountpoint?: string
+  name?: string
+  proxy_protocol?: boolean
+  proxy_protocol_timeout?: string
+  running?: boolean
+  tcp_options?: EmqxTcpOpts
+  type?: EmqxGatewayApiOcppWsListenerType
+  websocket?: GatewayOcppWebsocket
 }
 
 export type EmqxGatewayApiOcppName =

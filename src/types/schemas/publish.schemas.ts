@@ -1,6 +1,10 @@
+export type PostPublishBulk400 = EmqxMgmtApiPublishPublishError[] | EmqxMgmtApiPublishBadRequest
+
 export interface EmqxMgmtApiPublishPublishOk {
   id?: string
 }
+
+export type PostPublishBulk503Item = EmqxMgmtApiPublishPublishError | EmqxMgmtApiPublishPublishOk
 
 export type EmqxMgmtApiPublishPublishMessagePayloadEncoding =
   (typeof EmqxMgmtApiPublishPublishMessagePayloadEncoding)[keyof typeof EmqxMgmtApiPublishPublishMessagePayloadEncoding]
@@ -31,7 +35,9 @@ export interface EmqxMgmtApiPublishPublishError {
   reason_code?: number
 }
 
-export type PostPublishBulk400 = EmqxMgmtApiPublishPublishError[] | EmqxMgmtApiPublishBadRequest
+export type PostPublishBulk406Item = EmqxMgmtApiPublishPublishError | EmqxMgmtApiPublishPublishOk
+
+export type PostPublishBulk202Item = EmqxMgmtApiPublishPublishError | EmqxMgmtApiPublishPublishOk
 
 export type EmqxMgmtApiPublishMessagePropertiesUserProperties = { [key: string]: unknown }
 

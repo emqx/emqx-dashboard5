@@ -1387,6 +1387,8 @@ export interface AuthnJwksClientSslOpts {
   versions?: string[]
 }
 
+export type AuthnHttpPostOauth2 = ConnectorOauth2ClientCredentials | ConnectorOauth2Oauth2Disabled
+
 export type AuthnHttpPostMethod = (typeof AuthnHttpPostMethod)[keyof typeof AuthnHttpPostMethod]
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare
