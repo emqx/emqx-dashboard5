@@ -114,6 +114,7 @@ export default (
     ...createOrderObj(
       [
         'bootstrap_hosts',
+        'socket_opts.ip_family',
         'authentication',
         'authentication.username',
         'authentication.password',
