@@ -384,7 +384,7 @@ export default {
     en: 'Connectors',
   },
   extensions: {
-    zh: '插件扩展',
+    zh: '扩展',
     en: 'Extensions',
   },
   'mqtt-session': {
