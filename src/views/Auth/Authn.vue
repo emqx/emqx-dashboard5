@@ -1,23 +1,66 @@
 <template>
-  <div class="authn app-wrapper">
-    <div class="section-header">
-      <div></div>
-      <NodeCache type="authn" />
-      <CreateButton @click="$router.push({ name: 'authentication-create' })" />
+  <div class="authn app-wrapper" v-loading="isListLoading">
+    <Teleport v-if="isCredentials || isAuthenticators" to="#top-submenu-actions" defer>
+      <NodeCache ref="nodeCache" type="authn" />
+    </Teleport>
+    <el-empty v-if="listLoadFailed" :description="t('Auth.authenticatorLoadFailed')">
+      <RefreshButton @click="initTableData" />
+    </el-empty>
+    <template v-if="isCredentials && !isListLoading && !listLoadFailed">
+      <template v-if="builtinPassword">
+        <el-alert
+          v-if="!builtinPassword.enable"
+          class="builtin-password-status"
+          :title="t('Auth.builtinPasswordDisabled')"
+          :closable="false"
+          type="warning"
+          show-icon
+        />
+        <AuthnManager
+          :field="builtinPassword.user_id_type === 'clientid' ? 'clientid' : 'username'"
+          :authenticator-id="builtinPassword.id"
+          :mechanism="builtinPassword.mechanism"
+          :autogenerate-password="resolveBuiltinPasswordMode(builtinPassword)"
+          credentials-view
+        >
+          <template #actions>
+            <el-button @click="routeToDetail(builtinPassword, 'settings')">
+              {{ t('Auth.builtinPasswordSettings') }}
+            </el-button>
+          </template>
+        </AuthnManager>
+      </template>
+      <el-empty v-else :description="t('Auth.builtinPasswordMissing')">
+        <CreateButton
+          @click="
+            $router.push({
+              name: 'authentication-create',
+              query: { preset: 'builtin-password' },
+            })
+          "
+        >
+          {{ t('Auth.createBuiltinPassword') }}
+        </CreateButton>
+      </el-empty>
+    </template>
+    <div v-if="isAuthenticators && !listLoadFailed" class="section-header">
+      <div class="authenticator-actions">
+        <el-button @click="nodeCache?.openNodeCacheStatus()">
+          {{ t('Auth.nodeCacheStatus') }}
+        </el-button>
+        <CreateButton @click="$router.push({ name: 'authentication-create' })" />
+      </div>
     </div>
     <el-table
+      v-show="isAuthenticators && !listLoadFailed"
       ref="tableCom"
       class="auth-table table-with-draggable table-with-resource-icons"
       :data="authnList"
-      v-loading.lock="isListLoading"
       row-key="id"
     >
       <el-table-column prop="backend" :label="$t('Auth.mechanismAndBackend')" min-width="80">
         <template #default="{ row }">
-          <router-link
-            :to="{ name: 'authenticationDetail', params: { id: row.id } }"
-            class="first-column-with-icon-type"
-          >
+          <router-link :to="detailRoute(row)" class="first-column-with-icon-type">
             <img class="table-resource-icon" :src="row.img" />
             <div class="name-type-block">
               <span class="name-data">{{ getAuthnItemBackendForShow(row) }}</span>
@@ -74,19 +117,25 @@ export default {
 
 <script lang="ts" setup>
 import { deleteAuthn } from '@/api/auth'
+import { resolveBuiltinPasswordMode } from '@/common/authnBuiltinPassword'
 import { AuthnItem } from '@/types/auth'
 import { ElMessageBox as MB } from 'element-plus'
+import AuthnManager from './components/AuthnManager.vue'
 import TableDropdown from './components/TableDropdown.vue'
 import NodeCache from './components/NodeCache.vue'
 
 const router = useRouter()
+const route = useRoute()
 const { t } = useI18n()
+const nodeCache = useTemplateRef<InstanceType<typeof NodeCache>>('nodeCache')
 const {
   isListLoading,
+  listLoadFailed,
   authnList,
   tableCom,
   getAuthnItemBackendForShow,
   getAuthnList,
+  initTableData,
   updateAuthnItemMetrics,
   moveAuthnUp,
   moveAuthnDown,
@@ -95,6 +144,25 @@ const {
 } = useAuthn()
 const { getLabelByValue } = useAuthnMechanismType()
 const { toggleAuthStatus } = useToggleAuthStatus()
+
+const builtinPassword = computed(() =>
+  authnList.value.find(
+    ({ mechanism, backend }) => mechanism === 'password_based' && backend === 'built_in_database',
+  ),
+)
+const isCredentials = computed(() => route.name === 'authentication-credentials')
+const isAuthenticators = computed(() => route.name === 'authentication-authenticators')
+
+watchEffect(() => {
+  if (route.name !== 'authentication' || isListLoading.value || listLoadFailed.value) {
+    return
+  }
+  const name =
+    !builtinPassword.value?.enable && authnList.value.some(({ enable }) => enable)
+      ? 'authentication-authenticators'
+      : 'authentication-credentials'
+  router.replace({ name })
+})
 
 const toggleEnable = async (row: AuthnItemInTable) => {
   try {
@@ -131,8 +199,14 @@ const handleDelete = async function ({ id, backend }: AuthnItem) {
   }
 }
 
-const routeToDetail = function ({ id }: AuthnItem, tab: string) {
-  router.push({ path: `/authentication/detail/${id}`, query: { tab } })
+const detailRoute = ({ id }: AuthnItem, tab?: string) => ({
+  name: 'authenticationDetail',
+  params: { id },
+  query: { tab, fromTab: isCredentials.value ? 'credentials' : 'authenticators' },
+})
+
+const routeToDetail = (authenticator: AuthnItem, tab: string) => {
+  router.push(detailRoute(authenticator, tab))
 }
 
 const findIndex = (row: AuthnItem) => {
@@ -145,4 +219,16 @@ const findIndex = (row: AuthnItem) => {
 
 <style lang="scss">
 @use './style/authTable.scss';
+</style>
+
+<style lang="scss" scoped>
+.authn {
+  min-height: 112px;
+}
+.authenticator-actions {
+  justify-content: flex-end;
+}
+.builtin-password-status {
+  margin-bottom: 16px;
+}
 </style>

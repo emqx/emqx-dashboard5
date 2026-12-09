@@ -24,28 +24,30 @@
       <el-main class="layout-main" :class="{ 'is-menu-collapse': leftBarCollapse }">
         <div class="main-content">
           <el-scrollbar>
-            <el-menu
-              v-if="hasSubMenu && showSubMenu"
-              :ellipsis="false"
-              :default-active="defaultSubMenu"
-              :key="defaultSubMenu"
-              mode="horizontal"
-              router
-              class="top-submenu"
-            >
-              <template
-                v-for="route in enabledTopLvRouteChildren"
-                :key="topLvRoute.path + '/' + route.path"
+            <div v-if="hasSubMenu && showSubMenu" class="top-submenu-bar">
+              <el-menu
+                :ellipsis="false"
+                :default-active="defaultSubMenu"
+                :key="defaultSubMenu"
+                mode="horizontal"
+                router
+                class="top-submenu"
               >
-                <el-menu-item
-                  v-if="!route.meta?.hideInMenu"
-                  :index="topLvRoute.path + '/' + route.path"
+                <template
+                  v-for="route in enabledTopLvRouteChildren"
+                  :key="topLvRoute.path + '/' + route.path"
                 >
-                  {{ $t(`components.${String(route.name)}`) }}
-                  <BetaTag v-if="route.name === 'mqtt-streams'" />
-                </el-menu-item>
-              </template>
-            </el-menu>
+                  <el-menu-item
+                    v-if="!route.meta?.hideInMenu"
+                    :index="topLvRoute.path + '/' + route.path"
+                  >
+                    {{ $t(`components.${String(route.name)}`) }}
+                    <BetaTag v-if="route.name === 'mqtt-streams'" />
+                  </el-menu-item>
+                </template>
+              </el-menu>
+              <div id="top-submenu-actions" />
+            </div>
             <div :class="{ 'is-full-height': fullHeight }">
               <router-view v-slot="{ Component, route }">
                 <KeepAlive>
@@ -111,6 +113,7 @@ const hasSubMenu = computed(() => {
   return meta && meta.subMenu && enabledTopLvRouteChildren.value.length > 0
 })
 const showSubMenu = computed(() => {
+  if (route.meta.hideSubMenu) return false
   const { meta } = topLvRoute.value
   const showSubMenuInFirstLevel = meta.showSubMenuInFirstLevel || false
   if (showSubMenuInFirstLevel) {
@@ -286,8 +289,28 @@ bindKeyupListener()
   padding-top: var(--el-header-height);
 }
 
-.top-submenu {
+.top-submenu-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   margin: 24px 24px 32px;
+  box-shadow: inset 0 -3px var(--color-bg-table-hd);
+}
+
+.top-submenu.el-menu--horizontal {
+  margin-bottom: 0;
+  padding-bottom: 3px;
+  border-bottom: 0;
+}
+
+#top-submenu-actions:not(:empty) {
+  display: flex;
+  align-items: center;
+  padding-inline-start: 16px;
+}
+
+.top-submenu-bar:has(#top-submenu-actions:not(:empty)) .top-submenu {
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .is-full-height {

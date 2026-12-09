@@ -1,5 +1,6 @@
 <template>
   <el-dropdown
+    v-if="isAuthz"
     split-button
     @click="openNodeCacheSettings"
     placement="bottom-end"
@@ -10,6 +11,9 @@
       <el-button size="large" @click="openNodeCacheStatus">{{ tl('nodeCacheStatus') }}</el-button>
     </template>
   </el-dropdown>
+  <el-button v-else text :icon="Settings" @click="openNodeCacheSettings">
+    {{ settingsTitle }}
+  </el-button>
   <el-drawer
     v-model="isNodeCacheSettingsDrawerOpen"
     destroy-on-close
@@ -234,7 +238,7 @@ import {
 import { useSizeMetric } from '@/hooks/useMetrics'
 import { PER_SECURITY_PROFILE } from '@/types/typeAlias'
 import type { AuthnSettings, NodeCacheConfig } from '@/types/typeAlias'
-import { X } from 'lucide-vue-next'
+import { Settings, X } from 'lucide-vue-next'
 
 type CacheMetricItem = {
   value: number
@@ -344,6 +348,8 @@ const openNodeCacheStatus = () => {
   isNodeCacheStatusDrawerOpen.value = true
   loadCacheMetrics()
 }
+
+defineExpose({ openNodeCacheStatus })
 
 const createEmptyMetricItem = (): CacheMetricItem => ({
   value: 0,

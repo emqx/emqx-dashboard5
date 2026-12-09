@@ -59,6 +59,14 @@ export default {
     zh: '客户端认证',
     en: 'Authentication',
   },
+  'authentication-credentials': {
+    zh: '客户端凭据',
+    en: 'Client Credentials',
+  },
+  'authentication-authenticators': {
+    zh: '认证器',
+    en: 'Authenticators',
+  },
   authorization: {
     zh: '客户端授权',
     en: 'Authorization',

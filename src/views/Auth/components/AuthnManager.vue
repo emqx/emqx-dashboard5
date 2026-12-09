@@ -1,8 +1,8 @@
 <template>
   <div class="authn-manager">
-    <div class="section-header">
+    <div :class="credentialsView ? 'credentials-toolbar' : 'section-header'">
       <div class="searchbar">
-        <el-space wrap :size="20">
+        <el-space wrap :size="credentialsView ? 8 : 20">
           <NamespaceSelect
             v-if="isMultiTenancyEnabled && !gateway && !isNamespaceUser"
             v-model="namespace"
@@ -30,8 +30,13 @@
         </el-space>
       </div>
       <div class="add-funcs-container">
+        <slot name="actions" />
         <template v-if="mechanism === 'password_based' && !gateway">
-          <authn-users-import :autogenerate-password="isGenerated" @uploadedData="loadData" />
+          <authn-users-import
+            :authenticator-id="authenticatorId"
+            :autogenerate-password="isGenerated"
+            @uploadedData="loadData"
+          />
         </template>
         <CreateButton @click="addCommand">{{ t('Base.add') }}</CreateButton>
       </div>
@@ -173,6 +178,7 @@ const prop = withDefaults(
     authenticatorId: string
     mechanism: string
     autogeneratePassword?: boolean
+    credentialsView?: boolean
   }>(),
   { field: 'username', gateway: '', autogeneratePassword: false },
 )
@@ -378,30 +384,61 @@ const resetIsSuperuser = () => {
 <style lang="scss" scoped>
 .authn-manager {
   .searchbar {
-    height: 36px;
-    .el-input {
-      width: 260px;
-    }
+    .el-input,
     .el-select {
       width: 200px;
+    }
+    .el-select {
       font-weight: normal;
     }
   }
+
+  .section-header {
+    .searchbar {
+      min-height: 36px;
+      .el-input {
+        width: 260px;
+      }
+    }
+
+    .add-funcs-container > .el-button,
+    .add-funcs-container > .file-upload {
+      margin-inline-start: 16px;
+    }
+  }
+
   .border-checkbox {
     margin-top: 16px;
   }
 
   .add-funcs-container {
     display: flex;
-    > .el-button,
-    > .file-upload {
-      margin-left: 16px;
-    }
   }
 
   .file-upload {
     display: inline-block;
     vertical-align: top;
+  }
+}
+
+.credentials-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+
+  .searchbar {
+    max-width: 100%;
+  }
+
+  .add-funcs-container {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    max-width: 100%;
+    margin-inline-start: auto;
   }
 }
 </style>

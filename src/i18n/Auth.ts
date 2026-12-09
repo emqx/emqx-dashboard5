@@ -1,4 +1,24 @@
 export default {
+  builtinPasswordSettings: {
+    zh: '内置密码认证配置',
+    en: 'Built-in Password Settings',
+  },
+  builtinPasswordDisabled: {
+    zh: '内置密码认证器已停用，当前不会使用这些凭据进行认证。',
+    en: 'The built-in password authenticator is disabled. These credentials are currently inactive.',
+  },
+  builtinPasswordMissing: {
+    zh: '创建内置密码认证器后，即可添加客户端凭据。',
+    en: 'Create a built-in password authenticator to add client credentials.',
+  },
+  createBuiltinPassword: {
+    zh: '创建内置密码认证器',
+    en: 'Create Built-in Password Authenticator',
+  },
+  authenticatorLoadFailed: {
+    zh: '无法加载认证器。',
+    en: 'Unable to load authenticators.',
+  },
   ldapClientAttrs: {
     zh: '客户端属性映射',
     en: 'Client Attribute Mappings',
@@ -116,12 +136,20 @@ export default {
     en: 'Copy and save this password to configure your client. It cannot be viewed again after closing this dialog. Reset the password if you need a new one.',
   },
   generatedPasswordImportNotice: {
-    zh: '导入将使用文件中的密码或密码哈希，不会自动生成密码。导入已存在的用户时，会覆盖其原有密码。',
-    en: 'Import uses the passwords or password hashes in the file and does not generate passwords automatically. Importing an existing user overwrites their current password.',
+    zh: '导入将使用文件中的密码或密码哈希，不会自动生成密码。',
+    en: 'Import uses the passwords or password hashes in the file and does not generate passwords automatically.',
   },
   generatedPasswordHashImportNotice: {
     zh: '当前模式使用 SHA-256 且不加盐，请确保文件中的密码哈希采用相同方式生成。',
     en: 'This mode uses SHA-256 without a salt. Ensure the password hashes in the file were generated using the same settings.',
+  },
+  importNamespaceWarning: {
+    zh: '每行的导入目标由 CSV 的 namespace 列决定，与当前列表筛选无关。该列留空或缺失时，凭据将导入全局。',
+    en: 'The CSV namespace column determines where each row is imported, regardless of the current list filter. If the column is blank or missing, the credentials are imported into the global namespace.',
+  },
+  importOverwriteWarning: {
+    zh: '导入可能覆盖同一目标下的同名凭据，包括原有密码。',
+    en: 'Importing can overwrite existing credentials with the same ID at the destination, including their passwords.',
   },
   userId: {
     zh: '用户 ID',

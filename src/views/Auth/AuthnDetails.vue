@@ -1,10 +1,7 @@
 <template>
   <div class="auth auth-details">
     <div class="detail-top">
-      <detail-header
-        v-if="!gateway"
-        :item="{ name: titleMap[currBackend], path: '/authentication' }"
-      >
+      <detail-header v-if="!gateway" :item="{ name: titleMap[currBackend], route: returnRoute }">
         <template #content>
           <div class="vertical-align-center">
             <img :src="currImg" height="40" />
@@ -98,7 +95,7 @@
               ref="formCom"
             />
             <jwt-config ref="formCom" v-else v-model="configData" is-edit />
-            <CancelButton @click="$router.push('/authentication')" v-if="!gateway" />
+            <CancelButton @click="$router.push(returnRoute)" v-if="!gateway" />
             <el-button
               type="primary"
               :loading="isSubmitting"
@@ -159,6 +156,12 @@ const props = defineProps<{
 
 const route = useRoute()
 const router = useRouter()
+const returnRoute = computed(() => ({
+  name:
+    route.query.fromTab === 'credentials'
+      ? 'authentication-credentials'
+      : 'authentication-authenticators',
+}))
 const { t, tl } = useI18nTl('Auth')
 const isSubmitting = ref(false)
 const authnDetailLock = ref(false)
@@ -350,7 +353,7 @@ const handleUpdate = async (authnData?: { enable: boolean } & unknown) => {
         await updateAuthn(id, checkNOmitFromObj(data))
         M.success(t('Base.updateSuccess'))
       }
-      enable === undefined ? router.push({ name: 'authentication' }) : loadData()
+      enable === undefined ? router.push(returnRoute.value) : loadData()
     }
   } catch (error) {
     //
@@ -361,7 +364,11 @@ const handleUpdate = async (authnData?: { enable: boolean } & unknown) => {
 
 const handleDelete = async () => {
   try {
-    await MB.confirm(t('Base.confirmDelete'), {
+    const confirmText =
+      !props.gateway && currBackend.value === 'built_in_database'
+        ? tl('delAuthnConfirm', { additionalTip: tl('deleteBuiltInTip') })
+        : t('Base.confirmDelete')
+    await MB.confirm(confirmText, {
       confirmButtonText: t('Base.confirm'),
       cancelButtonText: t('Base.cancel'),
       confirmButtonClass: 'confirm-danger',
@@ -372,7 +379,7 @@ const handleDelete = async () => {
     } else {
       await deleteAuthn(configData.value.id)
       M.success(t('Base.deleteSuccess'))
-      router.push({ name: 'authentication' })
+      router.push(returnRoute.value)
     }
   } catch (error) {
     //

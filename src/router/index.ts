@@ -2,6 +2,7 @@ import { isPathFeatureEnabled } from '@/common/featureGate'
 import store from '@/store'
 
 const Layout = (): Promise<Component> => import('@/views/Base/Layout.vue')
+const Authn = () => import('@/views/Auth/Authn.vue')
 // const Dashboard =()=> import('@/views/Config/BasicConfig/Dashboard.vue')
 
 export const routes: Array<RouteRecordRaw> = [
@@ -254,22 +255,36 @@ export const routes: Array<RouteRecordRaw> = [
     meta: {
       hideKey: 'authentication',
       authRequired: true,
+      subMenu: true,
     },
     children: [
       {
         path: '',
         name: 'authentication',
-        component: () => import('@/views/Auth/Authn.vue'),
+        component: Authn,
+        meta: { hideInMenu: true },
+      },
+      {
+        path: 'credentials',
+        name: 'authentication-credentials',
+        component: Authn,
+      },
+      {
+        path: 'authenticators',
+        name: 'authentication-authenticators',
+        component: Authn,
       },
       {
         path: 'create',
         name: 'authentication-create',
         component: () => import('@/views/Auth/AuthnCreate.vue'),
+        meta: { hideInMenu: true, hideSubMenu: true },
       },
       {
         path: 'detail/:id',
         name: 'authenticationDetail',
         component: () => import('@/views/Auth/AuthnDetails.vue'),
+        meta: { hideInMenu: true, hideSubMenu: true },
       },
     ],
   },
