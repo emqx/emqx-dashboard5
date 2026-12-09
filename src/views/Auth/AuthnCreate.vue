@@ -1,9 +1,6 @@
 <template>
   <div class="auth authn-create app-wrapper">
-    <detail-header
-      :item="{ name: $t('Auth.createAuth'), path: '/authentication' }"
-      v-if="!gateway"
-    />
+    <detail-header :item="{ name: $t('Auth.createAuth'), route: returnRoute }" v-if="!gateway" />
     <el-card
       class="app-card"
       :class="{ 'no-border': !!gateway }"
@@ -170,7 +167,8 @@
           <!-- <el-button @click="handleTest">
             {{ $t('Base.test') }}
           </el-button> -->
-          <el-button @click="handleBack">
+          <CancelButton v-if="createBuiltinPassword" @click="cancelCreate" />
+          <el-button v-else @click="handleBack">
             {{ $t('Base.backStep') }}
           </el-button>
           <el-button
@@ -245,6 +243,11 @@ const props = defineProps({
 })
 const { tl, t } = useI18nTl('Auth')
 const router = useRouter()
+const route = useRoute()
+const createBuiltinPassword = !props.gateway && route.query.preset === 'builtin-password'
+const returnRoute = {
+  name: createBuiltinPassword ? 'authentication-credentials' : 'authentication-authenticators',
+}
 const mechanism = ref<MechanismType>('password_based')
 const backend = ref<DatabaseAndServer | '' | 'built_in_database'>('')
 const databases = ref<Record<string, any>[]>([])
@@ -395,6 +398,12 @@ const beforeNext = function () {
 }
 const { step, activeGuidesIndex, guideDescList, handleNext, handleBack } = useGuide(beforeNext)
 
+if (createBuiltinPassword) {
+  handleNext()
+  backend.value = 'built_in_database'
+  handleNext()
+}
+
 const handleCreate = async function () {
   const isVerified = (await formCom.value.validate().catch(() => {
     jumpToErrorFormItem()
@@ -420,7 +429,7 @@ const handleCreate = async function () {
     } else {
       await createAuthn(checkNOmitFromObj(data))
       M.success(t('Base.createSuccess'))
-      router.push({ name: 'authentication' })
+      router.push(returnRoute)
     }
   } catch (error) {
     //
@@ -433,7 +442,7 @@ const cancelCreate = async function () {
   if (props.gateway) {
     props.cancelFunc()
   } else {
-    router.push('/authentication')
+    router.push(returnRoute)
   }
 }
 

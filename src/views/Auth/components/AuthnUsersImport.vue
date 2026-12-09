@@ -19,13 +19,6 @@
       width="700px"
       :close-on-click-modal="false"
     >
-      <template v-if="autogeneratePassword">
-        <TipContainer :content="tl('generatedPasswordImportNotice')" />
-        <TipContainer
-          v-if="passwordType === 'hash'"
-          :content="tl('generatedPasswordHashImportNotice')"
-        />
-      </template>
       <el-steps direction="vertical">
         <el-step>
           <template #title>
@@ -67,6 +60,19 @@
         </el-step>
       </el-steps>
 
+      <TipContainer v-if="autogeneratePassword || showNamespaceNotice" class="mt-4">
+        <span>
+          <span v-if="autogeneratePassword" class="block">
+            {{ tl('generatedPasswordImportNotice') }}
+            <template v-if="passwordType === 'hash'">
+              {{ tl('generatedPasswordHashImportNotice') }}
+            </template>
+          </span>
+          <span v-if="showNamespaceNotice" class="block">{{ tl('importNamespaceWarning') }}</span>
+          {{ tl('importOverwriteWarning') }}
+        </span>
+      </TipContainer>
+
       <template #footer>
         <CancelButton @click="dialogVisible = false" />
         <el-button type="primary" @click="importData" :loading="importLoading">
@@ -81,18 +87,26 @@
 import { ImportResult } from '@/types/auth'
 import { ElUpload } from 'element-plus'
 import { uploadUsers } from '@/api/auth'
+import useMultiTenancyEnabled from '@/hooks/Config/useMultiTenancyEnabled'
 import { Upload } from 'lucide-vue-next'
 
 type PasswordType = 'plain' | 'hash'
 
-withDefaults(defineProps<{ autogeneratePassword?: boolean }>(), {
-  autogeneratePassword: false,
-})
+const props = withDefaults(
+  defineProps<{ authenticatorId: string; autogeneratePassword?: boolean }>(),
+  {
+    autogeneratePassword: false,
+  },
+)
 
 const emits = defineEmits(['uploadedData'])
 
 const { t, tl } = useI18nTl('Auth')
-const route = useRoute()
+const store = useStore()
+const isMultiTenancyEnabled = useMultiTenancyEnabled()
+const showNamespaceNotice = computed(
+  () => isMultiTenancyEnabled.value && !store.getters.isNamespaceUser,
+)
 
 const dialogVisible = ref(false)
 const importLoading = ref(false)
@@ -138,9 +152,8 @@ async function importData() {
   }
   const file = fileList.value[0]
   importLoading.value = true
-  const id = route.params.id as string
   try {
-    const result = await uploadUsers(id, passwordType.value, file)
+    const result = await uploadUsers(props.authenticatorId, passwordType.value, file)
     popupImportResult(result)
     fileList.value = []
     UploadRef.value?.clearFiles()

@@ -9,10 +9,12 @@ export type AuthnItemInTable = AuthnItem & {
 
 export default (): {
   isListLoading: Ref<boolean>
+  listLoadFailed: Ref<boolean>
   authnList: Ref<AuthnItemInTable[]>
   tableCom: Ref<Component>
   getAuthnItemBackendForShow: (item: AuthnItemInTable) => string
-  getAuthnList: (isInit?: boolean) => Promise<void>
+  getAuthnList: () => Promise<void>
+  initTableData: () => Promise<void>
   updateAuthnItemMetrics: (authn: AuthnItem) => Promise<void>
   moveAuthnUp: (index: number) => Promise<void>
   moveAuthnDown: (index: number) => Promise<void>
@@ -20,6 +22,7 @@ export default (): {
   moveAuthnToBottom: (authn: AuthnItem) => any
 } => {
   const isListLoading = ref(false)
+  const listLoadFailed = ref(false)
   const authnList: Ref<Array<AuthnItemInTable>> = ref([])
   const metricsMap: Ref<Record<string, Metrics>> = ref({})
   const { titleMap } = useAuth()
@@ -39,10 +42,9 @@ export default (): {
     sessionStorage.setItem('addedAuthn', JSON.stringify(addedAuthn))
   }
 
-  const getAuthnList = async (isInit = false) => {
-    if (!isInit) {
-      isListLoading.value = true
-    }
+  const getAuthnList = async () => {
+    isListLoading.value = true
+    listLoadFailed.value = false
     try {
       const res: AuthnItem[] = await listAuthn()
       authnList.value = res.map((item) => {
@@ -65,6 +67,7 @@ export default (): {
       await nextTick()
       initSortable()
     } catch (error) {
+      listLoadFailed.value = true
       console.error(error)
     } finally {
       isListLoading.value = false
@@ -83,21 +86,13 @@ export default (): {
   }
 
   const initTableData = async () => {
+    metricsMap.value = {}
+    await getAuthnList()
+    if (listLoadFailed.value) return
     try {
-      metricsMap.value = {}
-      isListLoading.value = true
-      await getAuthnList(true)
-      await Promise.all(
-        authnList.value.map(async (item) => {
-          const metrics = await queryAuthnItemMetrics(item.id)
-          metricsMap.value[item.id] = metrics
-          item.metrics = metrics
-        }),
-      )
+      await Promise.all(authnList.value.map(updateAuthnItemMetrics))
     } catch (error) {
       console.error(error)
-    } finally {
-      isListLoading.value = false
     }
   }
 
@@ -209,10 +204,12 @@ export default (): {
 
   return {
     isListLoading,
+    listLoadFailed,
     authnList,
     tableCom,
     getAuthnItemBackendForShow,
     getAuthnList,
+    initTableData,
     updateAuthnItemMetrics,
     moveAuthnUp,
     moveAuthnDown,
