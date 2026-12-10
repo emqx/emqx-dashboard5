@@ -71,6 +71,14 @@ export default {
     zh: '客户端授权',
     en: 'Authorization',
   },
+  'authorization-rules': {
+    zh: '授权规则',
+    en: 'Authorization Rules',
+  },
+  'authorization-sources': {
+    zh: '授权源',
+    en: 'Authorization Sources',
+  },
   dashboard: {
     zh: '集群概览',
     en: 'Cluster Overview',

@@ -1,38 +1,35 @@
 <template>
-  <div class="authz-manager">
-    <el-radio-group v-model="type" class="mr-5">
+  <div class="authz-manager" :class="{ 'has-actions': $slots.actions }">
+    <el-radio-group v-model="type">
       <el-radio-button v-for="item in typeList" :key="item.value" :value="item.value" border>
         {{ item.label }}
       </el-radio-button>
     </el-radio-group>
-    <div class="section-searchbar" :gutter="20">
-      <el-row :gutter="20">
-        <el-col :span="6" v-if="isMultiTenancyEnabled && !isNamespaceUser">
-          <NamespaceSelect v-model="namespace" class="flex-0" @change="resetPageAndLoadData" />
-        </el-col>
+    <div class="section-searchbar">
+      <el-space wrap :size="8" class="max-w-full">
+        <NamespaceSelect
+          v-if="isMultiTenancyEnabled && !isNamespaceUser"
+          v-model="namespace"
+          class="toolbar-field"
+          @change="resetPageAndLoadData"
+        />
         <template v-if="!isTypeAll">
-          <el-col :span="6">
-            <el-input
-              v-model="searchVal"
-              clearable
-              :placeholder="getCurrSearchValTip(type)"
-              @clear="resetPageAndLoadData"
-              @keyup.enter="resetPageAndLoadData"
-            />
-          </el-col>
-          <el-col :span="6">
-            <SearchButton @click="resetPageAndLoadData" />
-            <RefreshButton @click="loadData" />
-          </el-col>
+          <el-input
+            v-model="searchVal"
+            class="toolbar-field"
+            clearable
+            :placeholder="getCurrSearchValTip(type)"
+            @clear="resetPageAndLoadData"
+            @keyup.enter="resetPageAndLoadData"
+          />
+          <SearchButton @click="resetPageAndLoadData" />
+          <RefreshButton @click="loadData" />
         </template>
-        <!-- placeholder for namespace user -->
-        <el-col :span="6" v-if="isNamespaceUser || !isMultiTenancyEnabled" />
-        <el-col :span="!isTypeAll ? 6 : 18">
-          <div class="flex justify-end">
-            <CreateButton @click="handleAdd">{{ t('Base.add') }}</CreateButton>
-          </div>
-        </el-col>
-      </el-row>
+      </el-space>
+      <el-space wrap :size="8" class="toolbar-actions">
+        <slot name="actions" />
+        <CreateButton @click="handleAdd">{{ t('Base.add') }}</CreateButton>
+      </el-space>
     </div>
     <el-table
       v-if="isTypeAll"
@@ -534,7 +531,7 @@ const resetPageAndLoadData = () => {
 
 const reorderAllTableData = async (rules: Array<AllTableDataItem>) => {
   try {
-    await updateAllBuiltInDatabaseData({ rules })
+    await updateAllBuiltInDatabaseData({ rules }, { ns: namespace.value })
   } catch (error) {
     //
   } finally {
@@ -579,8 +576,24 @@ const { tableCom, initSortable } = useSortableTable(handleOrderChanged)
 .authz-manager {
   padding-bottom: 32px;
   .section-searchbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
     margin-bottom: 20px;
     margin-top: 32px;
+
+    .toolbar-field {
+      width: 200px;
+    }
+    .toolbar-actions {
+      justify-content: flex-end;
+      max-width: 100%;
+      margin-inline-start: auto;
+    }
+  }
+  &.has-actions .section-searchbar {
+    margin-top: 16px;
   }
   .el-radio.is-bordered {
     margin-top: 0px;

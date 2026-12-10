@@ -8,9 +8,11 @@ export type AuthzItemInTable = AuthzSourceItem & {
 
 export default (): {
   isDataLoading: Ref<boolean>
+  listLoadFailed: Ref<boolean>
   authzList: Ref<Array<AuthzItemInTable>>
   tableCom: Ref<Component>
-  getAuthzList: (isInit?: boolean) => void
+  getAuthzList: () => Promise<void>
+  initTableData: () => Promise<void>
   updateAuthzItemMetrics: (authz: AuthzItemInTable) => void
   moveAuthzUp: (index: number) => Promise<void>
   moveAuthzDown: (index: number) => Promise<void>
@@ -18,6 +20,7 @@ export default (): {
   moveAuthzToBottom: (row: AuthzItemInTable) => Promise<void>
 } => {
   const isDataLoading = ref(false)
+  const listLoadFailed = ref(false)
   const authzList = ref<AuthzItemInTable[]>([])
   const metricsMap: Ref<Record<string, Metrics>> = ref({})
   const { tl } = useI18nTl('Auth')
@@ -31,10 +34,9 @@ export default (): {
     sessionStorage.setItem('addedAuthz', JSON.stringify(addedAuthz))
   }
 
-  const getAuthzList = async (isInit = false) => {
-    if (!isInit) {
-      isDataLoading.value = true
-    }
+  const getAuthzList = async () => {
+    isDataLoading.value = true
+    listLoadFailed.value = false
     try {
       const res: { sources: AuthzSourceItem[] } = await listAuthz()
       authzList.value = res.sources.map((item) => {
@@ -54,6 +56,7 @@ export default (): {
       initSortable()
       setAddedAuthz()
     } catch (error) {
+      listLoadFailed.value = true
       console.error(error)
     } finally {
       isDataLoading.value = false
@@ -61,21 +64,13 @@ export default (): {
   }
 
   const initTableData = async () => {
+    metricsMap.value = {}
+    await getAuthzList()
+    if (listLoadFailed.value) return
     try {
-      metricsMap.value = {}
-      isDataLoading.value = true
-      await getAuthzList()
-      await Promise.all(
-        authzList.value.map(async (item) => {
-          const metrics = await queryAuthzItemMetrics(item.type)
-          metricsMap.value[item.type] = metrics
-          item.metrics = metrics
-        }),
-      )
+      await Promise.all(authzList.value.map(updateAuthzItemMetrics))
     } catch (error) {
       console.error(error)
-    } finally {
-      isDataLoading.value = false
     }
   }
 
@@ -184,9 +179,11 @@ export default (): {
 
   return {
     isDataLoading,
+    listLoadFailed,
     authzList,
     tableCom,
     getAuthzList,
+    initTableData,
     updateAuthzItemMetrics,
     moveAuthzUp,
     moveAuthzDown,

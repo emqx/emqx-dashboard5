@@ -24,7 +24,11 @@
       <el-main class="layout-main" :class="{ 'is-menu-collapse': leftBarCollapse }">
         <div class="main-content">
           <el-scrollbar>
-            <div v-if="hasSubMenu && showSubMenu" class="top-submenu-bar">
+            <div
+              v-if="hasSubMenu && showSubMenu"
+              class="top-submenu-bar"
+              :class="{ 'is-authorization-rules': route.name === 'authorization-rules' }"
+            >
               <el-menu
                 :ellipsis="false"
                 :default-active="defaultSubMenu"
@@ -294,6 +298,10 @@ bindKeyupListener()
   grid-template-columns: minmax(0, 1fr) auto;
   margin: 24px 24px 32px;
   box-shadow: inset 0 -3px var(--color-bg-table-hd);
+
+  &.is-authorization-rules {
+    margin-bottom: 24px;
+  }
 }
 
 .top-submenu.el-menu--horizontal {
