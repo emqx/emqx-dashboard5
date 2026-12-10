@@ -171,6 +171,26 @@ export default {
     zh: '监听器认证',
     en: 'Listener Authentication',
   },
+  builtinAuthzMissing: {
+    zh: '创建内置数据库授权源后，即可添加授权规则。',
+    en: 'Create a Built-in Database authorization source to add authorization rules.',
+  },
+  builtinAuthzDisabled: {
+    zh: '内置数据库授权源已停用，这些规则暂不参与授权。',
+    en: 'The Built-in Database authorization source is disabled. These rules are currently inactive.',
+  },
+  createBuiltinAuthz: {
+    zh: '创建内置数据库授权源',
+    en: 'Create Built-in Database Authorization Source',
+  },
+  builtinAuthzSettings: {
+    zh: '内置数据库设置',
+    en: 'Built-in Database Settings',
+  },
+  authzSourcesLoadFailed: {
+    zh: '无法加载授权源。',
+    en: 'Unable to load authorization sources.',
+  },
   mechanism: {
     zh: '认证方式',
     en: 'Mechanism',

@@ -3,6 +3,7 @@ import store from '@/store'
 
 const Layout = (): Promise<Component> => import('@/views/Base/Layout.vue')
 const Authn = () => import('@/views/Auth/Authn.vue')
+const Authz = () => import('@/views/Auth/Authz.vue')
 // const Dashboard =()=> import('@/views/Config/BasicConfig/Dashboard.vue')
 
 export const routes: Array<RouteRecordRaw> = [
@@ -294,22 +295,36 @@ export const routes: Array<RouteRecordRaw> = [
     meta: {
       hideKey: 'authorization',
       authRequired: true,
+      subMenu: true,
     },
     children: [
       {
         path: '',
         name: 'authorization',
-        component: () => import('@/views/Auth/Authz.vue'),
+        redirect: { name: 'authorization-sources' },
+        meta: { hideInMenu: true },
+      },
+      {
+        path: 'sources',
+        name: 'authorization-sources',
+        component: Authz,
+      },
+      {
+        path: 'rules',
+        name: 'authorization-rules',
+        component: Authz,
       },
       {
         path: 'create',
         name: 'authorization-create',
         component: () => import('@/views/Auth/AuthzCreate.vue'),
+        meta: { hideInMenu: true, hideSubMenu: true },
       },
       {
         path: 'detail/:type',
         name: 'authorizationDetail',
         component: () => import('@/views/Auth/AuthzDetails.vue'),
+        meta: { hideInMenu: true, hideSubMenu: true },
       },
     ],
   },

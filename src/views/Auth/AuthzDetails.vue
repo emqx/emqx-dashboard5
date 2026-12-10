@@ -1,7 +1,7 @@
 <template>
   <div class="auth auth-details details">
     <div class="detail-top">
-      <detail-header :item="{ name: titleMap[type], path: '/authorization' }">
+      <detail-header :item="{ name: titleMap[type], route: returnRoute }">
         <template #content>
           <div class="vertical-align-center">
             <img :src="currImg" height="40" />
@@ -70,7 +70,7 @@
               v-model="configData"
               ref="formCom"
             />
-            <CancelButton @click="$router.push('/authorization')" />
+            <CancelButton @click="$router.push(returnRoute)" />
             <el-button
               type="primary"
               :loading="isSubmitting"
@@ -105,6 +105,9 @@ type AuthzData = any
 const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
+const returnRoute = computed(() => ({
+  name: route.query.fromTab === 'rules' ? 'authorization-rules' : 'authorization-sources',
+}))
 const isSubmitting = ref(false)
 const authzDetailLock = ref(false)
 const { titleMap } = useAuth()
@@ -179,7 +182,7 @@ const handleUpdate = async (authzData?: { enable?: boolean }) => {
       await updateAuthz(type.value, data)
       ElMessage.success(t('Base.updateSuccess'))
     }
-    enable === undefined ? router.push({ name: 'authorization' }) : loadData()
+    enable === undefined ? router.push(returnRoute.value) : loadData()
   } catch (error) {
     //
   } finally {
@@ -190,8 +193,11 @@ const handleUpdate = async (authzData?: { enable?: boolean }) => {
 const { confirmDel } = useOperationConfirm()
 const handleDelete = async () => {
   try {
-    await confirmDel(() => deleteAuthz(type.value))
-    router.push({ name: 'authorization' })
+    const confirmText = t('Auth.delAuthzConfirm', {
+      additionalTip: type.value === 'built_in_database' ? t('Auth.deleteBuiltInTip') : '',
+    })
+    await confirmDel(() => deleteAuthz(type.value), confirmText)
+    router.push(returnRoute.value)
   } catch (error) {
     //
   }

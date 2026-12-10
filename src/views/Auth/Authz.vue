@@ -1,27 +1,57 @@
 <template>
-  <div class="authz app-wrapper">
-    <div class="section-header">
-      <div></div>
-      <NodeCache type="authz" />
-      <SettingsButton @click="showSettingDrawer = true" />
-      <CreateButton @click="$router.push({ name: 'authorization-create' })" />
+  <div class="authz app-wrapper min-h-28" v-loading="isDataLoading">
+    <Teleport v-if="isRules || isSources" to="#top-submenu-actions" defer>
+      <el-button text :icon="Settings" @click="showSettingDrawer = true">
+        {{ t('Auth.authzSetting') }}
+      </el-button>
+    </Teleport>
+    <el-empty v-if="listLoadFailed" :description="t('Auth.authzSourcesLoadFailed')">
+      <RefreshButton @click="initTableData" />
+    </el-empty>
+    <template v-if="isRules && !isDataLoading && !listLoadFailed">
+      <template v-if="builtinSource">
+        <el-alert
+          v-if="!builtinSource.enable"
+          class="builtin-authz-status"
+          :title="t('Auth.builtinAuthzDisabled')"
+          :closable="false"
+          type="warning"
+          show-icon
+        />
+        <AuthzManager>
+          <template #actions>
+            <el-button @click="routeToDetail(builtinSource, 'settings')">
+              {{ t('Auth.builtinAuthzSettings') }}
+            </el-button>
+          </template>
+        </AuthzManager>
+      </template>
+      <el-empty v-else :description="t('Auth.builtinAuthzMissing')">
+        <CreateButton
+          @click="
+            $router.push({ name: 'authorization-create', query: { preset: 'built-in-database' } })
+          "
+        >
+          {{ t('Auth.createBuiltinAuthz') }}
+        </CreateButton>
+      </el-empty>
+    </template>
+    <div v-if="isSources && !listLoadFailed" class="section-header">
+      <div class="justify-end gap-3">
+        <NodeCache type="authz" />
+        <CreateButton @click="$router.push({ name: 'authorization-create' })" />
+      </div>
     </div>
     <el-table
+      v-show="isSources && !listLoadFailed"
       ref="tableCom"
       class="auth-table table-with-draggable table-with-resource-icons"
       :data="authzList"
-      v-loading.lock="isDataLoading"
       row-key="type"
     >
       <el-table-column prop="type" :label="$t('Auth.dataSource')" min-width="70">
         <template #default="{ row }">
-          <router-link
-            :to="{
-              name: 'authorizationDetail',
-              params: { type: row.type },
-            }"
-            class="first-column-with-icon-type"
-          >
+          <router-link :to="detailRoute(row)" class="first-column-with-icon-type">
             <img class="table-resource-icon" :src="row.img" />
             <span>{{ titleMap[row.type] }}</span>
           </router-link>
@@ -76,22 +106,27 @@ export default {
 
 <script lang="ts" setup>
 import { deleteAuthz } from '@/api/auth'
-import router from '@/router'
 import { AuthzSourceItem } from '@/types/auth'
 import { ElMessageBox as MB } from 'element-plus'
+import { Settings } from 'lucide-vue-next'
+import AuthzManager from './components/AuthzManager.vue'
 import TableDropdown from './components/TableDropdown.vue'
 import AuthzSettingDrawer from './components/AuthzSettingDrawer.vue'
 import NodeCache from './components/NodeCache.vue'
 
 const { t } = useI18n()
+const route = useRoute()
+const router = useRouter()
 
 const { titleMap } = useAuth()
 
 const {
   isDataLoading,
+  listLoadFailed,
   authzList,
   tableCom,
   getAuthzList,
+  initTableData,
   updateAuthzItemMetrics,
   moveAuthzUp,
   moveAuthzDown,
@@ -101,6 +136,11 @@ const {
 const { toggleAuthStatus } = useToggleAuthStatus()
 
 const showSettingDrawer = ref(false)
+const builtinSource = computed(() =>
+  authzList.value.find(({ type }) => type === 'built_in_database'),
+)
+const isRules = computed(() => route.name === 'authorization-rules')
+const isSources = computed(() => route.name === 'authorization-sources')
 
 const toggleEnable = async (row: AuthzItemInTable) => {
   try {
@@ -132,11 +172,23 @@ const handleDelete = async function ({ type }: AuthzSourceItem) {
   getAuthzList()
 }
 
-const routeToDetail = function ({ type }: AuthzSourceItem, tab: string) {
-  router.push({ path: `/authorization/detail/${type}`, query: { tab } })
+const detailRoute = ({ type }: AuthzSourceItem, tab?: string) => ({
+  name: 'authorizationDetail',
+  params: { type },
+  query: { tab, fromTab: isRules.value ? 'rules' : undefined },
+})
+
+const routeToDetail = (source: AuthzSourceItem, tab: string) => {
+  router.push(detailRoute(source, tab))
 }
 </script>
 
 <style lang="scss">
 @use './style/authTable.scss';
+</style>
+
+<style lang="scss" scoped>
+.builtin-authz-status {
+  margin-bottom: 16px;
+}
 </style>

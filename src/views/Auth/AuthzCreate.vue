@@ -1,6 +1,6 @@
 <template>
   <div class="auth authz-create app-wrapper">
-    <detail-header :item="{ name: $t('Auth.createAuthz'), path: '/authorization' }" />
+    <detail-header :item="{ name: $t('Auth.createAuthz'), route: returnRoute }" />
     <el-card class="app-card">
       <guide-bar
         :guide-list="getGuideList()"
@@ -32,7 +32,7 @@
           </el-badge>
         </el-radio-group>
         <div class="step-btn">
-          <CancelButton @click="$router.push('/authorization')" />
+          <CancelButton @click="$router.push(returnRoute)" />
           <el-button type="primary" @click="handleNext" :disabled="!type">
             {{ $t('Base.nextStep') }}
           </el-button>
@@ -68,7 +68,8 @@
           auth-type="authz"
         />
         <div class="step-btn">
-          <el-button @click="handleBack">
+          <CancelButton v-if="createBuiltinDatabase" @click="$router.push(returnRoute)" />
+          <el-button v-else @click="handleBack">
             {{ $t('Base.backStep') }}
           </el-button>
           <el-button
@@ -104,6 +105,7 @@ import LdapConfig from './components/LdapConfig.vue'
 type AuthzData = any
 
 const { t, tl } = useI18nTl('Auth')
+const route = useRoute()
 const router = useRouter()
 
 const getGuideList = function () {
@@ -151,6 +153,12 @@ const addedAuthz = computed<Array<string>>(() => {
   }
 })
 
+const createBuiltinDatabase =
+  route.query.preset === 'built-in-database' && !addedAuthz.value.includes('built_in_database')
+const returnRoute = {
+  name: createBuiltinDatabase ? 'authorization-rules' : 'authorization-sources',
+}
+
 const findFirstTypeDidNotAdd = () => {
   const ret = typeList.value.find(({ value }) => !addedAuthz.value.includes(value))
   return ret ? ret.value : undefined
@@ -177,11 +185,16 @@ const handleCreate = async function () {
   })
   if (res) {
     ElMessage.success(t('Base.createSuccess'))
-    router.push({ name: 'authorization' })
+    router.push(returnRoute)
   }
 }
 
 onMounted(() => {
+  if (createBuiltinDatabase) {
+    type.value = 'built_in_database'
+    handleNext()
+    return
+  }
   type.value = findFirstTypeDidNotAdd()
 })
 </script>
