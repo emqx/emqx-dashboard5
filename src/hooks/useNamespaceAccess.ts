@@ -2,7 +2,7 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 // Add route names here to restrict more pages for namespaced users.
-const globalOnlyRouteNames = new Set(['audit-log'])
+const globalOnlyRouteNames = new Set(['audit-log', 'rule-engine-security'])
 
 interface NavigationItem {
   path?: string

@@ -1,8 +1,14 @@
 <template>
-  <div class="rule-engine-security app-wrapper with-padding-top">
+  <el-result
+    v-if="!canAccessCurrentRoute"
+    icon="warning"
+    title="403"
+    :sub-title="tl('ssrfPolicyGlobalUsersOnly')"
+  />
+  <div v-else class="rule-engine-security app-wrapper with-padding-top">
     <el-card class="app-card allow-overflow schema-form">
       <el-skeleton v-if="configLoading" :rows="10" animated />
-      <div v-else class="schema-form">
+      <div v-else-if="ssrfConfig" class="schema-form">
         <el-row>
           <el-col :span="18" class="custom-col">
             <el-alert class="mb-6 security-tip" type="info" :closable="false" show-icon>
@@ -14,21 +20,21 @@
         <el-form
           class="configuration-form"
           label-position="right"
-          hide-required-asterisk
           :label-width="store.state.lang === 'zh' ? 172 : 212"
-          :model="ssrfConfig"
         >
           <el-row>
             <el-col :span="18" class="custom-col">
               <el-form-item>
                 <template #label>
                   <FormItemLabel
-                    :label="tl('enableSsrfProtection')"
+                    :label="tl('ssrfProtectionStatus')"
                     :desc="tl('enableSsrfProtectionDesc')"
                     desc-marked
                   />
                 </template>
-                <el-switch v-model="ssrfConfig.enable" />
+                <el-tag :type="ssrfConfig.enable ? 'success' : 'info'">
+                  {{ $t(ssrfConfig.enable ? 'Base.enabled' : 'Base.disabled') }}
+                </el-tag>
               </el-form-item>
             </el-col>
             <el-col :span="18" class="custom-col">
@@ -40,7 +46,7 @@
                     desc-marked
                   />
                 </template>
-                <ArrayEditor v-model="ssrfConfig.allow_cidrs" />
+                <span>{{ ssrfConfig.allow_cidrs.join(', ') || '-' }}</span>
               </el-form-item>
             </el-col>
             <el-col :span="18" class="custom-col">
@@ -52,7 +58,7 @@
                     desc-marked
                   />
                 </template>
-                <ArrayEditor v-model="ssrfConfig.deny_cidrs" />
+                <span>{{ ssrfConfig.deny_cidrs.join(', ') || '-' }}</span>
               </el-form-item>
             </el-col>
             <el-col :span="18" class="custom-col">
@@ -64,107 +70,48 @@
                     desc-marked
                   />
                 </template>
-                <ArrayEditor v-model="ssrfConfig.deny_hosts" />
+                <span>{{ ssrfConfig.deny_hosts.join(', ') || '-' }}</span>
               </el-form-item>
-            </el-col>
-          </el-row>
-          <el-row>
-            <el-col :span="18" class="btn-col">
-              <el-button
-                :disabled="!$hasPermission('put')"
-                type="primary"
-                :loading="saveLoading"
-                @click="updateConfigData()"
-              >
-                {{ $t('Base.saveChanges') }}
-              </el-button>
             </el-col>
           </el-row>
         </el-form>
       </div>
+      <el-empty v-else :description="tl('ssrfPolicyUnavailable')" />
     </el-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { getRuleEngineConfigs, updateRuleEngineConfigs } from '@/api/config'
-import { RuleEngine, RuleEngineSSRF } from '@/types/config'
+import { getRuleEngineConfigs } from '@/api/config'
+import type { RuleEngineSSRF } from '@/types/config'
 
-const createDefaultConfig = (): RuleEngineSSRF => ({
-  enable: false,
-  allow_cidrs: [],
-  deny_cidrs: [],
-  deny_hosts: [],
-})
-
-const { t, tl } = useI18nTl('BasicConfig')
+const { tl } = useI18nTl('BasicConfig')
 const store = useStore()
+const { canAccessCurrentRoute } = useNamespaceAccess()
 
 const configLoading = ref(true)
-const saveLoading = ref(false)
-const ssrfConfig = ref<RuleEngineSSRF>(createDefaultConfig())
-const rawRuleEngineConfig = ref<RuleEngine | null>(null)
-let rawData: RuleEngineSSRF | undefined = undefined
-
-const normalizeStringArray = (items: string[] = []) =>
-  items.map((item) => item.trim()).filter(Boolean)
-
-const getPayloadConfig = (): RuleEngineSSRF => ({
-  enable: ssrfConfig.value.enable,
-  allow_cidrs: normalizeStringArray(ssrfConfig.value.allow_cidrs),
-  deny_cidrs: normalizeStringArray(ssrfConfig.value.deny_cidrs),
-  deny_hosts: normalizeStringArray(ssrfConfig.value.deny_hosts),
-})
-
-const checkDataIsChanged = () => rawData !== undefined && !isEqual(getPayloadConfig(), rawData)
-useDataNotSaveConfirm(checkDataIsChanged)
+const ssrfConfig = ref<RuleEngineSSRF>()
 
 const loadData = async () => {
   try {
-    configLoading.value = true
-    const ruleEngineConfig = await getRuleEngineConfigs()
-    rawRuleEngineConfig.value = cloneDeep(ruleEngineConfig)
-    ssrfConfig.value = {
-      ...createDefaultConfig(),
-      ...(ruleEngineConfig.ssrf ?? {}),
-    }
-    rawData = cloneDeep(getPayloadConfig())
-  } catch (error) {
-    //
+    const { ssrf } = await getRuleEngineConfigs()
+    ssrfConfig.value = ssrf
+  } catch {
+    // The HTTP client displays request errors.
   } finally {
     configLoading.value = false
   }
 }
 
-const updateConfigData = async () => {
-  try {
-    saveLoading.value = true
-    const payload = getPayloadConfig()
-    const updatedRuleEngineConfig = await updateRuleEngineConfigs({
-      ...(rawRuleEngineConfig.value ?? { ssrf: createDefaultConfig() }),
-      ssrf: payload,
-    })
-    rawRuleEngineConfig.value = cloneDeep(updatedRuleEngineConfig)
-    ssrfConfig.value = cloneDeep(payload)
-    rawData = cloneDeep(payload)
-    ElMessage.success(t('Base.updateSuccess'))
-  } catch (error) {
-    //
-  } finally {
-    saveLoading.value = false
-  }
+if (canAccessCurrentRoute.value) {
+  loadData()
 }
-
-loadData()
 </script>
 
 <style lang="scss">
 .rule-engine-security {
   .custom-col {
     margin-bottom: 12px;
-  }
-  .btn-col {
-    margin-top: 12px;
   }
 
   .el-alert.security-tip {
