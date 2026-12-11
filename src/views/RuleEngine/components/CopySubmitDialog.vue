@@ -85,9 +85,10 @@ const checkName = () => {
 }
 
 const submitRule = async () => {
-  const { sql, enable, description, actions, namespace } = props.target.obj as RuleItem
+  const { sql, enable, consume_message, description, actions, namespace } = props.target
+    .obj as RuleItem
   return createRules(
-    { sql, enable, description, actions, id: inputValue.value },
+    { sql, enable, consume_message, description, actions, id: inputValue.value },
     getNsParams(namespace),
   )
 }

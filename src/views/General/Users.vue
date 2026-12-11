@@ -80,7 +80,7 @@
           {{ row.namespace || '' }}
         </template>
       </el-table-column>
-      <el-table-column :label="$t('Base.operation')" :min-width="isZh ? 220 : 292" align="right">
+      <el-table-column :label="$t('Base.operation')" :min-width="isZh ? 220 : 296" align="right">
         <template #default="{ row }">
           <TableButton
             v-if="canManageUsers"
