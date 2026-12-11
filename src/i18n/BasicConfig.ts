@@ -598,17 +598,25 @@ See EMQX documentation for expression syntax.`,
     zh: 'SSRF 策略',
     en: 'SSRF Policy',
   },
+  ssrfPolicyGlobalUsersOnly: {
+    zh: '仅全局用户可以查看集群 SSRF 策略。',
+    en: 'Only global users can view the cluster SSRF policy.',
+  },
+  ssrfPolicyUnavailable: {
+    zh: '暂无法显示 SSRF 策略。',
+    en: 'The SSRF policy is unavailable.',
+  },
   ruleEngineSsrfPolicyTip: {
-    zh: `EMQX 命名空间管理员通常被视为可信方，但你仍然可以启用下面的 SSRF 策略，在配置更新时校验规则引擎的出站目标。<br />
+    zh: `此处显示当前的集群 SSRF 策略。请通过 EMQX 配置文件或 CLI 修改 \`rule_engine.ssrf\`。<br />
 这能降低 SSRF 风险，但不能防止校验通过后的恶意 DNS 变更；仍需结合防火墙、\`iptables\`、\`nftables\` 等出口控制，并参考 EMQX 文档了解更多细节。<br />
 该策略适用于出站连接器。评估顺序为：先精确匹配拒绝的主机名，再检查允许的 CIDR 范围，最后检查拒绝的 CIDR 范围。`,
-    en: `EMQX namespace administrators are intended to be trusted parties. Nonetheless, you can enable the SSRF policy below to validate outbound rule-engine targets at configuration-update time.<br />
+    en: `This page shows the current cluster SSRF policy. To change it, update \`rule_engine.ssrf\` through the EMQX configuration file or CLI.<br />
 This reduces SSRF risk, but does not protect against malicious DNS changes after validation. Use firewall, \`iptables\`, or \`nftables\` egress controls and refer to the EMQX documentation for more details.<br />
 This policy applies to outbound connectors. Evaluation order is: exact Denied Hostnames first, then Allowed CIDR Ranges, then Denied CIDR Ranges.`,
   },
-  enableSsrfProtection: {
-    zh: '启用 SSRF 保护',
-    en: 'Enable SSRF Protection',
+  ssrfProtectionStatus: {
+    zh: 'SSRF 保护状态',
+    en: 'SSRF Protection Status',
   },
   enableSsrfProtectionDesc: {
     zh: `启用后，将 \`rule_engine.ssrf\` 下的策略应用到出站连接器目标。<br />

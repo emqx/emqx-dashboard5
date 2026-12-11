@@ -66,9 +66,6 @@ export const updateLogConfigs = (data: Log): Promise<Log> => http.put('/configs/
 
 export const getRuleEngineConfigs = (): Promise<RuleEngine> => http.get('/rule_engine')
 
-export const updateRuleEngineConfigs = (data: RuleEngine): Promise<RuleEngine> =>
-  http.put('/rule_engine', data)
-
 export const getDashboardConfigs = (): Promise<Dashboard> => http.get('/configs/dashboard')
 
 export const updateDashboardConfigs = (data: Dashboard): Promise<Dashboard> =>
