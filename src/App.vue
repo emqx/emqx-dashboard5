@@ -41,6 +41,7 @@ const hadleSyncOSTheme = () => {
 const setWatchOSTheme = () => {
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
     const osTheme = event.matches ? 'dark' : 'light'
+
     if (store.state.syncOsTheme && osTheme !== theme.value) {
       updateThemeState(osTheme)
     }
