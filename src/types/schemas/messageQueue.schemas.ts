@@ -135,6 +135,18 @@ export type GetQueueName404 = {
   message?: string
 }
 
+export type GetQueueName400Code = (typeof GetQueueName400Code)[keyof typeof GetQueueName400Code]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const GetQueueName400Code = {
+  BAD_REQUEST: 'BAD_REQUEST',
+} as const
+
+export type GetQueueName400 = {
+  code?: GetQueueName400Code
+  message?: string
+}
+
 export type GetQueueName200 = MqMessageQueueLastvalueApiGet | MqMessageQueueRegularApiGet
 
 export type DeleteQueueName503Code =
@@ -236,6 +248,8 @@ export const MqMessageQueueRegularApiGetDispatchStrategy = {
 
 export interface MqMessageQueueRegularApiGet {
   data_retention_period?: string
+  /** @minimum 0 */
+  deleted_at?: number
   dispatch_strategy?: MqMessageQueueRegularApiGetDispatchStrategy
   is_lastvalue: MqMessageQueueRegularApiGetIsLastvalue
   limits: MqMqIndividualLimits
@@ -291,6 +305,8 @@ export const MqMessageQueueLastvalueApiGetDispatchStrategy = {
 
 export interface MqMessageQueueLastvalueApiGet {
   data_retention_period?: string
+  /** @minimum 0 */
+  deleted_at?: number
   dispatch_strategy?: MqMessageQueueLastvalueApiGetDispatchStrategy
   is_lastvalue: MqMessageQueueLastvalueApiGetIsLastvalue
   key_expression: string
