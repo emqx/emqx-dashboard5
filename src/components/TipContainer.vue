@@ -1,7 +1,10 @@
 <template>
   <div class="tip-container">
     <p class="result-tip">
-      <el-icon class="icon-tip"><WarningFilled /></el-icon>
+      <el-icon class="icon-tip" :class="{ 'is-info': type === 'info' }">
+        <InfoFilled v-if="type === 'info'" />
+        <WarningFilled v-else />
+      </el-icon>
       <span v-if="!$slots.default">{{ content }}</span>
       <slot v-else />
     </p>
@@ -9,9 +12,13 @@
 </template>
 
 <script setup lang="ts">
-import { WarningFilled } from '@element-plus/icons-vue'
+import { InfoFilled, WarningFilled } from '@element-plus/icons-vue'
 
 defineProps({
+  type: {
+    type: String as PropType<'warning' | 'info'>,
+    default: 'warning',
+  },
   content: {
     type: String,
   },
@@ -34,6 +41,9 @@ defineProps({
     margin-right: 4px;
     margin-top: 3px;
     vertical-align: text-top;
+    &.is-info {
+      --color: #409eff;
+    }
   }
   .result-tip {
     margin-top: 0;

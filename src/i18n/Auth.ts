@@ -1,4 +1,12 @@
 export default {
+  credentialsTip: {
+    zh: '管理存储在 EMQX 内置数据库中的客户端凭据，用于客户端身份验证。',
+    en: 'Manage the credentials stored in the EMQX built-in database for client authentication.',
+  },
+  authenticatorsTip: {
+    zh: '配置客户端认证方式。EMQX 按列表顺序执行已启用的认证器。',
+    en: 'Configure how clients authenticate. EMQX runs enabled authenticators in the order shown.',
+  },
   builtinPasswordSettings: {
     zh: '内置密码认证配置',
     en: 'Built-in Password Settings',
@@ -170,6 +178,14 @@ export default {
   listenerAuthentication: {
     zh: '监听器认证',
     en: 'Listener Authentication',
+  },
+  authzSourcesTip: {
+    zh: '配置客户端授权的数据源。EMQX 按列表顺序查询已启用的授权源。',
+    en: 'Configure authorization sources for clients. EMQX checks enabled sources in the order shown.',
+  },
+  authzRulesTip: {
+    zh: '管理存储在 EMQX 内置数据库中的授权规则，控制客户端的发布和订阅权限。',
+    en: 'Manage rules stored in the EMQX built-in database to control which topics clients can publish to or subscribe to.',
   },
   builtinAuthzMissing: {
     zh: '创建内置数据库授权源后，即可添加授权规则。',
