@@ -302,9 +302,7 @@ export default (
     if (authentication) {
       authentication.useNewCom = true
     }
-    const accountItem = components?.authentication?.oneOf?.find((item: any) =>
-      /account_json/.test(item?.$ref),
-    )
+    const accountItem = authentication?.oneOf?.find((item) => item.$ref?.includes('account_json'))
     if (accountItem && accountItem.default && !authentication.default) {
       authentication.default = accountItem.default
     }
@@ -320,34 +318,23 @@ export default (
       }
     }
     const serviceAccountJSONRule = {
-      validator(rule: unknown, value: string): any {
-        return new Promise((resolve, reject) => {
-          if ((props.edit && ENCRYPTED_PWD_REG.test(value)) || FILE_STR_REG.test(value)) {
-            resolve(true)
-            return
-          }
-          try {
-            JSON.parse(value)
-            resolve(true)
-          } catch (error) {
-            reject(tl('accountJSONError'))
-          }
-        })
+      validator(_rule: unknown, value: string) {
+        if ((props.edit && ENCRYPTED_PWD_REG.test(value)) || FILE_STR_REG.test(value)) {
+          return true
+        }
+        try {
+          JSON.parse(value)
+          return true
+        } catch {
+          return new Error(tl('accountJSONError'))
+        }
       },
       trigger: 'blur',
     }
-    addRules(
-      {
-        service_account_json: [serviceAccountJSONRule],
-        'authentication.service_account_json': [serviceAccountJSONRule],
-      },
-      rules,
-    )
+    const nestedRules = { 'authentication.service_account_json': [serviceAccountJSONRule] }
+    addRules({ service_account_json: [serviceAccountJSONRule], ...nestedRules }, rules)
     if (accountItem?.rules) {
-      addRules(
-        { 'authentication.service_account_json': [serviceAccountJSONRule] },
-        accountItem.rules,
-      )
+      addRules(nestedRules, accountItem.rules)
     }
     return { components, rules }
   }

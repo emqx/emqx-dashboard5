@@ -1,6 +1,10 @@
+export type PostPublishBulk400 = EmqxMgmtApiPublishPublishError[] | EmqxMgmtApiPublishBadRequest
+
 export interface EmqxMgmtApiPublishPublishOk {
   id?: string
 }
+
+export type PostPublishBulk503Item = EmqxMgmtApiPublishPublishError | EmqxMgmtApiPublishPublishOk
 
 export type EmqxMgmtApiPublishPublishMessagePayloadEncoding =
   (typeof EmqxMgmtApiPublishPublishMessagePayloadEncoding)[keyof typeof EmqxMgmtApiPublishPublishMessagePayloadEncoding]
