@@ -287,6 +287,11 @@ export default (gatewayName?: string | undefined): ListenerUtils => {
           result[v] = record[v]
           break
         // Custom configs
+        case 'tarpit':
+          if (!gatewayName && (type === ListenerType.TCP || type === ListenerType.SSL)) {
+            result.tarpit = record.tarpit
+          }
+          break
         case 'access_rules':
           result[v] = typeof record[v] === 'string' ? record[v].split(',') : record[v]
           break
