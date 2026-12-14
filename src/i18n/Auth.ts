@@ -1,4 +1,8 @@
 export default {
+  positiveIntegerRequired: {
+    zh: '请输入大于 0 的整数',
+    en: 'Enter an integer greater than 0',
+  },
   mechanism: {
     zh: '认证方式',
     en: 'Mechanism',
