@@ -141,14 +141,18 @@ import { createMessageQueue, updateMessageQueue } from '@/api/messageQueue'
 import { MESSAGE_QUEUE_NAME_REG } from '@/common/constants'
 import { transMsNumToDuration } from '@/common/tools'
 import TimeInputWithUnitSelect from '@/components/TimeInputWithUnitSelect.vue'
-import { MessageQueueDispatchStrategyValue, type MessageQueue } from '@/types/typeAlias'
+import {
+  MessageQueueDispatchStrategyValue,
+  type MessageQueue,
+  type MessageQueueItem,
+} from '@/types/typeAlias'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
 const { t, tl } = useI18nTl('MessageQueue')
 
 interface Props {
   modelValue: boolean
-  queue?: MessageQueue
+  queue?: MessageQueueItem
 }
 
 interface Emits {
@@ -247,7 +251,9 @@ const handleSubmit = async () => {
 
 const handleOpen = () => {
   if (isEdit.value && props.queue) {
-    form.value = cloneDeep(props.queue)
+    const queue = cloneDeep(props.queue)
+    delete queue.deleted_at
+    form.value = queue
     if (form.value.data_retention_period && typeof form.value.data_retention_period === 'number') {
       form.value.data_retention_period = transMsNumToDuration(form.value.data_retention_period)
     }

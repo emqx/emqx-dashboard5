@@ -9,6 +9,10 @@
             <Settings class="mr-2" />
             {{ t('Base.setting') }}
           </LinkButton>
+          <RefreshButton
+            :disabled="loading || !$hasPermission('get')"
+            @click="loadMessageQueues(true)"
+          />
           <CreateButton @click="handleCreate" />
         </div>
 
@@ -20,7 +24,12 @@
         >
           <el-table-column prop="name" :label="t('Base.name')">
             <template #default="{ row }">
-              <span>{{ row.name }}</span>
+              <div class="flex flex-wrap items-center gap-1">
+                <span>{{ row.name }}</span>
+                <el-tag v-if="row.deleted_at" size="small" type="info">
+                  {{ t('Base.deleting') }}
+                </el-tag>
+              </div>
             </template>
           </el-table-column>
 
@@ -49,7 +58,10 @@
           </el-table-column>
           <el-table-column :label="t('Base.operation')" width="160">
             <template #default="{ row }">
-              <TableButton :disabled="!$hasPermission('put')" @click="handleEdit(row)">
+              <TableButton
+                :disabled="row.deleted_at || !$hasPermission('put')"
+                @click="handleEdit(row)"
+              >
                 {{ t('Base.edit') }}
               </TableButton>
               <TableButton :disabled="!$hasPermission('delete')" @click="handleDelete(row)">
@@ -84,7 +96,7 @@ import { getMessageQueueConfigs } from '@/api/config'
 import { deleteMessageQueue, getMessageQueues } from '@/api/messageQueue'
 import { DEFAULT_PAGE_SIZE_OPT as defaultPageSizeOpt } from '@/common/constants'
 import useMessageQueue from '@/hooks/MessageQueue/useMessageQueue'
-import { MessageQueue } from '@/types/typeAlias'
+import type { MessageQueueItem } from '@/types/typeAlias'
 import { Settings } from 'lucide-vue-next'
 import MessageQueueDialog from './components/MessageQueueDialog.vue'
 import MQGuidance from './components/MQGuidance.vue'
@@ -94,7 +106,7 @@ const { t, tl } = useI18nTl('MessageQueue')
 const isMQEnabled = ref(true)
 
 const loading = ref(false)
-const messageQueues = ref<MessageQueue[]>([])
+const messageQueues = ref<MessageQueueItem[]>([])
 
 const showPlaceholder = computed(() => !loading.value && (noData.value || !isMQEnabled.value))
 
@@ -102,7 +114,7 @@ const { page, limit, pageParams, hasNext, setCursor } = useCursorPagination()
 const { getIntDurationStr } = useDurationStr()
 
 const isDialogShow = ref(false)
-const currentMessageQueue = ref<MessageQueue | undefined>(undefined)
+const currentMessageQueue = ref<MessageQueueItem>()
 
 const noData = computed(() => messageQueues.value.length === 0 && page.value === 1)
 
@@ -122,16 +134,18 @@ const loadMQEnabled = async () => {
   }
 }
 
-const loadMessageQueues = async (isBack?: boolean) => {
+const loadMessageQueues = async (resetIfEmpty = false): Promise<void> => {
   try {
     loading.value = true
     const { data = [], meta = {} } = await getMessageQueues(pageParams.value)
+    if (resetIfEmpty && page.value !== 1 && data.length === 0) {
+      ElMessage.warning(t('Clients.pageJumpTip'))
+      page.value = 1
+      await loadMessageQueues()
+      return
+    }
     messageQueues.value = data
     setCursor(page.value + 1, meta.cursor)
-    if (isBack && page.value !== 1 && data.length === 0) {
-      ElMessage.warning(t('Clients.pageJumpTip'))
-      handlePageChange(1)
-    }
   } catch (error) {
     messageQueues.value = []
   } finally {
@@ -157,16 +171,20 @@ const handleCreate = () => {
   isDialogShow.value = true
 }
 
-const handleEdit = (messageQueue: MessageQueue) => {
+const handleEdit = (messageQueue: MessageQueueItem) => {
   currentMessageQueue.value = messageQueue
   isDialogShow.value = true
 }
 
 const { confirmDel } = useOperationConfirm()
-const handleDelete = async (messageQueue: MessageQueue) => {
+const handleDelete = async (messageQueue: MessageQueueItem) => {
   const confirmText = tl('deleteTip', { name: messageQueue.name })
-  await confirmDel(() => deleteMessageQueue(messageQueue.name), confirmText)
-  loadMessageQueues()
+  await confirmDel(
+    () => deleteMessageQueue(messageQueue.name),
+    confirmText,
+    t('Base.deleteRequested'),
+  )
+  await loadMessageQueues(true)
 }
 
 ;(async () => {
