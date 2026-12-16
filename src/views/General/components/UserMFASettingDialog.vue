@@ -77,7 +77,7 @@ const props = defineProps<{
   user: User
   selfService?: boolean
 }>()
-const emit = defineEmits(['update:modelValue', 'submitted'])
+const emit = defineEmits(['update:modelValue'])
 
 const { t, tl } = useI18nTl('General')
 
@@ -91,7 +91,7 @@ const isCurrentAccount = computed(
 const mfaStateUnknown = computed(() => props.selfService && props.user.mfa === undefined)
 const isCurrentUserAdmin = computed(() => currentUser.value.role === UserRole.Admin)
 
-const { mfaOptions, isMFAEnabled, getMFAMethodLabel } = useMFAMethods()
+const { mfaRevision, mfaOptions, isMFAEnabled, getMFAMethodLabel } = useMFAMethods()
 const withMFA = computed(() => isMFAEnabled(props.user.mfa ?? ''))
 const isSSOUser = computed(() => !!props.user?.backend && props.user.backend !== 'local')
 const ssoConfigLoading = ref(false)
@@ -169,7 +169,7 @@ const resetTOTPSecret = async () => {
       toLogin()
       return
     }
-    emit('submitted')
+    mfaRevision.value++
     showDialog.value = false
   } catch (error) {
     //
@@ -193,7 +193,7 @@ const enableMFA = async () => {
       toLogin()
       return
     }
-    emit('submitted')
+    mfaRevision.value++
     showDialog.value = false
   } catch (error) {
     //
@@ -224,7 +224,7 @@ const deleteMFA = async () => {
       store.commit('UPDATE_USER_INFO', { ...currentUser.value, mfaEnabled: false })
     }
     ElMessage.success(t('Base.disabledSuccess'))
-    emit('submitted')
+    mfaRevision.value++
     showDialog.value = false
   } catch (error) {
     //

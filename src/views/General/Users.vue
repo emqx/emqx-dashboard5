@@ -288,7 +288,7 @@
       </template>
     </el-dialog>
   </div>
-  <UserMFASettingDialog v-model="isMfaSettingsDialogVisible" :user="record" @submitted="loadData" />
+  <UserMFASettingDialog v-model="isMfaSettingsDialogVisible" :user="record" />
 </template>
 
 <script setup>
@@ -719,7 +719,8 @@ const openMfaSettingsDialog = (item) => {
   record.value = item
   isMfaSettingsDialogVisible.value = true
 }
-const { isMFAEnabled, getMFAMethodLabel } = useMFAMethods()
+const { mfaRevision, isMFAEnabled, getMFAMethodLabel } = useMFAMethods()
+watch(mfaRevision, loadData)
 
 const closeDialog = () => {
   dialogVisible.value = false
