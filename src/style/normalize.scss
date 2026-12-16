@@ -1036,7 +1036,16 @@
 }
 
 /* Dialog */
+.el-drawer.rtl,
+.el-drawer.ltr {
+  max-width: 100%;
+}
+
 .el-dialog {
+  &:not(.is-fullscreen) {
+    max-width: calc(100% - 32px);
+  }
+
   &.dialog-with-divider {
     padding: 0;
     .el-dialog__headerbtn {

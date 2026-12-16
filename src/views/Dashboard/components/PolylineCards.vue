@@ -407,6 +407,17 @@ syncPolling(loadMetrics, POLLING_INTERVAL)
 
 <style lang="scss">
 .polyline-cards {
+  @container (max-width: 760px) {
+    .el-row {
+      row-gap: 16px;
+    }
+
+    .el-col {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  }
+
   .chart-option {
     margin-top: 36px;
     margin-bottom: 24px;

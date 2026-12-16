@@ -247,6 +247,11 @@ p.description {
   overflow: hidden;
   display: flex;
   align-items: center;
+  @media (max-width: 991px) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 10px;
+  }
   .el-select {
     font-weight: normal;
   }

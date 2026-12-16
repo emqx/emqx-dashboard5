@@ -122,6 +122,7 @@ export default createStore({
       commit('SET_LANGUAGE', lang)
     },
     SET_LEFT_BAR_COLLAPSE({ commit }, collapse = false) {
+      localStorage.setItem('leftBarCollapse', String(!!collapse))
       commit('SET_LEFT_BAR_COLLAPSE', !!collapse)
     },
     UPDATE_USER_INFO({ commit }, userInfo = {}) {
@@ -174,9 +175,8 @@ export default createStore({
         state.featureGate = createInitialFeatureGateState()
       }
     },
-    SET_LEFT_BAR_COLLAPSE(state, collapse) {
-      localStorage.setItem('leftBarCollapse', !!collapse as any)
-      state.leftBarCollapse = !!collapse
+    SET_LEFT_BAR_COLLAPSE(state, collapse = getLeftBarCollapse()) {
+      state.leftBarCollapse = collapse
     },
     SET_LANGUAGE(state, lang) {
       localStorage.setItem('language', lang)
