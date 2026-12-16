@@ -31,7 +31,12 @@
           </LinkButton>
         </div>
       </el-tooltip>
-      <div class="quick-panel-enter" @click="openQuickPanel">
+      <button
+        type="button"
+        class="quick-panel-enter"
+        :aria-label="t('Base.quickFind')"
+        @click="openQuickPanel"
+      >
         <div class="flex items-center gap-2">
           <Search :size="16" class="text-gray-400" />
           <span class="text-sm">{{ t('Base.quickFind') }}</span>
@@ -41,7 +46,7 @@
           <kbd class="kbd-key" v-else>Ctrl</kbd>
           <kbd class="kbd-key">K</kbd>
         </div>
-      </div>
+      </button>
 
       <el-button class="go-link" v-if="isEvaluationLicense" @click="routeToContactUs">
         {{ $t('Base.contactUs') }}<ArrowRight class="arrow-icon" />
@@ -293,6 +298,15 @@ onBeforeUnmount(() => {
   left: 200px;
   z-index: 100;
   transition: all 0.3s;
+  .el-breadcrumb {
+    display: flex;
+    margin-right: 8px;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
   .user-menu-trigger {
     display: flex;
     align-items: center;
@@ -344,6 +358,7 @@ onBeforeUnmount(() => {
 }
 
 .logo {
+  flex-shrink: 0;
   background-color: var(--color-bg);
   overflow: hidden;
   z-index: 100;
@@ -362,7 +377,7 @@ onBeforeUnmount(() => {
   font-size: 14px;
   display: flex;
   justify-content: flex-end;
-  flex-grow: 1;
+  flex: 1 0 auto;
   align-items: center;
 }
 
@@ -437,7 +452,6 @@ onBeforeUnmount(() => {
 .cluster-desc-content {
   display: flex;
   align-items: center;
-  flex: 0 0 150px;
   width: 150px;
   min-width: 0;
 }
@@ -532,6 +546,38 @@ onBeforeUnmount(() => {
   width: 20px;
   height: 20px;
   color: inherit;
+}
+
+@media (max-width: 1365px) {
+  .cluster-desc-content {
+    width: 88px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .pull-right .license-chip {
+    display: none;
+  }
+}
+
+@media (max-width: 991px) {
+  .quick-panel-enter {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+    margin-right: 4px;
+
+    span,
+    > :last-child {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .cluster-desc {
+    display: none;
+  }
 }
 </style>
 

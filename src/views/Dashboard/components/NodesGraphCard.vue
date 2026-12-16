@@ -261,6 +261,7 @@ syncPolling(loadData, POLLING_INTERVAL)
 
 .nodes-graph-container {
   flex: 0 0 calc(50% - 8px);
+  min-width: 0;
   padding: 20px;
   position: relative;
   background: var(--color-bg-split);
@@ -295,6 +296,7 @@ syncPolling(loadData, POLLING_INTERVAL)
 
 .node-detail {
   flex: 0 0 calc(50% - 8px);
+  min-width: 0;
   padding: 0;
   background: var(--color-bg-content);
   border: 1px solid var(--color-border-card);
@@ -354,6 +356,7 @@ syncPolling(loadData, POLLING_INTERVAL)
       .info-value {
         font-size: 14px;
         font-weight: 500;
+        overflow-wrap: anywhere;
         color: var(--color-title-primary);
         line-height: 20px;
 
@@ -372,6 +375,27 @@ syncPolling(loadData, POLLING_INTERVAL)
         }
       }
     }
+  }
+}
+
+@container (max-width: 760px) {
+  .graph-entity {
+    flex-direction: column;
+  }
+
+  .node-detail,
+  .nodes-graph-container {
+    flex: none;
+  }
+
+  .nodes-graph-container {
+    height: 450px;
+  }
+}
+
+@container (max-width: 460px) {
+  .node-detail .node-card-body .info-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>
