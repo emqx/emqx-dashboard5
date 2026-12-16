@@ -1,6 +1,8 @@
 import { UserMFA } from '@/types/typeAlias'
 import useI18nTl from './useI18nTl'
 
+const mfaRevision = ref(0)
+
 export const useMFAMethods = () => {
   const { t, tl } = useI18nTl('General')
 
@@ -29,5 +31,5 @@ export const useMFAMethods = () => {
     return mfaLabelMap.get(value) ?? ''
   }
 
-  return { noMFAValues, mfaOptions, isMFAEnabled, getMFAMethodLabel }
+  return { mfaRevision, noMFAValues, mfaOptions, isMFAEnabled, getMFAMethodLabel }
 }
