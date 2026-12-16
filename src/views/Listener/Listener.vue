@@ -15,7 +15,7 @@
         </template>
       </el-table-column>
       <el-table-column :label="tl('lType')" prop="type" sortable />
-      <el-table-column :label="tl('lAddress')" prop="bind" sortable>
+      <el-table-column :label="tl('lAddress')" prop="bind" min-width="120" sortable>
         <template #default="{ row }">
           <div class="flex items-center gap-2">
             <ListenerBindInfo :listener="row" />
@@ -37,7 +37,12 @@
           <ListenerItemStatus :listener="row" />
         </template>
       </el-table-column>
-      <el-table-column :label="tl('connection')" prop="status.current_connections" sortable>
+      <el-table-column
+        :label="tl('connection')"
+        prop="status.current_connections"
+        min-width="140"
+        sortable
+      >
         <template #default="{ row }">
           <template v-if="row.status?.max_connections === INFINITY_VALUE">
             {{ connectionCount(row.status) }}
