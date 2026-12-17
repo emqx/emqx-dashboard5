@@ -149,6 +149,8 @@ const currentMetrics: Ref<CurrentMetrics> = ref({
   received_bytes_rate: 0, // Incoming Bytes Rate
   sent_bytes_rate: 0, // Outgoing Bytes Rate
   subscriptions: 0, // Subs number
+  shared_subscriptions: 0,
+  retained_msg_count: 0,
   connections: 0, // Connections number
   topics: 0, // Topics
   live_connections: 0, // Live Connections
@@ -188,6 +190,12 @@ syncPolling(loadData, POLLING_INTERVAL)
 
 <style lang="scss">
 .overview {
+  .stats-grid-card,
+  .cluster-card,
+  .polyline-cards > .block {
+    container-type: inline-size;
+  }
+
   .block {
     align-items: stretch;
     margin-top: 14px;
@@ -332,6 +340,35 @@ syncPolling(loadData, POLLING_INTERVAL)
   .inline-divider {
     width: 1px;
     background: var(--color-border-card);
+  }
+
+  @container (max-width: 1000px) {
+    .rate-item .stat-chart {
+      max-width: 45%;
+    }
+  }
+
+  @container (max-width: 900px) {
+    .stats-grid {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .stat-card.rate-card {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+
+    .rate-item,
+    .inline-item,
+    .simple-card {
+      padding: 16px;
+    }
+  }
+
+  @container (max-width: 460px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .cluster-card {

@@ -8,14 +8,7 @@
       <el-aside class="layout-aside" :class="{ 'is-collapse': leftBarCollapse }">
         <LeftBar />
         <div class="footer-menu" :class="{ 'is-collapse': leftBarCollapse }">
-          <div
-            class="footer-menu-item"
-            @click="
-              () => {
-                store.dispatch('SET_LEFT_BAR_COLLAPSE', !leftBarCollapse)
-              }
-            "
-          >
+          <div class="footer-menu-item" @click="setLeftBarCollapse(!leftBarCollapse)">
             <i :class="['iconfont', 'icon-fold1']"></i>
             <EMQXVersion v-show="!leftBarCollapse" />
           </div>
@@ -93,6 +86,23 @@ const showLicenseTipDialog = ref(false)
 const isEvaluationLicense = computed(() => store.getters.isEvaluationLicense)
 
 const leftBarCollapse = computed(() => store.state.leftBarCollapse)
+const narrowScreen = window.matchMedia('(max-width: 991px)')
+const setLeftBarCollapse = (collapse: boolean) => {
+  if (narrowScreen.matches) {
+    store.commit('SET_LEFT_BAR_COLLAPSE', collapse)
+  } else {
+    store.dispatch('SET_LEFT_BAR_COLLAPSE', collapse)
+  }
+}
+
+// Keep the desktop preference when temporarily collapsing the menu on small screens.
+const syncLeftBar = () => {
+  store.commit('SET_LEFT_BAR_COLLAPSE', narrowScreen.matches ? true : undefined)
+}
+syncLeftBar()
+narrowScreen.addEventListener('change', syncLeftBar)
+onUnmounted(() => narrowScreen.removeEventListener('change', syncLeftBar))
+
 const topLvRoute: any = computed(() => {
   const { path } = route
   const topLvRoute = routes.find((v) => {
@@ -172,7 +182,7 @@ onBeforeRouteUpdate((to) => {
     routesNeedCollapseMenu.includes(to.name.toString()) &&
     !leftBarCollapse.value
   ) {
-    store.dispatch('SET_LEFT_BAR_COLLAPSE', true)
+    setLeftBarCollapse(true)
   }
 })
 
@@ -308,6 +318,11 @@ bindKeyupListener()
   margin-bottom: 0;
   padding-bottom: 3px;
   border-bottom: 0;
+
+  @media (max-width: 991px) {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
 }
 
 #top-submenu-actions:not(:empty) {

@@ -1,0 +1,60 @@
+.message-guidance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  container-type: inline-size;
+  padding: clamp(24px, 50% - 380px, 240px);
+  background-color: var(--color-bg-content);
+
+  .guidance-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 48px;
+  }
+
+  @container (max-width: 759px) {
+    .illustration-placeholder {
+      max-width: 40%;
+    }
+  }
+
+  @container (max-width: 599px) {
+    .guidance-content {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .illustration-placeholder {
+      max-width: min(100%, 280px);
+    }
+  }
+
+  .guidance-text {
+    flex: 1;
+    max-width: 500px;
+
+    .guidance-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--color-title-primary);
+      margin: 0 0 16px 0;
+    }
+
+    .guidance-description {
+      color: var(--color-text-secondary);
+      margin-bottom: 32px;
+      line-height: 1.6;
+      p {
+        margin: 0;
+      }
+      .disabled-tip {
+        margin-top: 16px;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+    }
+  }
+}

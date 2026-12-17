@@ -10,7 +10,7 @@
           :model="formData"
           :rules="rules"
         >
-          <el-row :gutter="24">
+          <el-row class="listener-cards" :gutter="24">
             <el-col :xs="24" :sm="24" :md="12">
               <el-card class="listener-card" shadow="never">
                 <template #header>
@@ -364,6 +364,10 @@ loadConfig()
 
 <style lang="scss">
 .dashboard-listeners {
+  .listener-cards {
+    row-gap: 24px;
+  }
+
   .listener-card {
     height: 100%;
   }
