@@ -149,6 +149,8 @@ const currentMetrics: Ref<CurrentMetrics> = ref({
   received_bytes_rate: 0, // Incoming Bytes Rate
   sent_bytes_rate: 0, // Outgoing Bytes Rate
   subscriptions: 0, // Subs number
+  shared_subscriptions: 0,
+  retained_msg_count: 0,
   connections: 0, // Connections number
   topics: 0, // Topics
   live_connections: 0, // Live Connections
