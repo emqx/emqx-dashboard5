@@ -1,5 +1,5 @@
 <template>
-  <div class="mq-guidance">
+  <div class="message-guidance">
     <div class="guidance-content">
       <div class="guidance-text">
         <h2 class="guidance-title">{{ tl('createFirstMQTitle') }}</h2>
@@ -58,46 +58,4 @@ const handleCreateMQ = () => {
 }
 </script>
 
-<style lang="scss" scoped>
-.mq-guidance {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 400px;
-  padding: 240px;
-  background-color: var(--color-bg-content);
-
-  .guidance-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    gap: 48px;
-  }
-  .guidance-text {
-    flex: 1;
-    max-width: 500px;
-
-    .guidance-title {
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--color-title-primary);
-      margin: 0 0 16px 0;
-    }
-
-    .guidance-description {
-      color: var(--color-text-secondary);
-      margin-bottom: 32px;
-      line-height: 1.6;
-      p {
-        margin: 0;
-      }
-      .disabled-tip {
-        margin-top: 16px;
-        margin-bottom: 8px;
-        font-weight: 600;
-      }
-    }
-  }
-}
-</style>
+<style lang="scss" scoped src="@/style/messageGuidance.scss"></style>
