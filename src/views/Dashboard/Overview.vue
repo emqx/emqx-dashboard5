@@ -192,7 +192,7 @@ syncPolling(loadData, POLLING_INTERVAL)
 .overview {
   .stats-grid-card,
   .cluster-card,
-  .polyline-cards {
+  .polyline-cards > .block {
     container-type: inline-size;
   }
 
