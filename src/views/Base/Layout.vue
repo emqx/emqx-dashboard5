@@ -315,11 +315,14 @@ bindKeyupListener()
 }
 
 .top-submenu.el-menu--horizontal {
-  overflow-x: auto;
-  overflow-y: hidden;
   margin-bottom: 0;
   padding-bottom: 3px;
   border-bottom: 0;
+
+  @media (max-width: 991px) {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
 }
 
 #top-submenu-actions:not(:empty) {
@@ -329,6 +332,7 @@ bindKeyupListener()
 }
 
 .top-submenu-bar:has(#top-submenu-actions:not(:empty)) .top-submenu {
+  overflow-x: auto;
   scrollbar-width: none;
 }
 

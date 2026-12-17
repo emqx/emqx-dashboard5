@@ -188,7 +188,11 @@ syncPolling(loadData, POLLING_INTERVAL)
 
 <style lang="scss">
 .overview {
-  container-type: inline-size;
+  .stats-grid-card,
+  .cluster-card,
+  .polyline-cards {
+    container-type: inline-size;
+  }
 
   .block {
     align-items: stretch;
@@ -280,7 +284,7 @@ syncPolling(loadData, POLLING_INTERVAL)
     }
 
     .stat-chart {
-      width: min(45%, 220px);
+      width: 220px;
       height: 52px;
       flex-shrink: 0;
 
@@ -334,6 +338,12 @@ syncPolling(loadData, POLLING_INTERVAL)
   .inline-divider {
     width: 1px;
     background: var(--color-border-card);
+  }
+
+  @container (max-width: 1000px) {
+    .rate-item .stat-chart {
+      max-width: 45%;
+    }
   }
 
   @container (max-width: 900px) {
