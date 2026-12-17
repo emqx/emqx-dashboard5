@@ -45,6 +45,7 @@ const tl = (key: string) => t(`A2A.${key}`)
   }
 
   .guidance-content {
+    flex-wrap: wrap;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -58,6 +59,7 @@ const tl = (key: string) => t(`A2A.${key}`)
   }
 
   .guidance-text {
+    flex: 1 1 320px;
     max-width: 420px;
     line-height: 1.4;
   }
