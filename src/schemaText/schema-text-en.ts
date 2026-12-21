@@ -15,7 +15,7 @@ export default {
     label: 'Idle Timeout',
   },
   stats_emit_interval: {
-    desc: 'How often EMQX refreshes the socket byte counters, send queue size, and session statistics of active MQTT connections. Defaults to 60 seconds. Packet and message counters update independently as packets arrive or leave.',
+    desc: 'How often EMQX refreshes the socket byte counters, send queue size, and session statistics of active MQTT connections. Defaults to 15 seconds. Packet and message counters update independently as packets arrive or leave.',
     label: 'Connection Statistics Update Interval',
   },
   hibernate_after: {
@@ -23,7 +23,7 @@ export default {
     label: 'Hibernate After',
   },
   min_heap_size: {
-    desc: 'Minimum heap size in words for new MQTT connection processes on TCP and TLS listeners. The minimum is 200 words and the default is 610 words. The runtime rounds this value up to a supported heap size.',
+    desc: 'Minimum heap size in words for new MQTT connection processes on TCP and TLS listeners. The minimum is 200 words and the default is 233 words. The runtime rounds this value up to a supported heap size.',
     label: 'Minimum Connection Heap Size',
   },
   minor_gc_after: {
