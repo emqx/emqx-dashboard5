@@ -15,7 +15,7 @@ export default {
     label: '空闲超时',
   },
   stats_emit_interval: {
-    desc: 'EMQX 更新活跃 MQTT 连接的套接字字节计数、发送队列大小和会话统计的间隔，默认 60 秒。报文和消息计数随报文收发独立更新。',
+    desc: 'EMQX 更新活跃 MQTT 连接的套接字字节计数、发送队列大小和会话统计的间隔，默认 15 秒。报文和消息计数随报文收发独立更新。',
     label: '连接统计更新间隔',
   },
   hibernate_after: {
@@ -23,7 +23,7 @@ export default {
     label: '连接休眠等待时间',
   },
   min_heap_size: {
-    desc: 'TCP 和 TLS 监听器上新建 MQTT 连接进程的最小堆大小，以字（word）为单位。最小值为 200，默认值为 610。运行时会将该值向上取整到支持的堆大小。',
+    desc: 'TCP 和 TLS 监听器上新建 MQTT 连接进程的最小堆大小，以字（word）为单位。最小值为 200，默认值为 233。运行时会将该值向上取整到支持的堆大小。',
     label: '最小连接堆大小',
   },
   minor_gc_after: {
