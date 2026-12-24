@@ -1,3 +1,17 @@
+export type GetLicenseTpsHwmHistoryPeriod =
+  (typeof GetLicenseTpsHwmHistoryPeriod)[keyof typeof GetLicenseTpsHwmHistoryPeriod]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const GetLicenseTpsHwmHistoryPeriod = {
+  daily: 'daily',
+  monthly: 'monthly',
+} as const
+
+export type GetLicenseTpsHwmHistoryParams = {
+  limit?: number
+  period?: GetLicenseTpsHwmHistoryPeriod
+}
+
 export type PutLicenseSetting400Code =
   (typeof PutLicenseSetting400Code)[keyof typeof PutLicenseSetting400Code]
 
@@ -67,6 +81,29 @@ export type PostLicense400 = {
 export type PostLicense200 = { [key: string]: unknown }
 
 export type GetLicense200 = { [key: string]: unknown }
+
+export interface LicenseHttpApiTpsHwmRow {
+  /** @minimum 0 */
+  high_watermark?: number
+  observed_at?: string
+  period?: string
+}
+
+export type LicenseHttpApiTpsHwmHistoryPeriod =
+  (typeof LicenseHttpApiTpsHwmHistoryPeriod)[keyof typeof LicenseHttpApiTpsHwmHistoryPeriod]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const LicenseHttpApiTpsHwmHistoryPeriod = {
+  daily: 'daily',
+  monthly: 'monthly',
+} as const
+
+export interface LicenseHttpApiTpsHwmHistory {
+  /** @minimum 0 */
+  count?: number
+  data?: LicenseHttpApiTpsHwmRow[]
+  period?: LicenseHttpApiTpsHwmHistoryPeriod
+}
 
 export interface LicenseHttpApiSessionHwmRow {
   /** @minimum 0 */

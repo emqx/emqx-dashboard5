@@ -800,6 +800,10 @@ To enable clustering or for commercial use cases mentioned above, please obtain 
     en: 'Number of send bytes',
   },
   /* message */
+  messages_consumed: {
+    zh: '标记为已消费的消息在路由时未匹配到订阅者的次数',
+    en: 'Number of times a message marked as consumed found no subscriber on a route',
+  },
   messages_delayed: {
     zh: 'EMQX 存储的延迟发布的消息数量',
     en: 'Number of delay-published messages stored by EMQX Broker',

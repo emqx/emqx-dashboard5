@@ -236,6 +236,8 @@ export interface EmqxMgmtApiMetricsNodeMetrics {
   /** @minimum 0 */
   'messages.acked'?: number
   /** @minimum 0 */
+  'messages.consumed'?: number
+  /** @minimum 0 */
   'messages.delayed'?: number
   /** @minimum 0 */
   'messages.delivered'?: number
@@ -457,6 +459,8 @@ export interface EmqxMgmtApiMetricsAggregatedMetrics {
   'flapping.detected.username'?: number
   /** @minimum 0 */
   'messages.acked'?: number
+  /** @minimum 0 */
+  'messages.consumed'?: number
   /** @minimum 0 */
   'messages.delayed'?: number
   /** @minimum 0 */
