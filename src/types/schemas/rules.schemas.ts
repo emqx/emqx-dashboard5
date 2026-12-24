@@ -291,6 +291,7 @@ export type RuleEngineRuleInfoActionsItem =
 export interface RuleEngineRuleInfo {
   action_details?: RuleEngineActionDetails[]
   actions?: RuleEngineRuleInfoActionsItem[]
+  consume_message?: boolean
   created_at?: string
   description?: string
   enable?: boolean
@@ -368,6 +369,7 @@ export type RuleEngineRuleCreationActionsItem =
 
 export interface RuleEngineRuleCreation {
   actions?: RuleEngineRuleCreationActionsItem[]
+  consume_message?: boolean
   description?: string
   enable?: boolean
   metadata?: RuleEngineRuleCreationMetadata

@@ -11,6 +11,18 @@ export type GetTopicsTopic404 = {
   message?: string
 }
 
+export type GetTopics400Code = (typeof GetTopics400Code)[keyof typeof GetTopics400Code]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const GetTopics400Code = {
+  INVALID_PARAMETER: 'INVALID_PARAMETER',
+} as const
+
+export type GetTopics400 = {
+  code?: GetTopics400Code
+  message?: string
+}
+
 export type GetTopics200 = {
   data?: EmqxMgmtApiTopicsTopic[]
   meta?: PublicMeta

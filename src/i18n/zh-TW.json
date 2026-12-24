@@ -1190,6 +1190,7 @@
     "authorization_cache_miss": "授權未命中快取的次數",
     "bytes_received": "已接收位元組數",
     "bytes_sent": "已傳送位元組數",
+    "messages_consumed": "標記為已消費的訊息在路由時未匹配到訂閱者的次數",
     "messages_delayed": "EMQX 儲存的延遲發布的訊息數量",
     "messages_delivered": "EMQX 內部轉發到訂閱行程的訊息數量",
     "messages_dropped": "EMQX 內部轉發到訂閱行程前丟棄的訊息總數",
