@@ -1,3 +1,5 @@
+import type { RouteLocationNormalized } from 'vue-router'
+
 export const useCheckDataChanged = (
   nowData: Ref<any>,
 ): {
@@ -19,7 +21,7 @@ export const useCheckDataChanged = (
 }
 
 export default (
-  judgeNeedBlock?: () => boolean,
+  judgeNeedBlock?: (to?: RouteLocationNormalized) => boolean,
   leaveTipKey = 'Base.unloadTip',
 ): {
   updateIsSubmitted: () => void
@@ -78,7 +80,7 @@ export default (
       if (to.name === 'login' || isSubmitted) {
         return
       }
-      if (!isFunction(judgeNeedBlock) || judgeNeedBlock()) {
+      if (!isFunction(judgeNeedBlock) || judgeNeedBlock(to)) {
         await customPopupWarning()
       }
       return

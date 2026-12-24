@@ -15,7 +15,7 @@ export default {
   },
   stats_emit_interval: {
     label: '連線統計更新間隔',
-    desc: 'EMQX 更新作用中的 MQTT 連線的通訊端位元組計數、傳送佇列大小和會話統計的間隔，預設 60 秒。封包和訊息計數隨封包收發獨立更新。',
+    desc: 'EMQX 更新作用中的 MQTT 連線的通訊端位元組計數、傳送佇列大小和會話統計的間隔，預設 15 秒。封包和訊息計數隨封包收發獨立更新。',
   },
   hibernate_after: {
     label: '連線休眠等待時間',
@@ -23,7 +23,7 @@ export default {
   },
   min_heap_size: {
     label: '最小連線堆大小',
-    desc: 'TCP 和 TLS 監聽器上新建 MQTT 連線行程的最小堆大小，以字（word）為單位。最小值為 200，預設值為 610。執行階段會將該值向上取整為支援的堆大小。',
+    desc: 'TCP 和 TLS 監聽器上新建 MQTT 連線行程的最小堆大小，以字（word）為單位。最小值為 200，預設值為 233。執行階段會將該值向上取整為支援的堆大小。',
   },
   minor_gc_after: {
     label: '新生代垃圾回收等待時間',
@@ -353,6 +353,14 @@ export default {
   log_audit_path: {
     label: '稽核紀錄檔案',
     desc: '稽核紀錄檔名稱',
+  },
+  log_audit_cache_size: {
+    label: 'Dashboard 最大紀錄筆數',
+    desc: '在資料庫中儲存最新的 N 筆稽核紀錄，供 `/audit` HTTP API 篩選和查詢。',
+  },
+  max_filter_size: {
+    label: 'Dashboard 最大紀錄筆數',
+    desc: '在資料庫中儲存最新的 N 筆稽核紀錄，供 `/audit` HTTP API 篩選和查詢。',
   },
   cache_size: {
     label: '快取大小',

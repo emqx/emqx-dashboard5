@@ -19,9 +19,9 @@
           <el-col v-bind="colProps">
             <div class="flex justify-end">
               <LinkButton
+                v-if="!isNamespaceUser"
                 :icon="Setting"
                 :to="{ name: 'rule-engine-security' }"
-                :disabled="!$hasPermission('post')"
               >
                 <span> {{ t('BasicConfig.ssrfPolicy') }}</span>
               </LinkButton>
