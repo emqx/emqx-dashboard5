@@ -122,6 +122,7 @@ export default (
       [
         'bootstrap_hosts',
         'kafka_client_id',
+        'socket_opts.ip_family',
         'authentication',
         'authentication.username',
         'authentication.password',

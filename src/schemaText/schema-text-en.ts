@@ -15,7 +15,7 @@ export default {
     label: 'Idle Timeout',
   },
   stats_emit_interval: {
-    desc: 'How often EMQX refreshes the socket byte counters, send queue size, and session statistics of active MQTT connections. Defaults to 60 seconds. Packet and message counters update independently as packets arrive or leave.',
+    desc: 'How often EMQX refreshes the socket byte counters, send queue size, and session statistics of active MQTT connections. Defaults to 15 seconds. Packet and message counters update independently as packets arrive or leave.',
     label: 'Connection Statistics Update Interval',
   },
   hibernate_after: {
@@ -23,7 +23,7 @@ export default {
     label: 'Hibernate After',
   },
   min_heap_size: {
-    desc: 'Minimum heap size in words for new MQTT connection processes on TCP and TLS listeners. The minimum is 200 words and the default is 610 words. The runtime rounds this value up to a supported heap size.',
+    desc: 'Minimum heap size in words for new MQTT connection processes on TCP and TLS listeners. The minimum is 200 words and the default is 233 words. The runtime rounds this value up to a supported heap size.',
     label: 'Minimum Connection Heap Size',
   },
   minor_gc_after: {
@@ -439,6 +439,14 @@ If subscriber fails to reply in time, it's kicked from the group and all its wor
   log_audit_path: {
     desc: 'Name the audit log file.',
     label: 'Audit Log File Name',
+  },
+  log_audit_cache_size: {
+    desc: 'Store the latest N log entries in a database for allow `/audit` HTTP API to filter and retrieval of log data.',
+    label: 'Max Dashboard Record Size',
+  },
+  max_filter_size: {
+    desc: 'Store the latest N log entries in a database for allow `/audit` HTTP API to filter and retrieval of log data.',
+    label: 'Max Dashboard Record Size',
   },
   cache_size: {
     desc: 'Store the latest N log entries in a database for allow `/audit` HTTP API to filter and retrieval of log data. The interval for purging redundant log records is maintained within a range of 10~20 seconds.',

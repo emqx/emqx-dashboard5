@@ -593,6 +593,7 @@ export interface ListenersWithNameTcpRequiredBind {
   running?: boolean
   subscribes_burst?: string
   subscribes_rate?: string
+  tarpit?: EmqxListenerTarpit
   tcp_backend?: ListenersWithNameTcpRequiredBindTcpBackend
   tcp_options?: EmqxTcpOpts
   type: ListenersWithNameTcpRequiredBindType
@@ -660,6 +661,7 @@ export interface ListenersWithNameSslRequiredBind {
   ssl_options?: EmqxListenerSslOpts
   subscribes_burst?: string
   subscribes_rate?: string
+  tarpit?: EmqxListenerTarpit
   tcp_options?: EmqxTcpOpts
   type: ListenersWithNameSslRequiredBindType
   zone?: string
@@ -754,6 +756,7 @@ export interface ListenersTcpRequiredBind {
   running?: boolean
   subscribes_burst?: string
   subscribes_rate?: string
+  tarpit?: EmqxListenerTarpit
   tcp_backend?: ListenersTcpRequiredBindTcpBackend
   tcp_options?: EmqxTcpOpts
   type: ListenersTcpRequiredBindType
@@ -829,6 +832,7 @@ export interface ListenersTcpNotRequiredBind {
   running?: boolean
   subscribes_burst?: string
   subscribes_rate?: string
+  tarpit?: EmqxListenerTarpit
   tcp_backend?: ListenersTcpNotRequiredBindTcpBackend
   tcp_options?: EmqxTcpOpts
   type: ListenersTcpNotRequiredBindType
@@ -909,6 +913,7 @@ export interface ListenersSslRequiredBind {
   ssl_options?: EmqxListenerSslOpts
   subscribes_burst?: string
   subscribes_rate?: string
+  tarpit?: EmqxListenerTarpit
   tcp_options?: EmqxTcpOpts
   type: ListenersSslRequiredBindType
   zone?: string
@@ -975,6 +980,7 @@ export interface ListenersSslNotRequiredBind {
   ssl_options?: EmqxListenerSslOpts
   subscribes_burst?: string
   subscribes_rate?: string
+  tarpit?: EmqxListenerTarpit
   tcp_options?: EmqxTcpOpts
   type: ListenersSslNotRequiredBindType
   zone?: string
@@ -1282,6 +1288,13 @@ export interface EmqxListenerWssOpts {
   verify?: EmqxListenerWssOptsVerify
   verify_peer_ext_key_usage?: string
   versions?: string[]
+}
+
+export type EmqxListenerTarpitSize = 'auto' | number
+
+export interface EmqxListenerTarpit {
+  delay?: string
+  size?: EmqxListenerTarpitSize
 }
 
 export type EmqxListenerSslOptsVerify =

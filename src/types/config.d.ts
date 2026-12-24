@@ -151,7 +151,7 @@ export interface RuleEngine {
   jq_function_default_timeout?: string
   jq_implementation_module?: string
   rules?: Record<string, unknown>
-  ssrf: RuleEngineSSRF
+  ssrf?: RuleEngineSSRF
 }
 
 export interface Listener {

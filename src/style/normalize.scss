@@ -119,6 +119,11 @@
     }
     .group-name {
       padding-left: $menu-icon-size + 10px;
+      padding-bottom: 0;
+      font-size: 12px;
+    }
+    .el-menu-item-group + .el-menu-item-group::before {
+      margin-left: 50px;
     }
     .el-sub-menu__title {
       padding: $menu-item-padding !important;
@@ -172,6 +177,12 @@
     font-size: 14px;
     cursor: default;
     opacity: 0.8;
+  }
+  .el-menu-item-group + .el-menu-item-group::before {
+    content: '';
+    display: block;
+    margin: 8px 16px 8px var(--el-menu-base-level-padding);
+    border-top: 1px solid var(--color-border-card);
   }
   &.el-menu--popup {
     background-color: var(--color-bg);

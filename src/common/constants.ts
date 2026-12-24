@@ -371,6 +371,11 @@ const defaultUnexposedConfig = {
   enable_authn: true,
 }
 
+const tarpitUnexposedOptions = {
+  delay: '0s',
+  size: 'auto',
+}
+
 const tcpUnexposedOptions = {
   high_watermark: '1MB',
   // Omit this option to let the backend derive it from high_watermark.
@@ -414,6 +419,7 @@ export const unexposedConfigs = {
   tcp: {
     ...defaultUnexposedConfig,
     parse_unit: 'frame',
+    tarpit: tarpitUnexposedOptions,
     tcp_options: {
       ...tcpUnexposedOptions,
       buffer_retention_strategy: 'packet',
@@ -422,6 +428,7 @@ export const unexposedConfigs = {
   ssl: {
     ...defaultUnexposedConfig,
     parse_unit: 'frame',
+    tarpit: tarpitUnexposedOptions,
     tcp_options: {
       ...tcpUnexposedOptions,
     },
