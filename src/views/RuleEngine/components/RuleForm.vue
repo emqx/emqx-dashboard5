@@ -26,6 +26,15 @@
               </el-form-item>
             </el-col>
             <el-col :span="24">
+              <el-form-item prop="consume_message">
+                <template #label>
+                  <span>{{ tl('consumeMessage') }}</span>
+                  <InfoTooltip :content="tl('consumeMessageDesc')" />
+                </template>
+                <el-switch v-model="ruleValue.consume_message" :aria-label="tl('consumeMessage')" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="24">
               <el-form-item required prop="sql" class="self-required form-item-sql">
                 <template #label>
                   <span>{{ tl('sqlEditor') }}</span>
