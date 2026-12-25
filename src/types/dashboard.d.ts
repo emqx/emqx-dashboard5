@@ -156,18 +156,19 @@ export interface LicenseConfig {
   tps_alarm_sustain_duration?: string
 }
 
-export type LicenseSessionHwmHistoryPeriod = 'daily' | 'monthly'
+export type LicenseHwmMetric = 'session' | 'tps'
+export type LicenseHwmHistoryPeriod = 'daily' | 'monthly'
 
-export interface LicenseSessionHwmHistoryRow {
+export interface LicenseHwmHistoryRow {
   period: string
   high_watermark: number
   observed_at: string
 }
 
-export interface LicenseSessionHwmHistoryResponse {
-  period: LicenseSessionHwmHistoryPeriod
+export interface LicenseHwmHistoryResponse {
+  period: LicenseHwmHistoryPeriod
   count: number
-  data: Array<LicenseSessionHwmHistoryRow>
+  data: Array<LicenseHwmHistoryRow>
 }
 
 export default {}

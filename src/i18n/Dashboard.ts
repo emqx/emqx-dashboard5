@@ -423,8 +423,8 @@ To enable clustering or for commercial use cases mentioned above, please obtain 
     en: 'License Info',
   },
   viewHistoricalPeak: {
-    zh: '历史会话峰值',
-    en: 'Historical Session Peaks',
+    zh: '历史峰值',
+    en: 'Historical Peaks',
   },
   connection_low_watermark: {
     zh: '当使用量低于此值时清除警报',
@@ -489,6 +489,18 @@ To enable clustering or for commercial use cases mentioned above, please obtain 
   usageWarning: {
     zh: '当会话数超过 {percentage} 时触发使用量预警，并通过系统告警发送通知。',
     en: 'Trigger usage warning and send notifications through system alert when the number of sessions exceeds {percentage}.',
+  },
+  tpsHighWatermarkHistory: {
+    zh: 'TPS 峰值历史',
+    en: 'TPS Peak History',
+  },
+  tpsHighWatermarkHistoryDesc: {
+    zh: '显示集群每秒收发的 MQTT 消息总数的峰值。月峰值取当月每日峰值中的最大值。',
+    en: 'Shows the peak combined rate of MQTT messages sent and received across the cluster. Each monthly peak is the highest daily peak that month.',
+  },
+  peakTps: {
+    zh: 'TPS 峰值（条/秒）',
+    en: 'Peak TPS (messages/s)',
   },
   sessionHighWatermarkHistory: {
     zh: '会话峰值历史',
