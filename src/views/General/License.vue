@@ -213,19 +213,23 @@
         </el-tab-pane>
         <el-tab-pane :label="tl('viewHistoricalPeak')" name="history">
           <div class="license-history">
-            <div>
-              <h3>{{ tl('sessionHighWatermarkHistory') }}</h3>
-              <p class="section-desc">{{ tl('sessionHighWatermarkHistoryDesc') }}</p>
-            </div>
             <div class="history-toolbar">
+              <el-radio-group v-model="historyMetric" class="history-metric">
+                <el-radio-button value="session">{{ tl('session') }}</el-radio-button>
+                <el-radio-button value="tps">TPS</el-radio-button>
+              </el-radio-group>
               <CustomInputNumber
                 v-if="historyPeriod === HistoryPeriod.Daily"
-                v-model="dailyHistoryLimit"
+                :model-value="dailyHistoryLimit"
+                :aria-label="tl('historyLimit')"
+                :precision="0"
+                :value-on-clear="dailyHistoryLimit"
+                @change="dailyHistoryLimit = $event"
                 class="history-limit"
                 :min="1"
                 controls-position="right"
               />
-              <el-radio-group v-model="historyPeriod" @change="loadHistoryData">
+              <el-radio-group v-model="historyPeriod">
                 <el-radio-button :value="HistoryPeriod.Daily">
                   {{ tl('daily') }}
                 </el-radio-button>
@@ -234,9 +238,17 @@
                 </el-radio-button>
               </el-radio-group>
             </div>
-            <el-table :data="displayedHistoryData" v-loading="historyLoading">
+            <h3>{{ tl(isTps ? 'tpsHighWatermarkHistory' : 'sessionHighWatermarkHistory') }}</h3>
+            <p class="section-desc">
+              {{ tl(isTps ? 'tpsHighWatermarkHistoryDesc' : 'sessionHighWatermarkHistoryDesc') }}
+            </p>
+            <el-table :data="historyRows" v-loading="historyLoading">
               <el-table-column prop="period" :label="tl('historyPeriod')" min-width="140" />
-              <el-table-column prop="high_watermark" :label="tl('peakSessions')" min-width="160">
+              <el-table-column
+                prop="high_watermark"
+                :label="tl(isTps ? 'peakTps' : 'peakSessions')"
+                min-width="160"
+              >
                 <template #default="{ row }">
                   {{ formatNumber(row.high_watermark) }}
                 </template>
@@ -261,7 +273,7 @@ import {
   loadCurrentMetrics,
   loadLicenseInfo,
   loadLicenseConfig,
-  loadLicenseSessionHwmHistory,
+  loadLicenseHwmHistory,
   updateLicenseConfig,
 } from '@/api/common'
 import LicenseUpdateDialog from './components/LicenseUpdateDialog.vue'
@@ -270,8 +282,9 @@ import { LicenseType } from '@/types/enum'
 import {
   LicenseConfig,
   LicenseData,
-  LicenseSessionHwmHistoryPeriod,
-  LicenseSessionHwmHistoryResponse,
+  LicenseHwmMetric,
+  LicenseHwmHistoryPeriod,
+  LicenseHwmHistoryRow,
 } from '@/types/dashboard'
 
 type ValidatorFn = (
@@ -308,18 +321,11 @@ const isEvaluationLicense = computed(() => store.getters.isEvaluationLicense)
 const isCommunityLicense = computed(() => store.getters.isCommunityLicense)
 const licenseConfigForm = ref<HTMLFormElement | null>(null)
 const historyLoading = ref(false)
-const historyPeriod = ref<LicenseSessionHwmHistoryPeriod>(HistoryPeriod.Daily)
+const historyPeriod = ref<LicenseHwmHistoryPeriod>(HistoryPeriod.Daily)
 const dailyHistoryLimit = ref(30)
-const historyData = ref<LicenseSessionHwmHistoryResponse>({
-  period: HistoryPeriod.Daily,
-  count: 0,
-  data: [],
-})
-const displayedHistoryData = computed(() =>
-  historyPeriod.value === HistoryPeriod.Daily
-    ? historyData.value.data.slice(0, dailyHistoryLimit.value)
-    : historyData.value.data,
-)
+const historyMetric = ref<LicenseHwmMetric>('session')
+const isTps = computed(() => historyMetric.value === 'tps')
+const historyRows = ref<LicenseHwmHistoryRow[]>([])
 
 const licensePercentage = computed(() => {
   const connection = currentConnections.value
@@ -366,17 +372,27 @@ const loadLicenseData = async () => {
   }
 }
 
-const loadHistoryData = async () => {
-  try {
+watch(
+  [historyMetric, historyPeriod, dailyHistoryLimit],
+  async ([metric, period, dailyLimit], _, onCleanup) => {
+    let stale = false
+    onCleanup(() => {
+      stale = true
+    })
+    historyRows.value = []
     historyLoading.value = true
-    const limit = historyPeriod.value === HistoryPeriod.Daily ? dailyHistoryLimit.value : undefined
-    historyData.value = await loadLicenseSessionHwmHistory(historyPeriod.value, limit)
-  } catch (error) {
-    //
-  } finally {
-    historyLoading.value = false
-  }
-}
+    try {
+      const limit = period === HistoryPeriod.Daily ? dailyLimit : undefined
+      const { data } = await loadLicenseHwmHistory(metric, period, limit)
+      if (!stale) historyRows.value = data
+    } catch {
+      // The HTTP interceptor displays the request error.
+    } finally {
+      if (!stale) historyLoading.value = false
+    }
+  },
+  { immediate: true },
+)
 
 const handleWindowResize = () => {
   progressBarOuterWidth.value = getProgressBarWidth()
@@ -453,7 +469,6 @@ const handleUpdate = async () => {
 }
 
 loadLicenseData()
-loadHistoryData()
 </script>
 
 <style lang="scss">
@@ -540,7 +555,7 @@ html[lang='zh'] .license .el-descriptions .el-descriptions__label {
       line-height: 1.4;
     }
     .section-desc {
-      margin: 4px 0 0;
+      margin: 4px 0 16px;
       color: var(--color-text-secondary);
       font-size: 14px;
       line-height: 1.6;
@@ -553,6 +568,9 @@ html[lang='zh'] .license .el-descriptions .el-descriptions__label {
       justify-content: flex-end;
       gap: 12px;
       margin: 16px 0;
+    }
+    .history-metric {
+      margin-right: auto;
     }
     .history-limit {
       width: 120px;
