@@ -12,8 +12,9 @@ import {
   OpenTelemetry,
   LicenseConfig,
   LicenseData,
-  LicenseSessionHwmHistoryPeriod,
-  LicenseSessionHwmHistoryResponse,
+  LicenseHwmMetric,
+  LicenseHwmHistoryPeriod,
+  LicenseHwmHistoryResponse,
 } from '@/types/dashboard'
 import { OpenTelemetryWhiteListType } from '@/types/enum'
 import { ClusterInfo } from '@/types/typeAlias'
@@ -39,15 +40,16 @@ export function updateLicenseConfig(body: LicenseConfig): Promise<LicenseConfig>
   return http.put('/license/setting', body)
 }
 
-export function loadLicenseSessionHwmHistory(
-  period: LicenseSessionHwmHistoryPeriod = 'daily',
+export function loadLicenseHwmHistory(
+  metric: LicenseHwmMetric,
+  period: LicenseHwmHistoryPeriod,
   limit?: number,
-): Promise<LicenseSessionHwmHistoryResponse> {
+): Promise<LicenseHwmHistoryResponse> {
   const params: Record<string, string | number> = { period }
   if (limit !== undefined) {
     params.limit = limit
   }
-  return http.get('/license/session_hwm_history', { params })
+  return http.get(`/license/${metric}_hwm_history`, { params })
 }
 
 //metrics
