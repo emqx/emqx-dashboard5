@@ -24,7 +24,7 @@ const getSortKey = (value) => {
 
 const removeAllDesc = (swaggerJSON) => {
   const walk = (target) => {
-    if (typeof target !== 'object') return
+    if (!isObject(target)) return
     Object.entries(target).forEach(([key, value]) => {
       if (Array.isArray(value)) {
         value.forEach((item) => walk(item))
@@ -116,7 +116,7 @@ const getPathByRef = (ref) => removeRefRoot(ref).split('/')
 const deepTraversalRefToGetAllRefs = (swaggerJSON, ref) => {
   const allRefs = []
   const walk = (target) => {
-    if (typeof target !== 'object') return
+    if (!isObject(target)) return
     Object.entries(target).forEach(([key, value]) => {
       if (Array.isArray(value)) {
         value.forEach((item) => walk(item))
@@ -226,10 +226,21 @@ const handleMetricsJSON = (swaggerJSON) => {
   return swaggerJSON
 }
 
+const handleMqttJSON = (swaggerJSON) => {
+  const namespace =
+    swaggerJSON.components.schemas['topic_metrics2.collection_view']?.properties.namespace
+  // Orval drops null from enums, but global collections have a null namespace.
+  if (namespace?.oneOf?.some((item) => item.enum?.includes(null))) {
+    namespace.nullable = true
+  }
+  return swaggerJSON
+}
+
 const specialHandlers = new Map([
   ['Actions', handleActionJSON],
   ['Sources', handleSourceJSON],
   ['Metrics', handleMetricsJSON],
+  ['MQTT', handleMqttJSON],
 ])
 
 const sortObj = (rawObj) => {

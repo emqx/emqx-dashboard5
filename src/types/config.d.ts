@@ -4,6 +4,7 @@ import type {
   EmqxFlappingDetectDimension,
   EmqxMqttHibernateAfter,
   EmqxMqttMinorGcAfter,
+  EmqxMqttMinorGcEvery,
 } from '@/types/schemas/configs.schemas'
 import { LogConf, NamespaceConfig } from './typeAlias'
 import type { SSL } from './common'
@@ -201,6 +202,7 @@ export interface Mqtt {
   stats_emit_interval?: string
   hibernate_after?: EmqxMqttHibernateAfter
   min_heap_size?: number
+  minor_gc_every?: EmqxMqttMinorGcEvery
   minor_gc_after?: EmqxMqttMinorGcAfter
   max_packet_size: string
   max_connect_packet_size?: string

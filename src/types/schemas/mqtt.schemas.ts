@@ -37,6 +37,23 @@ export type PutMqttTopicMetrics2NameReset404 = {
   message?: string
 }
 
+export type PutMqttTopicMetrics2NameReset403Code =
+  (typeof PutMqttTopicMetrics2NameReset403Code)[keyof typeof PutMqttTopicMetrics2NameReset403Code]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const PutMqttTopicMetrics2NameReset403Code = {
+  FORBIDDEN: 'FORBIDDEN',
+} as const
+
+export type PutMqttTopicMetrics2NameReset403 = {
+  code?: PutMqttTopicMetrics2NameReset403Code
+  message?: string
+}
+
+export type PutMqttTopicMetrics2NameResetParams = {
+  ns?: string
+}
+
 export type GetMqttTopicMetrics2Name404Code =
   (typeof GetMqttTopicMetrics2Name404Code)[keyof typeof GetMqttTopicMetrics2Name404Code]
 
@@ -50,6 +67,23 @@ export type GetMqttTopicMetrics2Name404 = {
   message?: string
 }
 
+export type GetMqttTopicMetrics2Name403Code =
+  (typeof GetMqttTopicMetrics2Name403Code)[keyof typeof GetMqttTopicMetrics2Name403Code]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const GetMqttTopicMetrics2Name403Code = {
+  FORBIDDEN: 'FORBIDDEN',
+} as const
+
+export type GetMqttTopicMetrics2Name403 = {
+  code?: GetMqttTopicMetrics2Name403Code
+  message?: string
+}
+
+export type GetMqttTopicMetrics2NameParams = {
+  ns?: string
+}
+
 export type DeleteMqttTopicMetrics2Name404Code =
   (typeof DeleteMqttTopicMetrics2Name404Code)[keyof typeof DeleteMqttTopicMetrics2Name404Code]
 
@@ -61,6 +95,23 @@ export const DeleteMqttTopicMetrics2Name404Code = {
 export type DeleteMqttTopicMetrics2Name404 = {
   code?: DeleteMqttTopicMetrics2Name404Code
   message?: string
+}
+
+export type DeleteMqttTopicMetrics2Name403Code =
+  (typeof DeleteMqttTopicMetrics2Name403Code)[keyof typeof DeleteMqttTopicMetrics2Name403Code]
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const DeleteMqttTopicMetrics2Name403Code = {
+  FORBIDDEN: 'FORBIDDEN',
+} as const
+
+export type DeleteMqttTopicMetrics2Name403 = {
+  code?: DeleteMqttTopicMetrics2Name403Code
+  message?: string
+}
+
+export type DeleteMqttTopicMetrics2NameParams = {
+  ns?: string
 }
 
 export type PostMqttTopicMetrics2409Code =
@@ -273,8 +324,8 @@ export type PublicPageParameter = number
 export type PublicLimitParameter = number
 
 export type GetMqttDelayedMessagesParams = {
-  page?: PublicPageParameter
   limit?: PublicLimitParameter
+  page?: PublicPageParameter
 }
 
 export interface TopicMetrics2Metrics {
@@ -285,12 +336,16 @@ export interface TopicMetrics2Metrics {
   'messages.out.count'?: number
 }
 
+/**
+ * @nullable
+ */
 export type TopicMetrics2CollectionViewNamespace = string | null
 
 export interface TopicMetrics2CollectionView {
   create_time?: string
   metrics: TopicMetrics2Metrics
   name: string
+  /** @nullable */
   namespace?: TopicMetrics2CollectionViewNamespace
   topic_filter: string
 }
@@ -321,9 +376,9 @@ export interface ModulesDelayed {
   max_delayed_messages?: number
 }
 
-export type EmqxTopicMetricsApiTopicMetricsResetTime = number | string
+export type EmqxTopicMetricsApiTopicMetricsResetTime = string | number
 
-export type EmqxTopicMetricsApiTopicMetricsCreateTime = number | string
+export type EmqxTopicMetricsApiTopicMetricsCreateTime = string | number
 
 export interface EmqxTopicMetricsApiReset {
   action: string
