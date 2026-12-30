@@ -66,6 +66,7 @@ export default defineComponent({
         'stats_emit_interval',
         'hibernate_after',
         'min_heap_size',
+        'minor_gc_every',
         'minor_gc_after',
       ],
       0,

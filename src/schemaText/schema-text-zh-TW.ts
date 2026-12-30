@@ -25,9 +25,13 @@ export default {
     label: '最小連線堆大小',
     desc: 'TCP 和 TLS 監聽器上新建 MQTT 連線行程的最小堆大小，以字（word）為單位。最小值為 200，預設值為 233。執行階段會將該值向上取整為支援的堆大小。',
   },
+  minor_gc_every: {
+    label: '新生代垃圾回收訊息數門檻',
+    desc: 'MQTT 連線行程每處理指定數量的內部訊息，就會執行一次新生代垃圾回收（Minor GC），預設為 4 則。一個 MQTT 封包可能產生多則內部訊息。達到門檻時，如果還有訊息等待處理，行程會先處理完這些訊息，再執行回收。\n\n降低門檻通常會減少記憶體用量，但會增加 CPU 負載。設為 `infinity` 可停用依訊息數量觸發的回收。\n\n設定變更僅對使用 `gen_tcp` 或 `socket` 後端的新建 TCP、TLS 和 QUIC 連線生效，不影響 WebSocket 連線。',
+  },
   minor_gc_after: {
     label: '新生代垃圾回收等待時間',
-    desc: "使用 `socket` 後端的 TCP 連線在行程郵箱無活動後，執行一次新生代垃圾回收（Minor GC）的等待時間。預設為 `infinity`，表示停用此垃圾回收。設為有限時長時，連線在垃圾回收後開始等待“@:{'ConfigSchema.hibernate_after.label'}”指定的時長。\n\n較短的等待時間可能減少記憶體使用，但會增加 CPU 開銷。此設定不影響使用 `gen_tcp` 後端的連線。",
+    desc: "使用 `socket` 後端的 TCP 連線在行程郵箱無活動後，執行一次新生代垃圾回收（Minor GC）的等待時間。預設為 `infinity`，表示停用閒置時觸發的回收，不影響「@:{'ConfigSchema.minor_gc_every.label'}」。設為有限時長時，連線在垃圾回收後開始等待「@:{'ConfigSchema.hibernate_after.label'}」指定的時長。\n\n較短的等待時間可能減少記憶體使用，但會增加 CPU 開銷。此設定不影響使用 `gen_tcp` 後端的連線。",
   },
   strict_mode: {
     label: '嚴格模式',

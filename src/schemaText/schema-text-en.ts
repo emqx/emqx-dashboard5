@@ -26,8 +26,12 @@ export default {
     desc: 'Minimum heap size in words for new MQTT connection processes on TCP and TLS listeners. The minimum is 200 words and the default is 233 words. The runtime rounds this value up to a supported heap size.',
     label: 'Minimum Connection Heap Size',
   },
+  minor_gc_every: {
+    desc: 'An MQTT connection process runs a minor garbage collection after processing this many internal messages (default 4). A single MQTT packet can generate multiple internal messages. If more messages are waiting, the process handles them before running the collection.\n\nA lower threshold typically reduces memory usage but increases CPU usage. Set to `infinity` to disable message-based collection.\n\nChanges apply only to new TCP, TLS and QUIC connections using either the `gen_tcp` or `socket` backend. WebSocket connections are unaffected.',
+    label: 'Minor GC Message Threshold',
+  },
   minor_gc_after: {
-    desc: "How long a TCP connection using the `socket` backend waits without mailbox activity before running a minor garbage collection. Defaults to `infinity`, which disables this collection. For finite values, the connection starts waiting for the timeout specified by “@:{'ConfigSchema.hibernate_after.label'}” after the collection.\n\nA shorter delay may reduce memory usage at the cost of increased CPU usage. This setting does not affect the `gen_tcp` backend.",
+    desc: "How long a TCP connection using the `socket` backend waits without mailbox activity before running a minor garbage collection. The default, `infinity`, disables idle-time collection without affecting “@:{'ConfigSchema.minor_gc_every.label'}”. For finite values, the connection starts waiting for the timeout specified by “@:{'ConfigSchema.hibernate_after.label'}” after the collection.\n\nA shorter delay may reduce memory usage at the cost of increased CPU usage. This setting does not affect the `gen_tcp` backend.",
     label: 'Minor GC After',
   },
   strict_mode: {

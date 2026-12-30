@@ -1005,6 +1005,8 @@ export const EmqxMqttMqueueDefaultPriority = {
   lowest: 'lowest',
 } as const
 
+export type EmqxMqttMinorGcEvery = 'infinity' | number
+
 export type EmqxMqttMinorGcAfter = 'infinity' | string
 
 export type EmqxMqttMessageExpiryInterval = 'infinity' | string
@@ -1072,6 +1074,7 @@ export interface EmqxMqtt {
   /** @minimum 200 */
   min_heap_size?: number
   minor_gc_after?: EmqxMqttMinorGcAfter
+  minor_gc_every?: EmqxMqttMinorGcEvery
   mqueue_default_priority?: EmqxMqttMqueueDefaultPriority
   mqueue_priorities?: EmqxMqttMqueuePriorities
   mqueue_store_qos0?: boolean
