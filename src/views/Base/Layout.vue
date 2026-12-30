@@ -20,7 +20,9 @@
             <div
               v-if="hasSubMenu && showSubMenu"
               class="top-submenu-bar"
-              :class="{ 'is-authorization-rules': route.name === 'authorization-rules' }"
+              :class="{
+                'is-auth': ['/authentication', '/authorization'].includes(topLvRoute.path),
+              }"
             >
               <el-menu
                 :ellipsis="false"
@@ -309,8 +311,8 @@ bindKeyupListener()
   margin: 24px 24px 32px;
   box-shadow: inset 0 -3px var(--color-bg-table-hd);
 
-  &.is-authorization-rules {
-    margin-bottom: 24px;
+  &.is-auth {
+    margin-bottom: 16px;
   }
 }
 

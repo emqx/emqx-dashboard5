@@ -60,24 +60,24 @@ export default {
     en: 'Authentication',
   },
   'authentication-credentials': {
-    zh: '客户端凭据',
-    en: 'Client Credentials',
+    zh: '内置客户端凭据',
+    en: 'Built-in Client Credentials',
   },
   'authentication-authenticators': {
-    zh: '认证器',
-    en: 'Authenticators',
+    zh: '认证器管理',
+    en: 'Manage Authenticators',
   },
   authorization: {
     zh: '客户端授权',
     en: 'Authorization',
   },
   'authorization-rules': {
-    zh: '授权规则',
-    en: 'Authorization Rules',
+    zh: '内置授权规则',
+    en: 'Built-in Authorization Rules',
   },
   'authorization-sources': {
-    zh: '授权源',
-    en: 'Authorization Sources',
+    zh: '授权源管理',
+    en: 'Manage Authorization Sources',
   },
   dashboard: {
     zh: '集群概览',

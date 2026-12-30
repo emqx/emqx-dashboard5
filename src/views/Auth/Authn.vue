@@ -6,6 +6,8 @@
     <el-empty v-if="listLoadFailed" :description="t('Auth.authenticatorLoadFailed')">
       <RefreshButton @click="initTableData" />
     </el-empty>
+    <TipContainer v-else-if="isCredentials" type="info" :content="t('Auth.credentialsTip')" />
+    <TipContainer v-else-if="isAuthenticators" type="info" :content="t('Auth.authenticatorsTip')" />
     <template v-if="isCredentials && !isListLoading && !listLoadFailed">
       <template v-if="builtinPassword">
         <el-alert

@@ -8,6 +8,8 @@
     <el-empty v-if="listLoadFailed" :description="t('Auth.authzSourcesLoadFailed')">
       <RefreshButton @click="initTableData" />
     </el-empty>
+    <TipContainer v-else-if="isSources" type="info" :content="t('Auth.authzSourcesTip')" />
+    <TipContainer v-else-if="isRules" type="info" :content="t('Auth.authzRulesTip')" />
     <template v-if="isRules && !isDataLoading && !listLoadFailed">
       <template v-if="builtinSource">
         <el-alert

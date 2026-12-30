@@ -593,7 +593,7 @@ const { tableCom, initSortable } = useSortableTable(handleOrderChanged)
     }
   }
   &.has-actions .section-searchbar {
-    margin-top: 16px;
+    margin-block: 16px;
   }
   .el-radio.is-bordered {
     margin-top: 0px;
